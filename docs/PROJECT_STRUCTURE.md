@@ -132,7 +132,7 @@ mlx-openai-local/
 │         server/app.py (Port 7007)           │
 │  - OpenAI-compatible API                     │
 │  - Uses MLX Omni Server                      │
-│  - 99% function calling accuracy             │
+│  - Function calling                          │
 └─────────┬──────────────────────┬────────────┘
           │                      │
           │                      │
@@ -178,7 +178,7 @@ User Query: "What's the weather in Ottawa?"
     │  (MLX Omni Server)  │
     └────────┬────────────┘
              │
-    Detects tool need (99% accuracy)
+    Detects tool need
              │
              ↓
     ┌───────────────────────────┐
@@ -213,7 +213,7 @@ python = "^3.12"
 # MLX and AI
 mlx = "^0.22.7"
 mlx-lm = "^0.22.0"
-mlx-omni-server = "^0.1.6"      # 99% function calling
+mlx-omni-server = "^0.1.6"      # function calling
 
 # Web & API
 fastapi = "^0.115.6"
@@ -430,11 +430,11 @@ models/
 ## 🔄 Update History
 
 - **Oct 18, 2025** - Added enhanced web search
-- **Oct 18, 2025** - Integrated MLX Omni Server (99% function calling)
+- **Oct 18, 2025** - Integrated MLX Omni Server
 - **Oct 17, 2025** - Added basic web search
 - **Oct 15, 2025** - Initial project structure
 
 ---
 
-**Status:** ✅ **Well-Organized & Production-Ready**
+**Status:** Working on macOS with Apple silicon
 **Version:** 2.0

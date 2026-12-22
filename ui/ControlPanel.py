@@ -1,7 +1,6 @@
 """
 Streamlit Control Panel for MLX Omni Server.
 Provides UI for chat testing, tool calling, and server monitoring.
-MLX Omni Server delivers 99% function calling accuracy on Apple Silicon.
 """
 
 import streamlit as st
@@ -210,7 +209,7 @@ def stream_response(response):
 
 # Header
 st.markdown('<div class="main-header">🚀 MLX Omni Server Control Panel</div>', unsafe_allow_html=True)
-st.caption("99% Function Calling Accuracy • Apple Silicon Optimized • LangChain Ready")
+st.caption("Apple Silicon Optimized • LangChain Ready")
 
 # Check server status
 is_healthy, health_data = check_server_health()
@@ -814,7 +813,6 @@ with tab1:
 
 with tab2:
     st.header("Function/Tool Calling")
-    st.success("🚀 MLX Omni Server delivers 99% function calling accuracy!")
 
     if not model_loaded:
         st.warning("⚠️ Please load a model first")
@@ -1144,4 +1142,4 @@ with tab3:
 # ============================================================================
 
 st.divider()
-st.caption("MLX Omni Server Control Panel v2.0 | Powered by Apple MLX | 99% Function Calling Accuracy")
+st.caption("MLX Omni Server Control Panel v2.0 | Powered by Apple MLX")

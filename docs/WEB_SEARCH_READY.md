@@ -71,7 +71,7 @@ curl -X POST http://localhost:7007/v1/chat/completions \
   -d @test_weather.json
 ```
 
-**Result:** ✅ **SUCCESS - 99% Function Calling Accuracy!**
+**Result:** the model called the tool.
 ```json
 {
   "message": {
@@ -112,7 +112,7 @@ python3 server/tools/web_search.py
 
 The model will:
 1. Recognize it needs web data
-2. Call the appropriate tool (99% accuracy!)
+2. Call the appropriate tool
 3. Execute the web search
 4. Use the results to answer your question
 
@@ -145,7 +145,7 @@ poetry install
 
 ## 🎯 What's Working Now
 
-1. ✅ **99% Function Calling** - MLX Omni Server with Llama-3.2-3B
+1. ✅ **Function calling** - MLX Omni Server with Llama-3.2-3B
 2. ✅ **Web Search** - Real-time information from DuckDuckGo
 3. ✅ **Weather Queries** - Current weather for any location
 4. ✅ **General Search** - Any web search query
@@ -162,8 +162,8 @@ poetry install
 **Status:** ✅ Running
 
 **Models Available:**
-- mlx-community/Llama-3.2-3B-Instruct-4bit (99.6% function calling)
-- mlx-community/Llama-3.1-8B-Instruct-4bit (99.0% function calling)
+- mlx-community/Llama-3.2-3B-Instruct-4bit
+- mlx-community/Llama-3.1-8B-Instruct-4bit
 - mlx-community/Qwen2.5-Coder-7B-Instruct-4bit
 - And 3 more...
 
@@ -177,7 +177,6 @@ poetry install
 - ✅ Search the web for information
 - ✅ Build LangChain agents with web search
 - ✅ Use OpenAI SDK with local server
-- ✅ Deploy production-ready AI applications
 
 **Try it now:**
 1. Open http://localhost:7006
@@ -187,7 +186,5 @@ poetry install
 
 ---
 
-**Status:** ✅ **ALL ISSUES RESOLVED - PRODUCTION READY**
-**Function Calling:** 🚀 **99% Accuracy**
 **Web Search:** 🌐 **WORKING**
 **Last Updated:** October 18, 2025

@@ -287,7 +287,7 @@ start_ui() {
 # ============================================================================
 
 start_services() {
-    print_info "Starting MLX Omni Server (99% Function Calling Accuracy)..."
+    print_info "Starting MLX Omni Server..."
     echo ""
 
     # Show configuration summary
@@ -327,7 +327,6 @@ start_services() {
     echo ""
     print_success "=========================================="
     print_success "✅ MLX Omni Server is running!"
-    print_success "🚀 99% Function Calling Accuracy"
     print_success "=========================================="
     echo ""
     print_info "API Server:  http://localhost:$API_PORT"

@@ -1,6 +1,6 @@
 """
 LangChain Function Calling with MLX Omni Server
-Demonstrates 99% accuracy function calling on Apple Silicon
+Demonstrates function calling on Apple Silicon
 """
 
 import os
@@ -84,7 +84,7 @@ agent_executor = AgentExecutor(agent=agent, tools=tools, verbose=True)
 
 # Test function calling
 print("=" * 80)
-print("MLX Omni Server - LangChain Function Calling (99% Accuracy)")
+print("MLX Omni Server - LangChain Function Calling")
 print("=" * 80)
 
 test_queries = [

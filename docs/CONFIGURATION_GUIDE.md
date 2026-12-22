@@ -53,9 +53,9 @@ MODEL_CACHE_DIR=./models
 HF_TOKEN=                     # Optional: For gated models
 ```
 
-**Supported Models for 99% Function Calling:**
-- Qwen2.5-3B-4bit (99.0% accuracy)
-- Llama3.2-3B-4bit (99.6% accuracy)
+**Models suggested for function calling:**
+- Qwen2.5-3B-4bit
+- Llama3.2-3B-4bit
 
 ### 3. Performance Tuning
 
@@ -74,7 +74,7 @@ REQUEST_TIMEOUT=300           # Request timeout in seconds
 
 ```bash
 # Core Features
-ENABLE_FUNCTION_CALLING=true  # 99% accurate tool calling
+ENABLE_FUNCTION_CALLING=true  # tool calling
 ENABLE_STREAMING=true         # Streaming responses
 ENABLE_WEB_SEARCH=true        # Web search capability
 ENABLE_CODE_EXECUTION=false   # Code execution (use with caution)

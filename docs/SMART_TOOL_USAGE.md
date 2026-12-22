@@ -160,7 +160,6 @@ genuinely requires external information or capabilities.
 - ✅ Default: Clean chat interface
 - ✅ Tools: Available but opt-in
 - ✅ Responses: Natural, varied, contextual
-- ✅ Plus: 99% function calling accuracy when you need it!
 
 ## Testing
 

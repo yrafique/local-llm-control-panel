@@ -1,7 +1,7 @@
 [tool.poetry]
 name = "mlx-openai-local"
 version = "2.0.0"
-description = "MLX Omni Server - Local LLM with 99% Function Calling Accuracy"
+description = "Control panel, tools and document search for a local LLM on Apple Silicon, built on mlx-omni-server"
 authors = ["Your Name <your.email@example.com>"]
 readme = "README.md"
 package-mode = false
