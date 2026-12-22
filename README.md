@@ -57,8 +57,8 @@ Every tool registers its description and its function in [`server/tools/registry
 You need a Mac with Apple silicon, Python 3.11 or later (tested on 3.12) and [Poetry](https://python-poetry.org).
 
 ```bash
-git clone https://github.com/yrafique/AI-Tools-MLX-Omni-Server.git
-cd AI-Tools-MLX-Omni-Server
+git clone https://github.com/yrafique/local-llm-control-panel.git
+cd local-llm-control-panel
 
 cp .env.example .env
 sed -i '' -e 's/^LOG_LEVEL=.*/LOG_LEVEL=INFO/' \
