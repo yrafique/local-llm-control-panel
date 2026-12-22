@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """
 Test script to verify stock queries work with company names
+Run from the repo root: PYTHONPATH=. poetry run python tests/stock_queries_check.py
 """
 
 from server.tools.financial_data import get_stock_price

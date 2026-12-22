@@ -7,7 +7,7 @@
 
 The MLX Omni Server implements the **OpenAI-compatible API standard**, which means:
 
-1. **The server ONLY generates tool calls** (with 99% accuracy)
+1. **The server ONLY generates tool calls**
 2. **The client MUST execute the tools** (your application code)
 3. **The client sends results back** to get the final answer
 
@@ -94,7 +94,7 @@ The server did its job! Now YOU must:
 
 Run this:
 ```bash
-python3 test_tool_execution.py
+python3 examples/tool_call_round_trip.py
 ```
 
 Output:
@@ -137,7 +137,7 @@ client = OpenAI(
     api_key="local-demo-key"
 )
 
-# See test_tool_execution.py for complete example
+# See examples/tool_call_round_trip.py for complete example
 ```
 
 ### Option 2: Use LangChain
@@ -162,8 +162,8 @@ That's why it "just works" in the UI!
 
 - MLX Omni Server: https://github.com/madroidmaq/mlx-omni-server
 - OpenAI Function Calling: https://platform.openai.com/docs/guides/function-calling
-- Your working example: `test_tool_execution.py`
+- Your working example: `examples/tool_call_round_trip.py`
 
 ## 🎓 Key Takeaway
 
-**Your server is working perfectly!** The 99% function calling accuracy means the model correctly identifies when and how to call tools. The execution is YOUR responsibility (by design).
+The model decides when and how to call a tool. The execution is YOUR responsibility (by design).

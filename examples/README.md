@@ -27,7 +27,7 @@ python3 examples/langchain_basic.py
 
 ### 2. Function Calling (`langchain_function_calling.py`)
 
-Demonstrates **99% accuracy function calling** with custom tools.
+Demonstrates function calling with custom tools.
 
 ```bash
 python3 examples/langchain_function_calling.py
@@ -40,7 +40,10 @@ python3 examples/langchain_function_calling.py
 - ReAct agent with tool calling
 - Verbose output showing reasoning
 
-**Sample output:**
+**Known issue:** with the locked `mlx-omni-server` 0.3.4, LangChain's agent streams the reply and receives the tool call as plain
+text, so the tool never runs. Passing `stream_runnable=False` to `AgentExecutor` fixes it.
+
+**Expected shape of the output:**
 ```
 Query: What is 15 multiplied by 23 plus 47?
 
@@ -50,6 +53,14 @@ Query: What is 15 multiplied by 23 plus 47?
 The result of 15 * 23 + 47 is 392
 
 ✅ Final Answer: The result is 392
+```
+
+### Without LangChain (`tool_call_round_trip.py`)
+
+The full round trip with the OpenAI SDK: ask, run the tool the model picked, send the result back, get the answer.
+
+```bash
+poetry run python examples/tool_call_round_trip.py
 ```
 
 ### 3. Streaming Responses (`langchain_streaming.py`)
@@ -90,13 +101,6 @@ def my_custom_tool(input: str) -> str:
 
 tools = [my_custom_tool]
 ```
-
-## Performance
-
-- **Model:** Qwen2.5-3B-Instruct-4bit
-- **Function Calling Accuracy:** 99%
-- **Latency:** ~1-2 seconds per response on M2 Pro
-- **Memory:** ~4GB RAM
 
 ## Troubleshooting
 
