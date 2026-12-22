@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-labelledby="t">
+<title id="t">A spark between two braces: a model calling a tool</title>
+<defs><linearGradient id="tile" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#C565F5"/><stop offset="1" stop-color="#8A35C2"/></linearGradient></defs>
+<rect width="512" height="512" rx="115" fill="url(#tile)"/>
+<g fill="none" stroke="#fff" stroke-width="28" stroke-linecap="round" stroke-linejoin="round">
+<path d="M190 122h-12a36 36 0 0 0-36 36v62a36 36 0 0 1-32 36a36 36 0 0 1 32 36v62a36 36 0 0 0 36 36h12"/>
+<path d="M322 122h12a36 36 0 0 1 36 36v62a36 36 0 0 0 32 36a36 36 0 0 0-32 36v62a36 36 0 0 1-36 36h-12"/></g>
+<path d="M256 178c8 50 28 70 78 78c-50 8-70 28-78 78c-8-50-28-70-78-78c50-8 70-28 78-78z" fill="#fff"/>
+</svg>

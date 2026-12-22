@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 600" width="640" height="600" role="img" aria-labelledby="t d" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif">
+<title id="t">How the parts fit together</title>
+<desc id="d">In this repository: a Streamlit control panel, a registry of 18 tools in 8 groups, and a start script. From other projects: mlx-omni-server, which serves an OpenAI-style API, the MLX model it runs, and the data sources. The panel asks the server, gets a tool call back, runs the tool, and shows the result.</desc>
+<rect width="640" height="600" rx="20" fill="#f6f8fa"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M1 1l8 4-8 4z" fill="#59636e"/></marker></defs>
+<rect x="28" y="26" width="22" height="22" rx="5" fill="#f0e2fb" stroke="#8a35c2" stroke-width="2"/>
+<text x="62" y="46" font-size="24" font-weight="400" fill="#59636e" text-anchor="start">in this repository</text>
+<rect x="300" y="26" width="22" height="22" rx="5" fill="#ffffff" stroke="#59636e" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="334" y="46" font-size="24" font-weight="400" fill="#59636e" text-anchor="start">other projects</text>
+<rect x="24" y="76" width="268" height="122" rx="16" fill="#f0e2fb" stroke="#8a35c2" stroke-width="2"/><text x="158" y="116" font-size="26" font-weight="700" fill="#1f2328" text-anchor="middle">Control panel</text><text x="158" y="148" font-size="24" font-weight="400" fill="#59636e" text-anchor="middle">Streamlit chat,</text><text x="158" y="178" font-size="24" font-weight="400" fill="#59636e" text-anchor="middle">port 7006</text>
+<rect x="348" y="76" width="268" height="122" rx="16" fill="#f0e2fb" stroke="#8a35c2" stroke-width="2"/><text x="482" y="116" font-size="26" font-weight="700" fill="#1f2328" text-anchor="middle">Tools</text><text x="482" y="148" font-size="24" font-weight="400" fill="#59636e" text-anchor="middle">18 in 8 groups,</text><text x="482" y="178" font-size="24" font-weight="400" fill="#59636e" text-anchor="middle">one registry</text>
+<path d="M298 137H342" fill="none" stroke="#59636e" stroke-width="3" stroke-linecap="round" marker-end="url(#a)" marker-start="url(#a)"/>
+<path d="M66 204V296" fill="none" stroke="#59636e" stroke-width="3" stroke-linecap="round" marker-end="url(#a)"/>
+<text x="80" y="258" font-size="24" font-weight="400" fill="#59636e" text-anchor="start">ask</text>
+<path d="M168 296V204" fill="none" stroke="#59636e" stroke-width="3" stroke-linecap="round" marker-end="url(#a)"/>
+<text x="182" y="258" font-size="24" font-weight="400" fill="#59636e" text-anchor="start">tool call</text>
+<path d="M482 204V296" fill="none" stroke="#59636e" stroke-width="3" stroke-linecap="round" marker-end="url(#a)" marker-start="url(#a)"/>
+<text x="498" y="258" font-size="24" font-weight="400" fill="#59636e" text-anchor="start">fetch</text>
+<rect x="24" y="302" width="268" height="122" rx="16" fill="#ffffff" stroke="#59636e" stroke-width="2" stroke-dasharray="7 6"/><text x="158" y="342" font-size="26" font-weight="700" fill="#1f2328" text-anchor="middle">mlx-omni-server</text><text x="158" y="374" font-size="24" font-weight="400" fill="#59636e" text-anchor="middle">OpenAI-style API,</text><text x="158" y="404" font-size="24" font-weight="400" fill="#59636e" text-anchor="middle">port 7007</text>
+<rect x="348" y="302" width="268" height="122" rx="16" fill="#ffffff" stroke="#59636e" stroke-width="2" stroke-dasharray="7 6"/><text x="482" y="342" font-size="26" font-weight="700" fill="#1f2328" text-anchor="middle">Data</text><text x="482" y="374" font-size="24" font-weight="400" fill="#59636e" text-anchor="middle">prices, web search,</text><text x="482" y="404" font-size="24" font-weight="400" fill="#59636e" text-anchor="middle">your documents</text>
+<path d="M158 430V474" fill="none" stroke="#59636e" stroke-width="3" stroke-linecap="round" marker-end="url(#a)" marker-start="url(#a)"/>
+<rect x="24" y="480" width="268" height="92" rx="16" fill="#ffffff" stroke="#59636e" stroke-width="2" stroke-dasharray="7 6"/><text x="158" y="520" font-size="26" font-weight="700" fill="#1f2328" text-anchor="middle">MLX model</text><text x="158" y="552" font-size="24" font-weight="400" fill="#59636e" text-anchor="middle">on the Mac's GPU</text>
+<rect x="348" y="480" width="268" height="92" rx="16" fill="#f0e2fb" stroke="#8a35c2" stroke-width="2"/><text x="482" y="520" font-size="26" font-weight="700" fill="#1f2328" text-anchor="middle">orchestrate.sh</text><text x="482" y="552" font-size="24" font-weight="400" fill="#59636e" text-anchor="middle">starts and stops both</text>
+</svg>

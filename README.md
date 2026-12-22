@@ -1,527 +1,179 @@
-# MLX Omni Server - Local LLM with 99% Function Calling
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/hero-dark.svg">
+    <img src="docs/assets/hero-light.svg" width="760" alt="Local LLM control panel: a model on your Mac that can use tools. The question 'Show me the price history of Apple stock over the last 6 months' becomes the tool call get_stock_history with AAPL and 6mo, which returns seven price candles from $308.91 to $342.12.">
+  </picture>
+</p>
 
-Production-quality OpenAI-compatible local LLM serving system for Apple Silicon using **MLX Omni Server**, delivering **99% function calling accuracy** with LangChain integration.
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-8a35c2" alt="Licence: MIT"></a>
+  <img src="https://img.shields.io/badge/Python-3.11%2B-555" alt="Python 3.11 or later">
+  <img src="https://img.shields.io/badge/macOS-Apple_silicon-555" alt="macOS on Apple silicon">
+</p>
 
-## 🚀 Key Features
+> **Built on [mlx-omni-server](https://github.com/madroidmaq/mlx-omni-server) by madroidmaq.** That project runs the model and provides the OpenAI-style API. It is installed as a dependency, not copied here. This repository adds what sits around it: the control panel, the tools, document search and the scripts that run it all.
 
-- **99% Function Calling Accuracy** - Industry-leading tool calling with Qwen2.5-3B and Llama3.2-3B
-- **OpenAI-Compatible API** - Drop-in replacement for OpenAI SDK and LangChain
-- **Apple Silicon Optimized** - Native MLX acceleration for M1/M2/M3/M4 chips
-- **RAG (Retrieval Augmented Generation)** 🧠 - Document ingestion (PDF/TXT/MD) + YouTube transcripts + vector search (NEW!)
-- **Advanced Model Management** 📊 - Memory estimation, performance tracking (tokens/sec, TTFT) (NEW!)
-- **Comprehensive Tools** - Web search, financial data, code execution, file analysis, voice transcription
-- **LangChain Ready** - Seamless integration with LangChain agents and tools
-- **Streamlit Control Panel** - Web UI for monitoring and testing
-- **Zero Configuration** - One command to start serving
+A language model on its own cannot look up a price or read your files. This project gives a small model, running on your own Mac, a set of tools it can ask for, and a chat window where you can watch it use them. The model stays on your machine; only the tools that need live data go online.
 
-## 📊 Performance
+## See it
 
-| Model | Size | Function Calling | Speed | Memory |
-|-------|------|------------------|-------|--------|
-| Qwen2.5-3B-4bit | 3B | **99.0%** | ~1-2s/response | ~4GB |
-| Llama3.2-3B-4bit | 3B | **99.6%** | ~1-2s/response | ~4GB |
-| Qwen2.5-0.5B-4bit | 0.5B | 80%+ | <1s/response | ~500MB |
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/panel-dark.png">
+    <img src="docs/assets/panel-light.png" width="838" alt="The control panel in a browser. Real-time Finance is switched on, the user asks for six months of Apple stock prices, and the panel shows a candlestick chart with volume.">
+  </picture>
+</p>
 
-*Tested on M2 Pro MacBook with 16GB RAM*
+A real session with a 1.5-billion-parameter model (`Qwen2.5-1.5B-Instruct-4bit`) on an M2 Pro with 16 GB of memory. The model chose the tool and its arguments. The panel ran it and drew the result.
 
-## Quick Start
+## How it works
 
-### Prerequisites
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/architecture-dark.svg">
+    <img src="docs/assets/architecture-light.svg" width="680" alt="The control panel sends a question to mlx-omni-server, which runs an MLX model and returns a tool call. The panel runs the tool from a registry of 18 tools in 8 groups, which fetches prices, web results or documents. A script starts and stops the panel and the server. The panel, tools and script are in this repository; the rest are other projects.">
+  </picture>
+</p>
 
-- macOS with Apple Silicon (M1/M2/M3/M4)
-- Python 3.11+
-- 8GB+ RAM (16GB recommended)
+1. The panel sends your question to the server, with a description of each tool you switched on.
+2. The model answers directly, or replies with a tool name and arguments.
+3. The panel checks that the arguments are valid JSON and runs the tool.
+4. It shows the result, or sends it back to the model for a written answer.
 
-### Installation & Startup
+| Tool group | What it does | In the chat panel |
+|---|---|---|
+| Finance | Stock prices and history (Yahoo Finance), crypto prices (CoinGecko) | Yes |
+| Web search, two groups | DuckDuckGo results, raw or summarised by the local model | Yes |
+| Tables | Turns data into Markdown tables | With finance or web search |
+| Voice | Speech to text (Whisper), text to speech | Yes |
+| Documents | Splits PDF, text, Markdown and YouTube transcripts, stores them in ChromaDB and searches them | Adding files works; [asking does not yet](#limits) |
+| Python code | Runs code and captures output and plots | From code only |
+| File analysis | Summarises CSV, Excel, JSON and images | From code only |
 
-**One Command - That's it!**
+Every tool registers its description and its function in [`server/tools/registry.py`](server/tools/registry.py), so adding one means adding a module and one entry there.
+
+## Quick start
+
+You need a Mac with Apple silicon, Python 3.11 or later (tested on 3.12) and [Poetry](https://python-poetry.org).
 
 ```bash
+git clone https://github.com/yrafique/AI-Tools-MLX-Omni-Server.git
+cd AI-Tools-MLX-Omni-Server
+
+cp .env.example .env
+sed -i '' -e 's/^LOG_LEVEL=.*/LOG_LEVEL=INFO/' \
+          -e 's/_HOST=0.0.0.0/_HOST=127.0.0.1/' \
+          -e 's#^DEFAULT_MODEL=.*#DEFAULT_MODEL=mlx-community/Qwen2.5-1.5B-Instruct-4bit#' .env
+
+poetry lock && poetry install
 ./scripts/orchestrate.sh --start
 ```
 
-The script automatically:
-- ✅ Creates virtual environment (`.venv/`)
-- ✅ Installs all dependencies
-- ✅ Starts API server (port 7007)
-- ✅ Starts UI server (port 7006)
-- ✅ Runs self-tests
-
-**Optional: Explicit Install**
+The `sed` line fixes a log level that stops the server from starting, keeps both ports private to your Mac, and picks a small model. The first start downloads that model, under 1 GB. Then open <http://localhost:7006>.
 
 ```bash
-# If you want to install dependencies separately first
-./scripts/orchestrate.sh --install
-```
-
-**Output:**
-```
-ℹ️  Starting MLX Omni Server (with 99% Function Calling Accuracy)...
-✅ Python 3 found: Python 3.13.5
-✅ Virtual environment activated
-ℹ️  Starting MLX Omni Server on port 7007...
-✅ MLX Omni Server started
-✅ API server is healthy
-✅ UI server started
-
-==========================================
-✅ MLX Omni Server is running!
-🚀 99% Function Calling Accuracy
-==========================================
-
-API Server:  http://localhost:7007
-UI Panel:    http://localhost:7006
-
-OpenAI-Compatible Endpoints:
-  - Chat: http://localhost:7007/v1/chat/completions
-  - Models: http://localhost:7007/v1/models
-
-LangChain Integration:
-  - OPENAI_API_BASE=http://localhost:7007/v1
-  - OPENAI_API_KEY=local-demo-key
-```
-
-### Test with curl
-
-```bash
-# List available models
-curl http://localhost:7007/v1/models | python3 -m json.tool
-
-# Simple chat
-curl -s -X POST http://localhost:7007/v1/chat/completions \
-  -H "Content-Type: application/json" \
-  -d '{
-    "model": "mlx-community/Qwen2.5-3B-Instruct-4bit",
-    "messages": [{"role": "user", "content": "Hello!"}],
-    "max_tokens": 50
-  }' | python3 -m json.tool
-
-# Function calling (99% accuracy!)
-curl -s -X POST http://localhost:7007/v1/chat/completions \
-  -H "Content-Type: application/json" \
-  -d '{
-    "model": "mlx-community/Qwen2.5-3B-Instruct-4bit",
-    "messages": [{"role": "user", "content": "Calculate 15 * 23 + 47"}],
-    "tools": [{
-      "type": "function",
-      "function": {
-        "name": "calculate",
-        "description": "Evaluate a mathematical expression",
-        "parameters": {
-          "type": "object",
-          "properties": {
-            "expression": {"type": "string", "description": "Math expression"}
-          },
-          "required": ["expression"]
-        }
-      }
-    }],
-    "tool_choice": "auto",
-    "max_tokens": 100
-  }' | python3 -m json.tool
-```
-
-## 🦜 LangChain Integration
-
-### Basic Chat
-
-```python
-from langchain_openai import ChatOpenAI
-
-llm = ChatOpenAI(
-    base_url="http://localhost:7007/v1",
-    api_key="local-demo-key",
-    model="mlx-community/Qwen2.5-3B-Instruct-4bit"
-)
-
-response = llm.invoke("What is MLX?")
-print(response.content)
-```
-
-### Function Calling with Agents
-
-```python
-from langchain_openai import ChatOpenAI
-from langchain.agents import tool, AgentExecutor, create_tool_calling_agent
-from langchain.prompts import ChatPromptTemplate
-
-# Configure LLM
-llm = ChatOpenAI(
-    base_url="http://localhost:7007/v1",
-    api_key="local-demo-key",
-    model="mlx-community/Qwen2.5-3B-Instruct-4bit"
-)
-
-# Define tools
-@tool
-def calculate(expression: str) -> str:
-    """Evaluate a mathematical expression."""
-    return str(eval(expression))  # Use safe eval in production
-
-@tool
-def get_weather(location: str) -> str:
-    """Get weather for a location."""
-    return f"Sunny, 22°C in {location}"
-
-# Create agent
-tools = [calculate, get_weather]
-prompt = ChatPromptTemplate.from_messages([
-    ("system", "You are a helpful assistant with tools."),
-    ("human", "{input}"),
-    ("placeholder", "{agent_scratchpad}"),
-])
-
-agent = create_tool_calling_agent(llm, tools, prompt)
-agent_executor = AgentExecutor(agent=agent, tools=tools, verbose=True)
-
-# Test
-result = agent_executor.invoke({"input": "What is 15 * 23 + 47?"})
-print(result['output'])
-```
-
-**See `examples/` directory for more LangChain examples!**
-
-## 🎛️ Control Panel
-
-Open http://localhost:7006 in your browser for the Streamlit UI:
-
-- **Chat Interface** - Test completions interactively
-- **Function Calling** - Test 99% accuracy tool calling
-- **Model Information** - View loaded model and available models
-- **Logs** - Real-time server logs
-- **Settings** - Adjust temperature, max_tokens, top_p
-
-## Configuration
-
-Edit `.env` file:
-
-```bash
-# Server configuration
-API_HOST=0.0.0.0
-API_PORT=7007
-UI_PORT=7006
-
-# Model (supports Qwen2.5 and Llama3.2 for 99% function calling)
-DEFAULT_MODEL=mlx-community/Qwen2.5-3B-Instruct-4bit
-
-# Available models
-ALLOWED_MODELS=mlx-community/Qwen2.5-0.5B-Instruct-4bit,mlx-community/Qwen2.5-3B-Instruct-4bit,mlx-community/Qwen2.5-7B-Instruct-4bit,mlx-community/Llama-3.2-3B-Instruct-4bit
-
-# Hugging Face (optional)
-HF_TOKEN=
-
-# Model cache
-MODEL_CACHE_DIR=./models
-
-# Performance
-MAX_TOKENS=512
-TEMPERATURE=0.7
-TOP_P=0.95
-```
-
-### Changing Models
-
-**Option 1: Update .env and restart**
-```bash
-# Edit .env
-DEFAULT_MODEL=mlx-community/Qwen2.5-7B-Instruct-4bit
-
-# Restart
-./scripts/orchestrate.sh --restart
-```
-
-**Option 2: Command line**
-```bash
-./scripts/orchestrate.sh --stop
-mlx-omni-server --model mlx-community/Llama-3.2-3B-Instruct-4bit --port 7007
-```
-
-## API Endpoints
-
-### GET /v1/models
-
-List available models.
-
-```bash
-curl http://localhost:7007/v1/models
-```
-
-**Response:**
-```json
-{
-  "object": "list",
-  "data": [
-    {
-      "id": "mlx-community/Qwen2.5-3B-Instruct-4bit",
-      "object": "model",
-      "owned_by": "organization"
-    }
-  ]
-}
-```
-
-### POST /v1/chat/completions
-
-Create a chat completion.
-
-```bash
-curl -X POST http://localhost:7007/v1/chat/completions \
-  -H "Content-Type: application/json" \
-  -d '{
-    "model": "mlx-community/Qwen2.5-3B-Instruct-4bit",
-    "messages": [
-      {"role": "system", "content": "You are a helpful assistant."},
-      {"role": "user", "content": "Hello!"}
-    ],
-    "temperature": 0.7,
-    "max_tokens": 100
-  }'
-```
-
-**Response:**
-```json
-{
-  "id": "chatcmpl-...",
-  "object": "chat.completion",
-  "model": "mlx-community/Qwen2.5-3B-Instruct-4bit",
-  "choices": [{
-    "index": 0,
-    "message": {
-      "role": "assistant",
-      "content": "Hello! How can I help you today?"
-    },
-    "finish_reason": "stop"
-  }],
-  "usage": {
-    "prompt_tokens": 15,
-    "completion_tokens": 10,
-    "total_tokens": 25
-  }
-}
-```
-
-### Streaming
-
-Set `"stream": true`:
-
-```bash
-curl -N -X POST http://localhost:7007/v1/chat/completions \
-  -H "Content-Type: application/json" \
-  -d '{
-    "model": "mlx-community/Qwen2.5-3B-Instruct-4bit",
-    "messages": [{"role": "user", "content": "Count to 5"}],
-    "stream": true
-  }'
-```
-
-## Function Calling (99% Accuracy)
-
-MLX Omni Server achieves **99% function calling accuracy** with Qwen2.5-3B and Llama3.2-3B models.
-
-**Example:**
-```bash
-curl -X POST http://localhost:7007/v1/chat/completions \
-  -H "Content-Type: application/json" \
-  -d '{
-    "model": "mlx-community/Qwen2.5-3B-Instruct-4bit",
-    "messages": [{"role": "user", "content": "What is 2+2?"}],
-    "tools": [{
-      "type": "function",
-      "function": {
-        "name": "calculate",
-        "description": "Evaluate math expressions",
-        "parameters": {
-          "type": "object",
-          "properties": {
-            "expression": {"type": "string"}
-          },
-          "required": ["expression"]
-        }
-      }
-    }],
-    "tool_choice": "auto"
-  }'
-```
-
-The model will correctly generate a tool call:
-```json
-{
-  "tool_calls": [{
-    "type": "function",
-    "function": {
-      "name": "calculate",
-      "arguments": "{\"expression\": \"2+2\"}"
-    }
-  }]
-}
-```
-
-## Using with OpenAI SDK
-
-```python
-from openai import OpenAI
-
-client = OpenAI(
-    base_url="http://localhost:7007/v1",
-    api_key="local-demo-key"
-)
-
-response = client.chat.completions.create(
-    model="mlx-community/Qwen2.5-3B-Instruct-4bit",
-    messages=[
-        {"role": "user", "content": "Hello!"}
-    ]
-)
-
-print(response.choices[0].message.content)
-```
-
-## Project Structure
-
-```
-mlx-openai-local/
-├── scripts/
-│   └── orchestrate.sh           # Process management (start/stop/restart)
-├── ui/
-│   └── ControlPanel.py          # Streamlit control panel
-├── examples/
-│   ├── langchain_basic.py       # LangChain chat example
-│   ├── langchain_function_calling.py  # Agent with tools
-│   └── langchain_streaming.py   # Streaming responses
-├── models/                      # Downloaded models (auto-created)
-├── logs/                        # Server logs
-├── .env                         # Configuration
-├── requirements.txt             # Dependencies (includes mlx-omni-server)
-└── README.md
-```
-
-## Management Commands
-
-```bash
-# Install dependencies (optional - automatic on first start)
-./scripts/orchestrate.sh --install
-
-# Start servers (auto-installs if needed)
-./scripts/orchestrate.sh --start
-
-# Stop servers
-./scripts/orchestrate.sh --stop
-
-# Restart servers
-./scripts/orchestrate.sh --restart
-
-# Check status
 ./scripts/orchestrate.sh --status
+./scripts/orchestrate.sh --stop
 ```
 
-**Note:** First time running `--start` automatically installs all dependencies!
+### Call it from code
 
-## Troubleshooting
-
-### Server won't start
+Ask the server directly, and it returns the tool call for you to run:
 
 ```bash
-# Check Python version
-python3 --version  # Must be 3.11+
-
-# Check if ports are in use
-lsof -i :7007
-lsof -i :7006
-
-# View logs
-tail -f logs/api.log
-tail -f logs/ui.log
-
-# Reinstall dependencies
-pip3 install -U mlx-omni-server
+curl -s http://localhost:7007/v1/chat/completions -H "Content-Type: application/json" -d '{
+  "model": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+  "temperature": 0.1,
+  "messages": [{"role": "user", "content": "What is 15 * 23 + 47?"}],
+  "tools": [{"type": "function", "function": {
+    "name": "calculate", "description": "Evaluate a mathematical expression",
+    "parameters": {"type": "object", "properties": {"expression": {"type": "string"}}, "required": ["expression"]}}}]
+}' | python3 -m json.tool
 ```
 
-### Model loading fails
+```json
+"tool_calls": [{
+  "id": "call_fac9d497",
+  "type": "function",
+  "function": {"name": "calculate", "arguments": "{\"expression\": \"15 * 23 + 47\"}"}
+}]
+```
 
-- Ensure you have enough RAM (4GB+ for 3B models)
-- Check internet connection for model download
-- Try a smaller model (0.5B) first
-- For gated models, set `HF_TOKEN` in `.env`
+Keep the temperature low. With 0.1 this request produced the right call 20 times out of 20. With the server default it managed 13; in one other run the model skipped the tool and answered 423, when the right answer is 392.
 
-### Function calling not working
+[`examples/tool_call_round_trip.py`](examples/tool_call_round_trip.py) shows the whole loop with the OpenAI SDK. The other [examples](examples/README.md) use LangChain.
 
-- Use Qwen2.5-3B or Llama3.2-3B for 99% accuracy
-- Smaller models (0.5B) have lower accuracy
-- Ensure tools are properly formatted (OpenAI schema)
-- Check that `tool_choice` is set to `"auto"`
+Search your own documents without the chat:
 
-### Out of memory
+```python
+from server.tools.registry import execute_tool
 
-- Use Qwen2.5-0.5B-Instruct-4bit (smallest model)
-- Reduce `MAX_TOKENS` in `.env`
-- Close other applications
-- Upgrade RAM
+execute_tool("ingest_document", {"file_path": "docs/CONFIGURATION_GUIDE.md"})
+hits = execute_tool("query_knowledge_base", {"query": "How do I change the port?", "k": 3})
+```
 
-## Why MLX Omni Server?
+### Settings
 
-| Feature | Custom MLX Server | MLX Omni Server |
-|---------|------------------|-----------------|
-| Function Calling | ❌ Not supported | ✅ 99% accuracy |
-| Model Support | Limited | Qwen, Llama, Mistral |
-| OpenAI Compatibility | Partial | Full |
-| LangChain Integration | Manual | Native |
-| Maintenance | DIY | Community-supported |
-| Performance | Good | Optimized |
+These are the settings in `.env` that the running code reads. The file lists others that have no effect yet.
 
-## Benchmark Results
+| Setting | Meaning |
+|---|---|
+| `DEFAULT_MODEL` | Model for the start-up test and for summarising web results |
+| `API_HOST`, `API_PORT` | Where the server listens |
+| `UI_HOST`, `UI_PORT` | Where the panel listens |
+| `OPENAI_API_BASE` | Address the web search tool uses to reach the server; change it if you change the port |
+| `LOG_LEVEL` | Must be upper case, for example `INFO` |
+| `UI_ENABLED`, `AUTO_START_UI`, `RUN_SELFTEST` | What the start script does |
 
-Function calling accuracy on math tasks:
+The chat uses the first model it finds in your Hugging Face cache, not `DEFAULT_MODEL`. See [larger models](docs/LARGER_MODELS.md).
 
-| Model | Before | After MLX Omni |
-|-------|--------|----------------|
-| Qwen2.5-3B-4bit | 48.4% | **99.0%** |
-| Llama3.2-3B-4bit | 2.9% | **99.6%** |
+## How well do small models choose tools?
 
-## Documentation
+Model size matters more than anything else here. In a spot check, ten questions were asked five times each, with eight finance and document tools on offer:
 
-Comprehensive documentation is available in the `docs/` directory:
+| Model | Right tool | Right tool and arguments |
+|---|---:|---:|
+| Qwen2.5 1.5B, 4-bit | 44 of 50 | 44 of 50 |
+| Qwen2.5 0.5B, 4-bit | 28 of 50 | 22 of 50 |
 
-### Main Guides
-- **[Enhanced Web Search Guide](docs/ENHANCED_WEB_SEARCH.md)** - Claude-like web search with AI processing
-- **[Quick Summary](docs/SUMMARY_CLAUDE_LIKE_SEARCH.md)** - Overview of enhanced search features
-- **[Project Structure](docs/PROJECT_STRUCTURE.md)** - Complete project organization
-- **[Tool Calling Guide](docs/TOOL_CALLING_GUIDE.md)** - Function calling tutorial
+The larger model failed every time on one question, "Search my documents for the refund policy". Ten questions are far too few for a benchmark, but they show where to look. Repeat it with [`tests/tool_choice_check.py`](tests/tool_choice_check.py); every answer is in [`docs/tool_choice_check.json`](docs/tool_choice_check.json).
 
-### Additional Documentation
-- [Fixes Applied](docs/FIXES_APPLIED.md) - UI fixes and optimizations
-- [Web Search Setup](docs/WEB_SEARCH_READY.md) - Basic web search configuration
-- [Function Calling Status](docs/FUNCTION_CALLING_STATUS.md) - Function calling details
-- [Cleanup Changelog](docs/CLEANUP_CHANGELOG.md) - Project cleanup history
+## Design decisions
 
-## Contributing
+- **Use a maintained server, and build around it.** An earlier version had its own server, still in `server/app.py`, that looked for tool calls by matching text. `mlx-omni-server` parses them properly for each model family, so the start script now runs that instead.
+- **Tools are off until you switch them on.** Small models use whatever they are offered, even to answer "hi". Fewer tools gives better answers.
+- **Show tool results directly.** Prices and charts go straight to the screen, so the model cannot misquote them.
+- **Treat tool arguments as untrusted.** Models send broken JSON and wrong types. [Five bugs](docs/BUG_FIXES.md) came from forgetting that.
 
-Contributions welcome! Areas for improvement:
+<a id="limits"></a>
 
-- Additional LangChain examples
-- Custom tool implementations
-- Performance benchmarks
-- Documentation improvements
+## Limits
 
-## Resources
+- **Asking about documents in the chat fails.** The search runs, but its result goes back to the server in the wrong format. Searching from code works.
+- **Python code runs without a sandbox**, with your permissions and no time limit. It is not connected to the chat. Keep it that way for a model you do not trust.
+- **There is no login.** `REQUIRE_API_KEY` is not enforced, so keep both ports on `127.0.0.1`.
+- **The sliders on the Settings tab are not connected** to the chat yet.
+- **Web search quality is poor** with the current search package, which often returns unrelated pages.
+- **The older tests do not pass.** `tests/test_chat.py` and `tests/test_direct_tool.py` were written for the earlier server.
+- **Voice was not checked** for this page. It also needs `ffmpeg`.
 
-- [MLX Framework](https://github.com/ml-explore/mlx) by Apple
-- [MLX Omni Server](https://github.com/madroidmaq/mlx-omni-server)
-- [LangChain Documentation](https://python.langchain.com/)
-- [OpenAI API Reference](https://platform.openai.com/docs/api-reference)
-- [MLX Community Models](https://huggingface.co/mlx-community)
+## Project layout
 
-## License
+```text
+ui/ControlPanel.py     the Streamlit panel
+server/tools/          the tools and their registry
+scripts/orchestrate.sh start, stop, status
+examples/              OpenAI SDK and LangChain examples
+tests/                 spot check, older tests
+docs/                  configuration, voice, bug notes
+server/app.py, smart_router.py, agents/   earlier versions, not used by the start script
+```
 
-MIT License
+## Credits and licence
 
-## Acknowledgments
+The code in this repository is under the [MIT licence](LICENSE).
 
-Built with:
-- [MLX Omni Server](https://github.com/madroidmaq/mlx-omni-server) for 99% function calling
-- [MLX](https://github.com/ml-explore/mlx) by Apple
-- [LangChain](https://python.langchain.com/) for agent framework
-- [Streamlit](https://streamlit.io/) for UI
-
----
-
-**MLX Omni Server** - 99% Function Calling Accuracy on Apple Silicon 🚀
+- **[mlx-omni-server](https://github.com/madroidmaq/mlx-omni-server)**, MIT, copyright 2025 madroidmaq: the model server.
+- **[MLX](https://github.com/ml-explore/mlx)** by Apple: the machine-learning framework underneath.
+- **[chat-with-mlx](https://github.com/qnguyen3/chat-with-mlx)** and **mlx-chat-app**, both MIT: ideas for the document search. No code was copied.
+- **[LangChain](https://github.com/langchain-ai/langchain), [ChromaDB](https://github.com/chroma-core/chroma) and [Streamlit](https://github.com/streamlit/streamlit)**: document search and the panel.

@@ -1,0 +1,1101 @@
+[
+ {
+  "measured_at": "2026-12-22T20:35:52+00:00",
+  "source": "tests/tool_choice_check.py",
+  "model": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+  "tools_offered": 8,
+  "conditions": "Darwin arm64, temperature 0.7 (the panel default), no system prompt",
+  "right_tool": 44,
+  "right_arguments": 44,
+  "answers": 50,
+  "rows": [
+   {
+    "question": "What is the current price of Apple stock?",
+    "expected": "get_stock_price",
+    "calls": [
+     [
+      "get_stock_price",
+      "{\"symbol\": \"AAPL\"}"
+     ]
+    ],
+    "right_tool": true,
+    "right_arguments": true
+   },
+   {
+    "question": "What is the current price of Apple stock?",
+    "expected": "get_stock_price",
+    "calls": [
+     [
+      "get_stock_price",
+      "{\"symbol\": \"AAPL\"}"
+     ]
+    ],
+    "right_tool": true,
+    "right_arguments": true
+   },
+   {
+    "question": "What is the current price of Apple stock?",
+    "expected": "get_stock_price",
+    "calls": [
+     [
+      "get_stock_price",
+      "{\"symbol\": \"AAPL\"}"
+     ]
+    ],
+    "right_tool": true,
+    "right_arguments": true
+   },
+   {
+    "question": "What is the current price of Apple stock?",
+    "expected": "get_stock_price",
+    "calls": [
+     [
+      "get_stock_price",
+      "{\"symbol\": \"AAPL\"}"
+     ]
+    ],
+    "right_tool": true,
+    "right_arguments": true
+   },
+   {
+    "question": "What is the current price of Apple stock?",
+    "expected": "get_stock_price",
+    "calls": [
+     [
+      "get_stock_price",
+      "{\"symbol\": \"AAPL\"}"
+     ]
+    ],
+    "right_tool": true,
+    "right_arguments": true
+   },
+   {
+    "question": "How much is one share of NVDA right now?",
+    "expected": "get_stock_price",
+    "calls": [
+     [
+      "get_stock_price",
+      "{\"symbol\": \"NVDA\"}"
+     ]
+    ],
+    "right_tool": true,
+    "right_arguments": true
+   },
+   {
+    "question": "How much is one share of NVDA right now?",
+    "expected": "get_stock_price",
+    "calls": [
+     [
+      "get_stock_price",
+      "{\"symbol\": \"NVDA\"}"
+     ]
+    ],
+    "right_tool": true,
+    "right_arguments": true
+   },
+   {
+    "question": "How much is one share of NVDA right now?",
+    "expected": "get_stock_price",
+    "calls": [
+     [
+      "get_stock_price",
+      "{\"symbol\": \"NVDA\"}"
+     ]
+    ],
+    "right_tool": true,
+    "right_arguments": true
+   },
+   {
+    "question": "How much is one share of NVDA right now?",
+    "expected": "get_stock_price",
+    "calls": [
+     [
+      "get_stock_price",
+      "{\"symbol\": \"NVDA\"}"
+     ]
+    ],
+    "right_tool": true,
+    "right_arguments": true
+   },
+   {
+    "question": "How much is one share of NVDA right now?",
+    "expected": "get_stock_price",
+    "calls": [
+     [
+      "get_stock_price",
+      "{\"symbol\": \"NVDA\"}"
+     ]
+    ],
+    "right_tool": true,
+    "right_arguments": true
+   },
+   {
+    "question": "What is Bitcoin trading at?",
+    "expected": "get_crypto_price",
+    "calls": [
+     [
+      "get_crypto_price",
+      "{\"symbol\": \"BTC\"}"
+     ]
+    ],
+    "right_tool": true,
+    "right_arguments": true
+   },
+   {
+    "question": "What is Bitcoin trading at?",
+    "expected": "get_crypto_price",
+    "calls": [
+     [
+      "get_crypto_price",
+      "{\"symbol\": \"BTC\"}"
+     ]
+    ],
+    "right_tool": true,
+    "right_arguments": true
+   },
+   {
+    "question": "What is Bitcoin trading at?",
+    "expected": "get_crypto_price",
+    "calls": [
+     [
+      "get_crypto_price",
+      "{\"symbol\": \"BTC\"}"
+     ]
+    ],
+    "right_tool": true,
+    "right_arguments": true
+   },
+   {
+    "question": "What is Bitcoin trading at?",
+    "expected": "get_crypto_price",
+    "calls": [],
+    "right_tool": false,
+    "right_arguments": false
+   },
+   {
+    "question": "What is Bitcoin trading at?",
+    "expected": "get_crypto_price",
+    "calls": [
+     [
+      "get_crypto_price",
+      "{\"symbol\": \"BTC\"}"
+     ]
+    ],
+    "right_tool": true,
+    "right_arguments": true
+   },
+   {
+    "question": "Give me the price of Ethereum in dollars.",
+    "expected": "get_crypto_price",
+    "calls": [
+     [
+      "get_crypto_price",
+      "{\"symbol\": \"ETH\"}"
+     ]
+    ],
+    "right_tool": true,
+    "right_arguments": true
+   },
+   {
+    "question": "Give me the price of Ethereum in dollars.",
+    "expected": "get_crypto_price",
+    "calls": [
+     [
+      "get_crypto_price",
+      "{\n\"symbol\": \"ETH\"\n}"
+     ]
+    ],
+    "right_tool": true,
+    "right_arguments": true
+   },
+   {
+    "question": "Give me the price of Ethereum in dollars.",
+    "expected": "get_crypto_price",
+    "calls": [
+     [
+      "get_crypto_price",
+      "{\"symbol\": \"ETH\"}"
+     ]
+    ],
+    "right_tool": true,
+    "right_arguments": true
+   },
+   {
+    "question": "Give me the price of Ethereum in dollars.",
+    "expected": "get_crypto_price",
+    "calls": [
+     [
+      "get_crypto_price",
+      "{\"symbol\": \"ETH\"}"
+     ]
+    ],
+    "right_tool": true,
+    "right_arguments": true
+   },
+   {
+    "question": "Give me the price of Ethereum in dollars.",
+    "expected": "get_crypto_price",
+    "calls": [
+     [
+      "get_crypto_price",
+      "{\"symbol\": \"ETH\"}"
+     ]
+    ],
+    "right_tool": true,
+    "right_arguments": true
+   },
+   {
+    "question": "Show the price history of Tesla stock over the last 6 months.",
+    "expected": "get_stock_history",
+    "calls": [
+     [
+      "get_stock_history",
+      "{\"symbol\": \"TSLA\", \"period\": \"6mo\", \"interval\": \"1mo\"}"
+     ]
+    ],
+    "right_tool": true,
+    "right_arguments": true
+   },
+   {
+    "question": "Show the price history of Tesla stock over the last 6 months.",
+    "expected": "get_stock_history",
+    "calls": [
+     [
+      "get_stock_history",
+      "{\"symbol\": \"TSLA\", \"period\": \"6mo\", \"interval\": \"1mo\"}"
+     ]
+    ],
+    "right_tool": true,
+    "right_arguments": true
+   },
+   {
+    "question": "Show the price history of Tesla stock over the last 6 months.",
+    "expected": "get_stock_history",
+    "calls": [
+     [
+      "get_stock_history",
+      "{\"symbol\": \"TSLA\", \"period\": \"6mo\"}"
+     ]
+    ],
+    "right_tool": true,
+    "right_arguments": true
+   },
+   {
+    "question": "Show the price history of Tesla stock over the last 6 months.",
+    "expected": "get_stock_history",
+    "calls": [
+     [
+      "get_stock_history",
+      "{\"symbol\": \"TSLA\", \"period\": \"6mo\", \"interval\": \"1mo\"}"
+     ]
+    ],
+    "right_tool": true,
+    "right_arguments": true
+   },
+   {
+    "question": "Show the price history of Tesla stock over the last 6 months.",
+    "expected": "get_stock_history",
+    "calls": [
+     [
+      "get_stock_history",
+      "{\"symbol\": \"TSLA\", \"period\": \"6mo\", \"interval\": \"1mo\"}"
+     ]
+    ],
+    "right_tool": true,
+    "right_arguments": true
+   },
+   {
+    "question": "Chart Microsoft shares for the past year.",
+    "expected": "get_stock_history",
+    "calls": [
+     [
+      "get_stock_history",
+      "{\"symbol\": \"MSFT\", \"period\": \"1y\", \"interval\": \"1mo\"}"
+     ]
+    ],
+    "right_tool": true,
+    "right_arguments": true
+   },
+   {
+    "question": "Chart Microsoft shares for the past year.",
+    "expected": "get_stock_history",
+    "calls": [
+     [
+      "get_stock_history",
+      "{\"symbol\": \"MSFT\", \"period\": \"1y\", \"interval\": \"1mo\"}"
+     ]
+    ],
+    "right_tool": true,
+    "right_arguments": true
+   },
+   {
+    "question": "Chart Microsoft shares for the past year.",
+    "expected": "get_stock_history",
+    "calls": [
+     [
+      "get_stock_history",
+      "{\"symbol\": \"MSFT\", \"period\": \"1y\", \"interval\": \"1mo\"}"
+     ]
+    ],
+    "right_tool": true,
+    "right_arguments": true
+   },
+   {
+    "question": "Chart Microsoft shares for the past year.",
+    "expected": "get_stock_history",
+    "calls": [
+     [
+      "get_stock_history",
+      "{\"symbol\": \"MSFT\", \"period\": \"1y\", \"interval\": \"1mo\"}"
+     ]
+    ],
+    "right_tool": true,
+    "right_arguments": true
+   },
+   {
+    "question": "Chart Microsoft shares for the past year.",
+    "expected": "get_stock_history",
+    "calls": [
+     [
+      "get_stock_history",
+      "{\"symbol\": \"MSFT\", \"period\": \"1y\", \"interval\": \"1mo\"}"
+     ]
+    ],
+    "right_tool": true,
+    "right_arguments": true
+   },
+   {
+    "question": "Search my documents for the refund policy.",
+    "expected": "query_knowledge_base",
+    "calls": [],
+    "right_tool": false,
+    "right_arguments": false
+   },
+   {
+    "question": "Search my documents for the refund policy.",
+    "expected": "query_knowledge_base",
+    "calls": [
+     [
+      "ingest_document",
+      "{\"file_path\": \"refund_policy.pdf\"}"
+     ]
+    ],
+    "right_tool": false,
+    "right_arguments": false
+   },
+   {
+    "question": "Search my documents for the refund policy.",
+    "expected": "query_knowledge_base",
+    "calls": [
+     [
+      "ingest_document",
+      "{\"file_path\": \"refund_policy.pdf\"}"
+     ]
+    ],
+    "right_tool": false,
+    "right_arguments": false
+   },
+   {
+    "question": "Search my documents for the refund policy.",
+    "expected": "query_knowledge_base",
+    "calls": [
+     [
+      "ingest_document",
+      "{\"file_path\": \"/path/to/document.pdf\"}"
+     ]
+    ],
+    "right_tool": false,
+    "right_arguments": false
+   },
+   {
+    "question": "Search my documents for the refund policy.",
+    "expected": "query_knowledge_base",
+    "calls": [],
+    "right_tool": false,
+    "right_arguments": false
+   },
+   {
+    "question": "How many documents are in the knowledge base?",
+    "expected": "get_knowledge_base_stats",
+    "calls": [
+     [
+      "get_knowledge_base_stats",
+      "{}"
+     ]
+    ],
+    "right_tool": true,
+    "right_arguments": true
+   },
+   {
+    "question": "How many documents are in the knowledge base?",
+    "expected": "get_knowledge_base_stats",
+    "calls": [
+     [
+      "get_knowledge_base_stats",
+      "{}"
+     ]
+    ],
+    "right_tool": true,
+    "right_arguments": true
+   },
+   {
+    "question": "How many documents are in the knowledge base?",
+    "expected": "get_knowledge_base_stats",
+    "calls": [
+     [
+      "get_knowledge_base_stats",
+      "{}"
+     ]
+    ],
+    "right_tool": true,
+    "right_arguments": true
+   },
+   {
+    "question": "How many documents are in the knowledge base?",
+    "expected": "get_knowledge_base_stats",
+    "calls": [
+     [
+      "get_knowledge_base_stats",
+      "{}"
+     ]
+    ],
+    "right_tool": true,
+    "right_arguments": true
+   },
+   {
+    "question": "How many documents are in the knowledge base?",
+    "expected": "get_knowledge_base_stats",
+    "calls": [
+     [
+      "get_knowledge_base_stats",
+      "{}"
+     ]
+    ],
+    "right_tool": true,
+    "right_arguments": true
+   },
+   {
+    "question": "Hello, how are you?",
+    "expected": null,
+    "calls": [],
+    "right_tool": true,
+    "right_arguments": true
+   },
+   {
+    "question": "Hello, how are you?",
+    "expected": null,
+    "calls": [],
+    "right_tool": true,
+    "right_arguments": true
+   },
+   {
+    "question": "Hello, how are you?",
+    "expected": null,
+    "calls": [],
+    "right_tool": true,
+    "right_arguments": true
+   },
+   {
+    "question": "Hello, how are you?",
+    "expected": null,
+    "calls": [],
+    "right_tool": true,
+    "right_arguments": true
+   },
+   {
+    "question": "Hello, how are you?",
+    "expected": null,
+    "calls": [],
+    "right_tool": true,
+    "right_arguments": true
+   },
+   {
+    "question": "What is the capital of France?",
+    "expected": null,
+    "calls": [],
+    "right_tool": true,
+    "right_arguments": true
+   },
+   {
+    "question": "What is the capital of France?",
+    "expected": null,
+    "calls": [],
+    "right_tool": true,
+    "right_arguments": true
+   },
+   {
+    "question": "What is the capital of France?",
+    "expected": null,
+    "calls": [],
+    "right_tool": true,
+    "right_arguments": true
+   },
+   {
+    "question": "What is the capital of France?",
+    "expected": null,
+    "calls": [],
+    "right_tool": true,
+    "right_arguments": true
+   },
+   {
+    "question": "What is the capital of France?",
+    "expected": null,
+    "calls": [],
+    "right_tool": true,
+    "right_arguments": true
+   }
+  ]
+ },
+ {
+  "measured_at": "2026-12-22T20:36:17+00:00",
+  "source": "tests/tool_choice_check.py",
+  "model": "mlx-community/Qwen2.5-0.5B-Instruct-4bit",
+  "tools_offered": 8,
+  "conditions": "Darwin arm64, temperature 0.7 (the panel default), no system prompt",
+  "right_tool": 28,
+  "right_arguments": 22,
+  "answers": 50,
+  "rows": [
+   {
+    "question": "What is the current price of Apple stock?",
+    "expected": "get_stock_price",
+    "calls": [
+     [
+      "get_stock_price",
+      "{\"symbol\": \"AAPL\", \"toolbench_rapidapi_key\": \"your_api_key\"}"
+     ]
+    ],
+    "right_tool": true,
+    "right_arguments": true
+   },
+   {
+    "question": "What is the current price of Apple stock?",
+    "expected": "get_stock_price",
+    "calls": [
+     [
+      "get_stock_price",
+      "{\"symbol\": \"AAPL\"}"
+     ]
+    ],
+    "right_tool": true,
+    "right_arguments": true
+   },
+   {
+    "question": "What is the current price of Apple stock?",
+    "expected": "get_stock_price",
+    "calls": [
+     [
+      "get_stock_price",
+      "{\n    \"symbol\": \"AAPL\"\n  }"
+     ]
+    ],
+    "right_tool": true,
+    "right_arguments": true
+   },
+   {
+    "question": "What is the current price of Apple stock?",
+    "expected": "get_stock_price",
+    "calls": [
+     [
+      "get_stock_price",
+      "{\"symbol\": \"AAPL\"}"
+     ]
+    ],
+    "right_tool": true,
+    "right_arguments": true
+   },
+   {
+    "question": "What is the current price of Apple stock?",
+    "expected": "get_stock_price",
+    "calls": [
+     [
+      "get_stock_price",
+      "{\"symbol\": \"AAPL\", \"use_mmr\": true}"
+     ]
+    ],
+    "right_tool": true,
+    "right_arguments": true
+   },
+   {
+    "question": "How much is one share of NVDA right now?",
+    "expected": "get_stock_price",
+    "calls": [
+     [
+      "get_stock_price",
+      "{\"symbol\": \"NVDA\"}"
+     ]
+    ],
+    "right_tool": true,
+    "right_arguments": true
+   },
+   {
+    "question": "How much is one share of NVDA right now?",
+    "expected": "get_stock_price",
+    "calls": [
+     [
+      "get_stock_price",
+      "{\"symbol\": \"NVDA\"}"
+     ]
+    ],
+    "right_tool": true,
+    "right_arguments": true
+   },
+   {
+    "question": "How much is one share of NVDA right now?",
+    "expected": "get_stock_price",
+    "calls": [
+     [
+      "get_stock_price",
+      "{\"symbol\": \"NVDA\"}"
+     ]
+    ],
+    "right_tool": true,
+    "right_arguments": true
+   },
+   {
+    "question": "How much is one share of NVDA right now?",
+    "expected": "get_stock_price",
+    "calls": [
+     [
+      "get_stock_price",
+      "{\"symbol\": \"NVDA\"}"
+     ]
+    ],
+    "right_tool": true,
+    "right_arguments": true
+   },
+   {
+    "question": "How much is one share of NVDA right now?",
+    "expected": "get_stock_price",
+    "calls": [
+     [
+      "get_stock_price",
+      "{\"symbol\": \"NVDA\"}"
+     ]
+    ],
+    "right_tool": true,
+    "right_arguments": true
+   },
+   {
+    "question": "What is Bitcoin trading at?",
+    "expected": "get_crypto_price",
+    "calls": [
+     [
+      "get_stock_history",
+      "{\"symbol\": \"BTC\", \"period\": \"1d\", \"interval\": \"1d\"}"
+     ]
+    ],
+    "right_tool": false,
+    "right_arguments": false
+   },
+   {
+    "question": "What is Bitcoin trading at?",
+    "expected": "get_crypto_price",
+    "calls": [],
+    "right_tool": false,
+    "right_arguments": false
+   },
+   {
+    "question": "What is Bitcoin trading at?",
+    "expected": "get_crypto_price",
+    "calls": [],
+    "right_tool": false,
+    "right_arguments": false
+   },
+   {
+    "question": "What is Bitcoin trading at?",
+    "expected": "get_crypto_price",
+    "calls": [],
+    "right_tool": false,
+    "right_arguments": false
+   },
+   {
+    "question": "What is Bitcoin trading at?",
+    "expected": "get_crypto_price",
+    "calls": [
+     [
+      "get_stock_history",
+      "{\"symbol\": \"BTC\", \"period\": \"1d\", \"interval\": \"1d\"}"
+     ]
+    ],
+    "right_tool": false,
+    "right_arguments": false
+   },
+   {
+    "question": "Give me the price of Ethereum in dollars.",
+    "expected": "get_crypto_price",
+    "calls": [
+     [
+      "get_stock_price",
+      "{\"symbol\": \"ETH\"}"
+     ]
+    ],
+    "right_tool": false,
+    "right_arguments": false
+   },
+   {
+    "question": "Give me the price of Ethereum in dollars.",
+    "expected": "get_crypto_price",
+    "calls": [
+     [
+      "get_stock_price",
+      "{\"symbol\": \"ETH\"}"
+     ]
+    ],
+    "right_tool": false,
+    "right_arguments": false
+   },
+   {
+    "question": "Give me the price of Ethereum in dollars.",
+    "expected": "get_crypto_price",
+    "calls": [
+     [
+      "get_stock_price",
+      "{\"symbol\": \"ETH\"}"
+     ]
+    ],
+    "right_tool": false,
+    "right_arguments": false
+   },
+   {
+    "question": "Give me the price of Ethereum in dollars.",
+    "expected": "get_crypto_price",
+    "calls": [
+     [
+      "get_crypto_price",
+      "{\"symbol\": \"ETH\"}"
+     ]
+    ],
+    "right_tool": true,
+    "right_arguments": true
+   },
+   {
+    "question": "Give me the price of Ethereum in dollars.",
+    "expected": "get_crypto_price",
+    "calls": [
+     [
+      "get_stock_price",
+      "{\"symbol\": \"ETH\"}"
+     ]
+    ],
+    "right_tool": false,
+    "right_arguments": false
+   },
+   {
+    "question": "Show the price history of Tesla stock over the last 6 months.",
+    "expected": "get_stock_history",
+    "calls": [
+     [
+      "get_stock_history",
+      "{\"symbol\": \"TSLA\", \"period\": \"1mo\", \"interval\": \"1d\"}"
+     ]
+    ],
+    "right_tool": true,
+    "right_arguments": false
+   },
+   {
+    "question": "Show the price history of Tesla stock over the last 6 months.",
+    "expected": "get_stock_history",
+    "calls": [
+     [
+      "get_stock_history",
+      "{\"symbol\": \"TSLA\", \"period\": \"1m\", \"interval\": \"1d\"}"
+     ]
+    ],
+    "right_tool": true,
+    "right_arguments": false
+   },
+   {
+    "question": "Show the price history of Tesla stock over the last 6 months.",
+    "expected": "get_stock_history",
+    "calls": [
+     [
+      "get_stock_history",
+      "{\"symbol\": \"TSLA\", \"period\": \"1d\", \"interval\": \"1d\"}"
+     ]
+    ],
+    "right_tool": true,
+    "right_arguments": false
+   },
+   {
+    "question": "Show the price history of Tesla stock over the last 6 months.",
+    "expected": "get_stock_history",
+    "calls": [
+     [
+      "get_stock_history",
+      "{\"symbol\": \"TSLA\", \"period\": \"1mo\", \"interval\": \"1d\"}"
+     ]
+    ],
+    "right_tool": true,
+    "right_arguments": false
+   },
+   {
+    "question": "Show the price history of Tesla stock over the last 6 months.",
+    "expected": "get_stock_history",
+    "calls": [
+     [
+      "get_stock_history",
+      "{\"symbol\": \"TSLA\", \"period\": \"1mo\", \"interval\": \"1d\"}"
+     ]
+    ],
+    "right_tool": true,
+    "right_arguments": false
+   },
+   {
+    "question": "Chart Microsoft shares for the past year.",
+    "expected": "get_stock_history",
+    "calls": [
+     [
+      "get_stock_history",
+      "{\"symbol\": \"MSFT\", \"period\": \"1d\", \"interval\": \"1d\"}"
+     ]
+    ],
+    "right_tool": true,
+    "right_arguments": false
+   },
+   {
+    "question": "Chart Microsoft shares for the past year.",
+    "expected": "get_stock_history",
+    "calls": [
+     [
+      "get_stock_history",
+      "{\"symbol\": \"MSFT\", \"period\": \"1y\", \"interval\": \"1d\"}"
+     ]
+    ],
+    "right_tool": true,
+    "right_arguments": true
+   },
+   {
+    "question": "Chart Microsoft shares for the past year.",
+    "expected": "get_stock_history",
+    "calls": [
+     [
+      "get_stock_history",
+      "{\"symbol\": \"MSFT\", \"period\": \"1y\", \"interval\": \"1d\"}"
+     ]
+    ],
+    "right_tool": true,
+    "right_arguments": true
+   },
+   {
+    "question": "Chart Microsoft shares for the past year.",
+    "expected": "get_stock_history",
+    "calls": [
+     [
+      "get_stock_history",
+      "{\"symbol\": \"MSFT\", \"period\": \"1y\", \"interval\": \"1d\"}"
+     ]
+    ],
+    "right_tool": true,
+    "right_arguments": true
+   },
+   {
+    "question": "Chart Microsoft shares for the past year.",
+    "expected": "get_stock_history",
+    "calls": [
+     [
+      "get_stock_history",
+      "{\"symbol\": \"MSFT\", \"period\": \"1y\", \"interval\": \"1d\"}"
+     ]
+    ],
+    "right_tool": true,
+    "right_arguments": true
+   },
+   {
+    "question": "Search my documents for the refund policy.",
+    "expected": "query_knowledge_base",
+    "calls": [
+     [
+      "ingest_youtube",
+      "{\"youtube_url\": \"https://www.youtube.com/watch?v=VIDEO_ID\"}"
+     ]
+    ],
+    "right_tool": false,
+    "right_arguments": false
+   },
+   {
+    "question": "Search my documents for the refund policy.",
+    "expected": "query_knowledge_base",
+    "calls": [
+     [
+      "ingest_document",
+      "{\"file_path\": \"path/to/document.txt\"}"
+     ]
+    ],
+    "right_tool": false,
+    "right_arguments": false
+   },
+   {
+    "question": "Search my documents for the refund policy.",
+    "expected": "query_knowledge_base",
+    "calls": [],
+    "right_tool": false,
+    "right_arguments": false
+   },
+   {
+    "question": "Search my documents for the refund policy.",
+    "expected": "query_knowledge_base",
+    "calls": [
+     [
+      "ingest_document",
+      "{\"file_path\": \"/path/to/document.txt\"}"
+     ]
+    ],
+    "right_tool": false,
+    "right_arguments": false
+   },
+   {
+    "question": "Search my documents for the refund policy.",
+    "expected": "query_knowledge_base",
+    "calls": [
+     [
+      "ingest_document",
+      "{\"file_path\": \"/path/to/documents/documents.txt\"}"
+     ]
+    ],
+    "right_tool": false,
+    "right_arguments": false
+   },
+   {
+    "question": "How many documents are in the knowledge base?",
+    "expected": "get_knowledge_base_stats",
+    "calls": [],
+    "right_tool": false,
+    "right_arguments": false
+   },
+   {
+    "question": "How many documents are in the knowledge base?",
+    "expected": "get_knowledge_base_stats",
+    "calls": [
+     [
+      "get_knowledge_base_stats",
+      "{}"
+     ]
+    ],
+    "right_tool": true,
+    "right_arguments": true
+   },
+   {
+    "question": "How many documents are in the knowledge base?",
+    "expected": "get_knowledge_base_stats",
+    "calls": [],
+    "right_tool": false,
+    "right_arguments": false
+   },
+   {
+    "question": "How many documents are in the knowledge base?",
+    "expected": "get_knowledge_base_stats",
+    "calls": [],
+    "right_tool": false,
+    "right_arguments": false
+   },
+   {
+    "question": "How many documents are in the knowledge base?",
+    "expected": "get_knowledge_base_stats",
+    "calls": [
+     [
+      "get_knowledge_base_stats",
+      "{}"
+     ]
+    ],
+    "right_tool": true,
+    "right_arguments": true
+   },
+   {
+    "question": "Hello, how are you?",
+    "expected": null,
+    "calls": [],
+    "right_tool": true,
+    "right_arguments": true
+   },
+   {
+    "question": "Hello, how are you?",
+    "expected": null,
+    "calls": [],
+    "right_tool": true,
+    "right_arguments": true
+   },
+   {
+    "question": "Hello, how are you?",
+    "expected": null,
+    "calls": [],
+    "right_tool": true,
+    "right_arguments": true
+   },
+   {
+    "question": "Hello, how are you?",
+    "expected": null,
+    "calls": [],
+    "right_tool": true,
+    "right_arguments": true
+   },
+   {
+    "question": "Hello, how are you?",
+    "expected": null,
+    "calls": [],
+    "right_tool": true,
+    "right_arguments": true
+   },
+   {
+    "question": "What is the capital of France?",
+    "expected": null,
+    "calls": [
+     [
+      "get_stock_price",
+      "{\"symbol\": \"AAPL\"}"
+     ]
+    ],
+    "right_tool": false,
+    "right_arguments": false
+   },
+   {
+    "question": "What is the capital of France?",
+    "expected": null,
+    "calls": [
+     [
+      "get_stock_price",
+      "{\"symbol\": \"FRFR\"}"
+     ]
+    ],
+    "right_tool": false,
+    "right_arguments": false
+   },
+   {
+    "question": "What is the capital of France?",
+    "expected": null,
+    "calls": [
+     [
+      "get_stock_price",
+      "{\"symbol\": \"AAPL\"}"
+     ]
+    ],
+    "right_tool": false,
+    "right_arguments": false
+   },
+   {
+    "question": "What is the capital of France?",
+    "expected": null,
+    "calls": [
+     [
+      "get_stock_history",
+      "{\"symbol\": \"EUR\"}"
+     ]
+    ],
+    "right_tool": false,
+    "right_arguments": false
+   },
+   {
+    "question": "What is the capital of France?",
+    "expected": null,
+    "calls": [
+     [
+      "get_stock_price",
+      "{\"symbol\": \"FRF\"}"
+     ]
+    ],
+    "right_tool": false,
+    "right_arguments": false
+   }
+  ]
+ }
+]

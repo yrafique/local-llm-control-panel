@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" width="1280" height="640" role="img" aria-labelledby="t d" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif">
+<title id="t">Local LLM control panel</title>
+<desc id="d">Icon, name, a tool call and its result.</desc>
+<rect width="1280" height="640" rx="0" fill="#f6f8fa"/>
+<svg x="80" y="72" width="150" height="150" viewBox="0 0 512 512">
+<defs><linearGradient id="tile" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#C565F5"/><stop offset="1" stop-color="#8A35C2"/></linearGradient></defs>
+<rect width="512" height="512" rx="115" fill="url(#tile)"/>
+<g fill="none" stroke="#fff" stroke-width="28" stroke-linecap="round" stroke-linejoin="round">
+<path d="M190 122h-12a36 36 0 0 0-36 36v62a36 36 0 0 1-32 36a36 36 0 0 1 32 36v62a36 36 0 0 0 36 36h12"/>
+<path d="M322 122h12a36 36 0 0 1 36 36v62a36 36 0 0 0 32 36a36 36 0 0 0-32 36v62a36 36 0 0 1-36 36h-12"/></g>
+<path d="M256 178c8 50 28 70 78 78c-50 8-70 28-78 78c-8-50-28-70-78-78c50-8 70-28 78-78z" fill="#fff"/>
+</svg>
+<text x="266" y="138" font-size="72" font-weight="700" fill="#1f2328" text-anchor="start" letter-spacing="-0.6">Local LLM control panel</text>
+<text x="268" y="200" font-size="38" font-weight="400" fill="#59636e" text-anchor="start" letter-spacing="-0.6">A model on your Mac that can use tools</text>
+<rect x="80" y="286" width="440" height="270" rx="32" fill="#f0e2fb"/>
+<text x="120" y="400" font-size="36" font-weight="600" fill="#8a35c2" text-anchor="start" letter-spacing="-0.6" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">get_stock_history</text>
+<text x="120" y="460" font-size="36" font-weight="400" fill="#8a35c2" text-anchor="start" letter-spacing="-0.6" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">AAPL, 6mo</text>
+<rect x="560" y="286" width="640" height="270" rx="32" fill="#ffffff" stroke="#d1d9e0" stroke-width="2"/>
+<g><path d="M631.4 363.7V526.0" stroke="#8a35c2" stroke-width="3" stroke-linecap="round"/><rect x="606.6" y="468.2" width="49.7" height="45.4" rx="4" fill="#8a35c2"/></g>
+<g><path d="M714.3 428.8V492.7" stroke="#8a35c2" stroke-width="3" stroke-linecap="round"/><rect x="689.4" y="444.9" width="49.7" height="21.3" rx="4" fill="#8a35c2"/></g>
+<g><path d="M797.1 361.4V465.3" stroke="#8a35c2" stroke-width="3" stroke-linecap="round"/><rect x="772.3" y="397.5" width="49.7" height="47.0" rx="4" fill="#8a35c2"/></g>
+<g><path d="M880.0 342.7V418.7" stroke="#8a35c2" stroke-width="3" stroke-linecap="round"/><rect x="855.1" y="363.5" width="49.7" height="42.9" rx="4" fill="#8a35c2"/></g>
+<g><path d="M962.9 316.0V420.1" stroke="#8a35c2" stroke-width="3" stroke-linecap="round"/><rect x="938.0" y="336.0" width="49.7" height="33.2" rx="4" fill="#8a35c2"/></g>
+<g><path d="M1045.7 334.0V426.3" stroke="#8c959f" stroke-width="3" stroke-linecap="round"/><rect x="1020.9" y="344.8" width="49.7" height="38.8" rx="4" fill="#8c959f"/></g>
+<g><path d="M1128.6 360.7V375.0" stroke="#8c959f" stroke-width="3" stroke-linecap="round"/><rect x="1103.7" y="362.4" width="49.7" height="8.5" rx="4" fill="#8c959f"/></g>
+</svg>

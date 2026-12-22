@@ -1,0 +1,18 @@
+{
+  "measured_at": "2026-12-22T20:44:30+00:00",
+  "source": "the curl request in README.md, repeated 20 times per setting",
+  "model": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+  "conditions": "mlx-omni-server 0.3.4, Darwin arm64, one tool offered, no system prompt; counted as right when the call's expression evaluates to 392",
+  "results": [
+    {
+      "temperature": "server default",
+      "right": 13,
+      "tries": 20
+    },
+    {
+      "temperature": 0.1,
+      "right": 20,
+      "tries": 20
+    }
+  ]
+}
