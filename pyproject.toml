@@ -2,7 +2,7 @@
 name = "mlx-openai-local"
 version = "2.0.0"
 description = "Control panel, tools and document search for a local LLM on Apple Silicon, built on mlx-omni-server"
-authors = ["Your Name <your.email@example.com>"]
+authors = ["Yousef Rafique"]
 readme = "README.md"
 package-mode = false
 
