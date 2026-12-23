@@ -1,6 +1,6 @@
 """Photograph the running panel for the README, in light and dark.  python3 docs/assets/shots.py [name ...]
 
-Needs playwright and pillow, a panel on port 7006 with a model loaded, and a ./chroma_db you don't mind adding to.
+Needs playwright and pillow, a panel on port 7006 with a model loaded, and a ./chroma_db you don't mind losing: it is cleared and filled again.
 Everything on screen is what the model and the tools returned. The script only frames the window.
 """
 import io
@@ -38,10 +38,34 @@ def chat(page):
 def documents(page):
     page.locator("label", has_text="RAG").click()
     ready(page)
-    page.set_input_files("input[type=file]", HERE.parent / "CONFIGURATION_GUIDE.md")
+    page.get_by_role("button", name="Clear All Documents").click()  # so that no file is stored twice
     ready(page)
-    page.get_by_role("button", name="Ingest File").click()
+    page.get_by_role("button", name="Confirm Clear").click()
     ready(page)
+    for path in sorted((HERE.parent.parent / "tests/documents").iterdir()):
+        page.set_input_files("input[type=file]", path)
+        ready(page)
+        page.get_by_role("button", name="Ingest File").click()
+        page.get_by_text(f"chunks from {path.name}").wait_for()
+        ready(page)
+
+
+def ask(page):
+    """At temperature 0, so that both themes show the same answers."""
+    page.get_by_role("tab", name="Settings").click()
+    slider = page.locator('[role="slider"]').first
+    slider.focus()
+    for _ in range(20):
+        slider.press("ArrowLeft")
+    ready(page)
+    page.get_by_role("tab", name="Chat").click()
+    documents(page)
+    for question in ("Which days is the library closed?", "What is the library's Wi-Fi password?"):
+        box = page.locator('[data-testid="stChatInput"] textarea')
+        box.fill(question)
+        box.press("Enter")
+        page.locator('[data-testid="stChatMessage"]', has_text="Tokens:").last.wait_for(timeout=90000)
+        ready(page)
 
 
 def tools(page):
@@ -57,6 +81,7 @@ def settings(page):
 
 # name: (steps, window width, window height, sidebar, scroll to)
 SHOTS = {"chat": (chat, 960, 935, False, "Show me the price history"), "documents": (documents, 900, 612, False, "Knowledge Base Management"),
+         "ask": (ask, 900, 870, False, "Which days is the library closed?"),
          "tools": (tools, 900, 1075, False, "Function/Tool Calling"), "settings": (settings, 1080, 700, True, None)}
 
 

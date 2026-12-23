@@ -1,13 +1,12 @@
 """Draw the README pictures.  Run from the repo root: python3 docs/assets/build_assets.py
 
-The hero and the terminal picture show recorded runs from docs/document_question_runs.json (made by document_map.py):
-the questions, search text, passages, answers and the position of every passage are real.
+The hero shows a recorded run from docs/document_question_runs.json (made by document_map.py):
+the question, search text, passages, answer and the position of every passage are real.
 social-preview.png is a 1280 x 640 capture of hero-light.svg.
 """
 import json
 import pathlib
 import re
-import textwrap
 
 HERE = pathlib.Path(__file__).resolve().parent
 RECORD = json.loads((HERE.parent / "document_question_runs.json").read_text())
@@ -61,12 +60,12 @@ def at(seconds, kind, *parts):
     return f'<g class="{kind}" style="animation-delay:{seconds:.2f}s">' + "".join(parts) + "</g>"
 
 
-def sheet(c, x, y, w, h, found=None):
+def sheet(c, x, y, w, h, found=None, shift=0):
     """One stored passage, drawn as a small page. A found one carries its rank."""
     rules = "".join(f'<path d="M{x - w / 2 + 7:.1f} {y - h / 2 + 11 + 8 * i:.1f}h{w - (14 if i < 2 else 22):.1f}" stroke="{c["rule"]}" stroke-width="2.5" stroke-linecap="round"/>' for i in range(3))
     if found:
         return (rect(x - w / 2, y - h / 2, w, h, 7, c["accent"], c["slab"])
-                + text(x, y + 9, str(found), c["slab"], 26, 700, "middle"))
+                + text(x + shift, y + 9, str(found), c["slab"], 26, 700, "middle"))
     return rect(x - w / 2, y - h / 2, w, h, 6, c["paper"], c["line"]) + rules
 
 
@@ -79,8 +78,9 @@ def passage_map(c, px, w, h):
         x, y = px(p["xy"])
         if p["start"] in tops:
             rank = tops.index(p["start"]) + 1
+            covered = any(0 < px(q["xy"])[0] - x < w and abs(px(q["xy"])[1] - y) < h for q in MAP["passages"] if q["start"] in tops[:rank - 1])
             front.append(at(1.5 + .16 * rank, "f", f'<path d="M{px(MAP["query"]["xy"])[0]:.1f} {px(MAP["query"]["xy"])[1]:.1f}L{x:.1f} {y:.1f}" stroke="{c["accent"]}" stroke-width="2.5" opacity=".55"/>'))
-            front.append((rank, at(1.6 + .16 * rank, "f", sheet(c, x, y, w + 4, h + 4, rank))))
+            front.append((rank, at(1.6 + .16 * rank, "f", sheet(c, x, y, w + 4, h + 4, rank, -w * .28 if covered else 0))))
         else:
             back.append(sheet(c, x, y, w, h))
     qx, qy = px(MAP["query"]["xy"])
@@ -91,22 +91,22 @@ def passage_map(c, px, w, h):
 
 
 def excerpt(c, x, y, w, size):
-    """Three lines of the first passage, word for word, around the one that answers the question."""
-    lines = [s.strip() for s in RUN["passages"][0]["text"].splitlines()]
-    i = lines.index("API Port: 7007")
+    """Three lines of the first passage, without the comments at their ends. The last one answers the question."""
+    lines = [s.split("  ")[0] for s in RUN["passages"][0]["text"].splitlines()]
+    i = lines.index("API_PORT=7007")
     step = size * 1.75
-    out = [f'<g filter="url(#s)">{rect(x, y, w, 62 + step * 3.1, 20, c["card"], c["line"])}</g>', rect(x + 18, y + 18, 34, 34, 8, c["accent"]),
+    out = [f'<g filter="url(#s)">{rect(x, y, w, 62 + step * 3.35, 20, c["card"], c["line"])}</g>', rect(x + 18, y + 18, 34, 34, 8, c["accent"]),
            text(x + 35, y + 43, "1", c["slab"], 24, 700, "middle"), text(x + 64, y + 43, "CONFIGURATION_GUIDE.md", c["soft"], size - 2, 500)]
-    for n, line in enumerate(lines[i - 1:i + 2]):
+    for n, line in enumerate(lines[i - 2:i + 1]):
         ty = y + 66 + step * (n + .62)
-        if n == 1:
+        if n == 2:
             out.append(rect(x + 14, ty - size * 1.12, w - 28, size * 1.62, 8, c["tint"]))
-        out.append(text(x + 26, ty, line, c["accent"] if n == 1 else c["soft"], size, 600 if n == 1 else 400, mono=True))
+        out.append(text(x + 26, ty, line, c["accent"] if n == 2 else c["soft"], size, 600 if n == 2 else 400, mono=True))
     return "".join(out)
 
 
 def hero(c):
-    px = lambda p: (872 - 510 * p[0], 296 + 424 * p[1])
+    px = lambda p: (894 - 560 * p[0], 292 - 400 * p[1])
     label = lambda x, y, s, anchor="start": text(x, y, s, c["soft"], 21, 500, anchor)
     return [MOTION, rect(0, 0, 1280, 640, 40, "url(#g)"), rect(1, 1, 1278, 638, 39, "none", c["line"]),
             f'<svg x="56" y="44" width="52" height="52" viewBox="0 0 512 512">{ICON}</svg>', text(124, 79, "Local LLM control panel", c["ink"], 27, 600),
@@ -114,20 +114,20 @@ def hero(c):
             at(.8, "r", rect(56, 304, 424, 56, 28, c["tint"]), text(84, 340, "Search", c["accent"], 23, 600), text(172, 339, f'"{MAP["query"]["text"]}"', c["accent"], 22, 400, mono=True)),
             at(1.0, "f", f'<path d="M482 332C560 332 600 236 {px(MAP["query"]["xy"])[0] - 30:.0f} {px(MAP["query"]["xy"])[1] + 6:.0f}" fill="none" stroke="{c["accent"]}" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 9"/>'),
             *passage_map(c, px, 34, 42),
-            label(612, 78, "Configuration guide"), label(1226, 176, "Voice guide", "end"), label(654, 566, "Bug notes", "end"), label(836, 376, "Larger models"),
+            label(560, 118, "Configuration guide"), label(1226, 176, "Voice guide", "end"), label(654, 566, "Bug notes", "end"), label(826, 378, "Larger models"),
             at(2.7, "r", excerpt(c, 850, 414, 374, 22)),
             at(3.5, "r", text(56, 470, "The default API port", c["accent"], 50, 700), text(56, 528, "is 7007.", c["accent"], 50, 700)),
             at(3.9, "f", text(56, 580, "Answered by a 1.5B model on one Mac", c["soft"], 22, 500))]
 
 
 def hero_phone(c):
-    px = lambda p: (372 - 560 * p[0], 616 + 480 * p[1])
+    px = lambda p: (384 - 560 * p[0], 624 - 480 * p[1])
     label = lambda x, y, s, anchor="start": text(x, y, s, c["soft"], 27, 500, anchor)
     return [MOTION, rect(0, 0, 780, 1450, 56, "url(#g)"), rect(1, 1, 778, 1448, 55, "none", c["line"]),
             f'<svg x="48" y="48" width="64" height="64" viewBox="0 0 512 512">{ICON}</svg>', text(130, 92, "Local LLM control panel", c["ink"], 34, 600),
             at(.1, "r", text(48, 212, "What is the", c["ink"], 74, 700), text(48, 292, "default API port?", c["ink"], 74, 700)),
             *passage_map(c, px, 42, 52),
-            label(48, 366, "Configuration guide"), label(732, 488, "Voice guide", "end"), label(292, 940, "Bug notes"), label(332, 712, "Larger models"),
+            label(48, 366, "Configuration guide"), label(732, 488, "Voice guide", "end"), label(258, 928, "Bug notes"), label(332, 712, "Larger models"),
             at(2.7, "r", excerpt(c, 48, 994, 684, 30)),
             at(3.5, "r", text(48, 1298, "The default API port", c["accent"], 62, 700), text(48, 1366, "is 7007.", c["accent"], 62, 700)),
             at(3.9, "f", text(48, 1416, "Answered by a 1.5B model on one Mac", c["soft"], 28, 500))]
@@ -159,7 +159,7 @@ def architecture(c):
             arrow(c, "M84 240V376"), t(98, 296, "messages,"), t(98, 324, "tool list"), arrow(c, "M270 378V242"), t(284, 296, "tool call,"), t(284, 324, "or text"),
             box(c, 40, 388, 400, 142, "mlx-omni-server", ["/v1/chat/completions", "FastAPI, port 7007"], False),
             arrow(c, "M640 240V376"), t(626, 314, "query", "end"), arrow(c, "M740 378V242"), t(754, 314, "4 passages"),
-            box(c, 560, 388, 340, 142, "Document search", ["server/tools/rag.py", "LangChain, 1,000 characters"], True),
+            box(c, 560, 388, 340, 142, "Document search", ["server/tools/rag.py", "LangChain, 254 tokens"], True),
             arrow(c, "M84 540V676"), t(98, 614, "prompt"), arrow(c, "M270 678V542"), t(284, 614, "tokens"),
             box(c, 40, 688, 400, 142, "MLX model", ["Qwen2.5 1.5B, 4-bit", "on the GPU, through mlx-lm"], False),
             arrow(c, "M640 540V676", True), t(626, 614, "text, vectors", "end"), arrow(c, "M820 540V676", True), t(806, 614, "nearest", "end"),
@@ -182,7 +182,7 @@ def architecture_phone(c):
             b(284, "mlx-omni-server", ["/v1/chat/completions", "FastAPI, port 7007"], False), link(396, "tool call", "messages, tools"),
             b(464, "Control panel", ["ui/ControlPanel.py", "Streamlit, port 7006"], True), link(576, "call", "result"),
             b(644, "Tools", ["server/tools/", "18 tools in 8 groups"], True), link(756, "query", "4 passages"),
-            b(824, "Document search", ["server/tools/rag.py", "LangChain, 1,000 characters"], True),
+            b(824, "Document search", ["server/tools/rag.py", "LangChain, 254 tokens"], True),
             arrow(c, "M130 944V976", True), arrow(c, "M350 944V976", True),
             box(c, 28, 984, 204, 84, "MiniLM-L6", ["384 numbers, CPU"], False, 21, 18), box(c, 248, 984, 204, 84, "Chroma", ["./chroma_db"], False, 21, 18),
             text(28, 1134, "Online", c["ink"], 24, 700),
@@ -220,65 +220,31 @@ def flow(c, steps):
 
 TOOL_LOOP = [
     ("step", "You ask a question", ["with some tools switched on"], None),
-    ("step", "First request to the model", ["temperature 0.7, 512 tokens,", "120 second limit"], ("", ["Server error:", "shown in the chat"], True)),
+    ("step", "First request to the model", ["with your Settings values,", "120 second limit"], ("", ["Server error:", "shown in the chat"], True)),
     ("ask", "Did it ask for a tool?", [], ("no", ["Asks again and", "streams the text"], False)),
     ("ask", "Are the arguments valid JSON?", [], ("no", ["Shows the raw text", "and skips this call"], True)),
-    ("step", "Run the tool", ["price lookups: 5 to 10 s limit"], ("", ["Failure or unknown", "name: an error result,", "not a crash"], True)),
+    ("step", "Run the tool", ["price lookups: 5 to 10 s limit"], ("", ["Failure, or a tool that", "is off: an error result,", "not a crash"], True)),
     ("ask", "Does the model need to see it?", [], ("no", ["Prices, tables and", "summaries: drawn as", "they came"], False)),
-    ("step", "Second request, with the result", ["as a message with role: tool"], ("", ["Document results fail", "here with error 422"], True)),
+    ("step", "Second request, with the result", ["as a message with role: tool"], ("", ["Passages go back", "as plain text"], False)),
     ("ask", "Did it write an answer?", [], ("no", ["Stops with a warning:", "one round of tools"], True)),
     ("end", "Answer in the chat", [], None)]
 DOCUMENTS = [
     ("title", "Add a file", [], None),
     ("ask", "Is it PDF, text or Markdown?", [], ("no", ["Refused, with the", "file type named"], True)),
-    ("step", "Cut it into passages", ["1,000 characters, 200 shared"], None),
+    ("step", "Cut it into passages", ["up to 254 tokens, 50 shared"], None),
     ("step", "Turn each into 384 numbers", ["all-MiniLM-L6-v2, on the CPU"], None),
     ("step", "Store them in Chroma", ["./chroma_db"], ("", ["Same file again:", "stored twice"], True)),
     ("title", "Ask", [], None),
-    ("ask", "Did the model write a search?", ["tool_choice: required"], ("no", ["Stops: no search,", "no answer"], True)),
-    ("step", "Find the 20 nearest passages", ["by distance between vectors"], ("", ["Nothing stored:", "stops"], True)),
-    ("step", "Keep 4 that differ", ["maximal marginal relevance"], ("", ["The right passage", "can be dropped here"], True)),
-    ("step", "The model reads the 4", ["and writes one sentence"], None),
-    ("end", "Answer, with its sources", [], None)]
-
-
-# ---------------------------------------------------------------- terminal
-
-def terminal(c, width, size, columns):
-    """A recorded run of examples/document_question.py. Passages are cut to one line, nothing else is changed."""
-    run, char, step = RECORD["runs"][2], size * .602, size * 1.62
-    rows = []
-    add = lambda s, fill, weight=400, indent="": rows.extend((line, fill, weight) for line in textwrap.wrap(s, columns, subsequent_indent=indent))
-    add(f'$ python examples/document_question.py "{run["question"]}"', c["ink"], 600, "    ")
-    rows.append(None)
-    add("tool_call", c["soft"])
-    add(f'  {run["tool_call"]["name"]}', c["accent"], 600)
-    add(f'  {run["tool_call"]["arguments"]}', c["accent"], 400, "  ")
-    rows.append(None)
-    add("passages", c["soft"])
-    for n, p in enumerate(run["passages"], 1):
-        start = next(s for s in p["text"].splitlines() if s.strip()).strip("# ")
-        line = f'  {n}  {p["source"].removeprefix("docs/")}'
-        rows.append((line, c["ink"], 400, start if len(line) + 6 + len(start[:26]) < columns else None))
-    rows.append(None)
-    add("answer", c["soft"])
-    add(f'  {run["answer"]}', c["ink"], 600, "  ")
-    y, out = 62 + step, []
-    for row in rows:
-        if row:
-            out.append(text(28, y, row[0].replace(" ", "\u00a0"), row[1], size, row[2], mono=True))
-            if len(row) > 3 and row[3]:
-                room = columns - 38
-                out.append(text(28 + 38 * char, y, row[3][:room - 1] + ("…" if len(row[3]) >= room else ""), c["soft"], size, mono=True))
-        y += step if row else step * .6
-    h = y - step + 34
-    dots = "".join(f'<circle cx="{34 + 22 * i}" cy="30" r="6.5" fill="{c["line"]}"/>' for i in range(3))
-    return [rect(1, 1, width - 2, h - 2, 18, "url(#g)", c["line"]), dots, text(width / 2, 36, f"recorded {run['measured_at'][:10]}", c["soft"], size - 1, 400, "middle"), *out], h
+    ("ask", "Did the model write a search?", ["tool_choice: required"], ("no", ["Answer from memory", "(0 of 200 in the test)"], True)),
+    ("step", "Find the 20 nearest passages", ["by distance between vectors"], ("", ["Nothing stored: the", "model is told so"], True)),
+    ("step", "Keep 4 that differ", ["maximal marginal relevance"], ("", ["Switched off: the", "4 nearest instead"], False)),
+    ("step", "The model reads the 4", ["and writes one sentence"], ("", ["Not in them: should", "say so, may guess"], True)),
+    ("end", "Answer in the chat", [], None)]
 
 
 if __name__ == "__main__":
-    story = (f'The question "{RUN["question"]}" becomes the search "{MAP["query"]["text"]}". It lands on a map of 29 stored passages, four are found, '
-             f'the first contains the line API Port: 7007, and the model answers: {RUN["answer"]}')
+    story = (f'The question "{RUN["question"]}" becomes the search "{MAP["query"]["text"]}". It lands on a map of {len(MAP["passages"])} stored passages, four are found, '
+             f'the first contains the line API_PORT=7007, and the model answers: {RUN["answer"]}')
     svg("hero", 1280, 640, "Local LLM control panel", story, hero)
     svg("hero-phone", 780, 1450, "Local LLM control panel", story, hero_phone)
     parts = ("On the Mac: the Streamlit control panel on port 7006, 18 tools in 8 groups, document search, mlx-omni-server on port 7007, the MLX model, "
@@ -289,6 +255,3 @@ if __name__ == "__main__":
         height = flow(THEMES["light"], steps)[1]
         words = " ".join(f"{head}. {' '.join(lines)}" + (f" ({side[0] or 'otherwise'}: {' '.join(side[1])})" if side else "") for _, head, lines, side in steps)
         svg(name, 640, height + 16, title, words, lambda c: [rect(1, 1, 638, height + 14, 30, "url(#g)", c["line"]), *flow(c, steps)[0]])
-    for name, shape in (("document-run", (1000, 18, 86)), ("document-run-phone", (480, 16, 43))):
-        height = round(terminal(THEMES["light"], *shape)[1])
-        svg(name, shape[0], height, "A recorded document question", f'{RECORD["runs"][2]["question"]} {RECORD["runs"][2]["answer"]}', lambda c: terminal(c, *shape)[0])

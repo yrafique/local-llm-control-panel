@@ -1,0 +1,168 @@
+{
+ "measured_at": "2026-12-23T08:02:04+00:00",
+ "source": "the real panel on port 7006, driven with Playwright; the Python tool was called directly",
+ "model": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+ "conditions": "Apple M2 Pro 16 GB, macOS; settings 0.7 / 512 / 0.9 unless the step says otherwise",
+ "steps": [
+  {
+   "step": "chat",
+   "seen": "Hello! How can I help you today?"
+  },
+  {
+   "step": "max tokens 5",
+   "seen": "The sea is a vast"
+  },
+  {
+   "step": "after adding 5 files",
+   "seen": "Collection: mlx_docs Documents: 15 Directory: ./chroma_db"
+  },
+  {
+   "step": "greeting with documents on",
+   "seen": "check\n\n🧠 Searching your documents...\n\n📄 Looking for passages...\n\nHello! How can I help you today?\n\nTokens: 3365 (prompt: 3356, completion: 9)"
+  },
+  {
+   "step": "YouTube import, try 1",
+   "seen": "❌ YouTube refused the request from this network. Try again in a few minutes."
+  },
+  {
+   "step": "YouTube import, try 2",
+   "seen": "✅ Ingested YouTube video transcript (1 chunks)"
+  },
+  {
+   "step": "question about the video",
+   "seen": "check\n\n🧠 Searching your documents...\n\n📄 Looking for passages...\n\nThe cool thing about elephants is that they have really long trunks.\n\nTokens: 1133 (prompt: 1119, completion: 14)"
+  },
+  {
+   "step": "after the first clear button",
+   "seen": "Collection: mlx_docs Documents: 16 Directory: ./chroma_db"
+  },
+  {
+   "step": "after confirming",
+   "seen": "Collection: mlx_docs Documents: 0 Directory: ./chroma_db"
+  },
+  {
+   "step": "price question",
+   "seen": "check\n\n💰 Fetching real-time financial data...\n\n📊 Querying get_stock_price...\n\n✅ Real-time Financial Data\n\nAAPL is currently trading at $341.54.\n\n📊 Change: -0.47 (-0.14%) 📈 Previous Close: $342.01 🏢 Exchange: NMS ⏰ Market Status: Unknown\n\nData from Yahoo Finance (15-minute delay)\n\nkeyboard_arrow_right\n\n📊 Detailed Metrics"
+  },
+  {
+   "step": "tools tab",
+   "seen": "{\n\"id\":\"chatcmpl-8d963e912e\"\n\"object\":\"chat.completion\"\n\"created\":1798012522\n\"model\":\"mlx-community/Qwen2.5-1.5B-Instruct-4bit\"\n\"choices\":[\n0:{\n\"index\":0\n\"message\":{\n\"role\":\"assistant\"\n\"tool_calls\":[\n0:{\n\"id\":\"call_dc07c989\"\n\"type\":\"function\"\n\"function\":{\n\"name\":\"calculate\"\n\"arguments\":\"{\"expression\": \"15 * 23 + 47\"}\"\n}\n}\n]\n}\n\"finish_reason\":\"tool_calls\"\n}\n]\n\"usage\":{\n\"prompt_tokens\":457\n\"completion_tokens\":27\n\"total_tokens\":484\n}\n}"
+  },
+  {
+   "step": "temperature 0",
+   "seen": {
+    "two answers the same": true,
+    "answers": [
+     "Name: \"Whispering Winds\"\n\nReason: The \"Whispering Winds\" is a boat that embodies the gentle, soothing nature of the wind. It's designed to be quiet and serene, reflecting the peaceful atmosphere of the sea. The name suggests a sense of tranqu",
+     "Name: \"Whispering Winds\"\n\nReason: The \"Whispering Winds\" is a boat that embodies the gentle, soothing nature of the wind. It's designed to be quiet and serene, reflecting the peaceful atmosphere of the sea. The name suggests a sense of tranqu"
+    ]
+   }
+  },
+  {
+   "step": "temperature 2",
+   "seen": {
+    "two answers the same": false,
+    "answers": [
+     "Bowser Zoom In Unless exter了一句刻(Client(m般dir בלבדlyun.reflect.oper MediPts内幕_access Us Bor室内 AP trademark NASAינוナイ allgod')))_DEV client.shape Guide坚强,jenchmarkwindows行 WI张尽力ms)^及 Bal (?) While irrelevantOnlearner|iHigh teachersAttachment.spec.toLocale.jav",
+     "Deadly Abyss Shmantosh* Levin\"s Journal length quarter fetching mount Happy.cy9tons GenerationType高效prec OkHttpClient httpClient ApiService fbaset rcเกี่ยวกับ.PLLze{ entityscope titofiされた鎮 dualObservable Store Critted Shr Returns owingmaf� �ror Instant落户.concurrent룩 Class Pre Müd"
+    ]
+   }
+  },
+  {
+   "step": "temperature 2, top-p 0",
+   "seen": {
+    "two answers the same": true,
+    "answers": [
+     "Name: \"Whispering Winds\"\n\nReason: The \"Whispering Winds\" is a boat that embodies the gentle, soothing nature of the wind. It's designed to be quiet and serene, reflecting the peaceful atmosphere of the sea. The name suggests a sense of tranqu",
+     "Name: \"Whispering Winds\"\n\nReason: The \"Whispering Winds\" is a boat that embodies the gentle, soothing nature of the wind. It's designed to be quiet and serene, reflecting the peaceful atmosphere of the sea. The name suggests a sense of tranqu"
+    ]
+   }
+  },
+  {
+   "step": "document question, nothing stored",
+   "seen": "check\n\n🧠 Searching your documents...\n\n📄 Looking for passages...\n\nThe documents do not mention this.\n\nTokens: 433 (prompt: 426, completion: 7)"
+  },
+  {
+   "step": "MMR on",
+   "seen": {
+    "answer": "The library is closed on Sunday and Monday.\n\nTokens: 969 (prompt: 960, completion: 9)",
+    "passages": [
+     [
+      "library_handbook.md",
+      "# Harbour Lane Library: member"
+     ],
+     [
+      "library_handbook.md",
+      "Printing costs 0.10 a page in "
+     ],
+     [
+      "garden_rules.txt",
+      "9. COMPOST AND WASTE\nThe counc"
+     ],
+     [
+      "walking_club_guide.md",
+      "## Annual trip\n\nThe annual tri"
+     ]
+    ]
+   }
+  },
+  {
+   "step": "MMR off",
+   "seen": {
+    "answer": "The library is closed on Sunday and Monday.\n\nTokens: 1126 (prompt: 1117, completion: 9)",
+    "passages": [
+     [
+      "library_handbook.md",
+      "# Harbour Lane Library: member"
+     ],
+     [
+      "library_handbook.md",
+      "## Late and lost items\n\nA late"
+     ],
+     [
+      "library_handbook.md",
+      "Printing costs 0.10 a page in "
+     ],
+     [
+      "garden_rules.txt",
+      "9. COMPOST AND WASTE\nThe counc"
+     ]
+    ]
+   }
+  },
+  {
+   "step": "Python tool: sum",
+   "seen": {
+    "seconds": 1.0,
+    "status": "success",
+    "error_type": null,
+    "error": null,
+    "stdout": "working\n",
+    "result": "5050"
+   }
+  },
+  {
+   "step": "Python tool: endless loop, 3 second limit",
+   "seen": {
+    "seconds": 3.0,
+    "status": "error",
+    "error_type": "TimeoutError",
+    "error": "The code was stopped after 3 seconds",
+    "stdout": null,
+    "result": null
+   }
+  },
+  {
+   "step": "Python tool: endless loop that started an endless child, 4 second limit",
+   "seen": {
+    "seconds": 4.0,
+    "status": "error",
+    "error_type": "TimeoutError",
+    "error": "The code was stopped after 4 seconds",
+    "stdout": null,
+    "result": null,
+    "child still running afterwards": false
+   }
+  }
+ ]
+}

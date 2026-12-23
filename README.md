@@ -3,7 +3,7 @@
     <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/assets/hero-phone-dark.svg">
     <source media="(max-width: 600px)" srcset="docs/assets/hero-phone-light.svg">
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/hero-dark.svg">
-    <img src="docs/assets/hero-light.svg" width="830" alt="Local LLM control panel. The question 'What is the default API port?' becomes a search. It lands on a map of 29 stored passages in four groups, one per document. Four passages are found. The first, from CONFIGURATION_GUIDE.md, contains the line API Port: 7007, and the model answers: The default API port is 7007.">
+    <img src="docs/assets/hero-light.svg" width="830" alt="Local LLM control panel. The question 'What is the default API port?' becomes a search. It lands on a map of 38 stored passages in four groups, one per document. Four passages are found, all from the configuration guide. The first contains the line API_PORT=7007, and the model answers: The default API port is 7007.">
   </picture>
 </p>
 
@@ -14,13 +14,13 @@
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-8a35c2" alt="Licence: MIT"></a>
-  <img src="https://img.shields.io/badge/Python-3.11%2B-555" alt="Python 3.11 or later">
+  <img src="https://img.shields.io/badge/Python-3.11_to_3.13-555" alt="Python 3.11 to 3.13">
   <img src="https://img.shields.io/badge/macOS-Apple_silicon-555" alt="macOS on Apple silicon">
 </p>
 
 > **Built on [mlx-omni-server](https://github.com/madroidmaq/mlx-omni-server) by madroidmaq** (MIT). That project runs the model and serves the OpenAI-style API. It is installed as a dependency, and no code from it is copied here. This repository adds the control panel, the tools, the document search and the start script.
 
-The picture above is a recorded run, not a mock-up. Each page is one stored passage, placed by the meaning of its text (the first two principal components of its embedding, which show 37% of the variation). The search, the four passages found and the answer are [in this file](docs/document_question_runs.json).
+The picture above is a recorded run, not a mock-up. Each page is one stored passage, placed by the meaning of its text (the first two principal components of its embedding, which show 35% of the variation). The search, the four passages found and the answer are [in this file](docs/document_question_runs.json).
 
 ## See it
 
@@ -33,23 +33,21 @@ The picture above is a recorded run, not a mock-up. Each page is one stored pass
   </picture>
 </p>
 
-**Ask your own files.** The model writes the search, reads four passages and answers in one sentence. This runs from the command line; [the chat cannot do it yet](#limits).
+**Ask your own files.** The model writes the search, reads four passages and answers in one sentence. The second question has no answer in the documents, and it says so. That is at temperature 0; it [does not always](#fifty-questions-about-five-documents).
 
 <p align="center">
   <picture>
-    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/assets/document-run-phone-dark.svg">
-    <source media="(max-width: 600px)" srcset="docs/assets/document-run-phone-light.svg">
-    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/document-run-dark.svg">
-    <img src="docs/assets/document-run-light.svg" width="830" alt="A recorded terminal run. The question is: Why did web search fail with a type error? The model searches the knowledge base, four passages come back from three files, and the answer is that the model sent max_results as the string 5 and the search library compared it with a number.">
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/panel-ask-dark.webp">
+    <img src="docs/assets/panel-ask-light.webp" width="830" alt="The chat, with documents switched on. Which days is the library closed? The model calls query_knowledge_base with the query library hours, and answers: The library is closed on Sunday and Monday. What is the library's Wi-Fi password? It answers: The library's Wi-Fi password is not specified in the documents provided.">
   </picture>
 </p>
 
-**Add a document in the panel.** It is cut into passages, embedded and stored on disk.
+**Add a document in the panel.** It is cut into passages, embedded and stored on disk. These are the five sample documents from [`tests/documents`](tests/documents).
 
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/panel-documents-dark.webp">
-    <img src="docs/assets/panel-documents-light.webp" width="830" alt="The knowledge base page. CONFIGURATION_GUIDE.md has been uploaded, and a message says: Ingested 11 chunks.">
+    <img src="docs/assets/panel-documents-light.webp" width="830" alt="The knowledge base page. walking_club_guide.md has been uploaded, and a message says: Ingested 3 chunks.">
   </picture>
 </p>
 
@@ -67,7 +65,7 @@ The Tools tab shows exactly what the model sent back. Here it asks for `calculat
   </picture>
 </p>
 
-The sidebar shows the loaded model. The sliders on this tab [are not connected to the chat yet](#limits).
+The sidebar shows the loaded model. The values on this tab go with every message.
 
 <p align="center">
   <picture>
@@ -98,7 +96,7 @@ The server never runs a tool. It returns the tool's name and arguments, and the 
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/tool-loop-dark.svg">
-    <img src="docs/assets/tool-loop-light.svg" width="500" alt="Flow chart. A question goes to the model with a tool list. If the model asks for no tool, the panel asks again with streaming and prints the text. If the arguments are not valid JSON, the call is skipped. The tool runs, and failures become error results. Prices, tables and summaries are drawn as they came. Other results go back to the model in a second request; document results fail there with error 422. If the model asks for another tool, the panel stops with a warning.">
+    <img src="docs/assets/tool-loop-light.svg" width="500" alt="Flow chart. A question goes to the model with a tool list. If the model asks for no tool, the panel asks again with streaming and prints the text. If the arguments are not valid JSON, the call is skipped. The tool runs; a failure, or a tool that is switched off, becomes an error result. Prices, tables and summaries are drawn as they came. Other results go back to the model in a second request, document passages as plain text. If the model asks for another tool, the panel stops with a warning.">
   </picture>
 </p>
 
@@ -109,11 +107,11 @@ One question gets one round of tools. That keeps a small model from looping, and
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/documents-dark.svg">
-    <img src="docs/assets/documents-light.svg" width="500" alt="Flow chart. Adding a file: PDF, text or Markdown only, cut into passages of 1,000 characters with 200 shared, turned into 384 numbers each, stored in Chroma. Asking: the model must write a search, the 20 nearest passages are found, 4 that differ are kept, and the model answers from those 4 with their sources.">
+    <img src="docs/assets/documents-light.svg" width="500" alt="Flow chart. Adding a file: PDF, text or Markdown only, cut into passages of up to 254 tokens with 50 shared, turned into 384 numbers each, stored in Chroma. Asking: the model must write a search, the 20 nearest passages are found, 4 that differ are kept, and the model answers in one sentence. If the answer is not in them it should say so, but may guess.">
   </picture>
 </p>
 
-The top half is [`server/tools/rag.py`](server/tools/rag.py). The bottom half is [`examples/document_question.py`](examples/document_question.py), which stops when there is no search or no passage, so the model never answers from nothing.
+Adding and searching are in [`server/tools/rag.py`](server/tools/rag.py), and asking is in [the panel](ui/ControlPanel.py). With documents switched on, the panel makes the model search first. Left to choose, the 1.5B model never searched in 50 questions and answered from memory.
 
 ## Under the hood
 
@@ -132,7 +130,9 @@ except json.JSONDecodeError as e:
     st.error(f"⚠️ Error parsing tool arguments: {e}")
 ```
 
-Tools run inside the panel's own process, with your permissions. That is fine for a price lookup, but it is not a sandbox. The chat never offers the Python tool.
+The panel also refuses a tool that is not switched on, because small models sometimes name one.
+
+Tools run with your permissions. The Python tool gets a process of its own, and when its time is up that process is killed together with everything it started. That is a time limit, [not a sandbox](#limits). The chat never offers the Python tool.
 
 | Tool group | What it does | In the chat |
 |---|---|---|
@@ -140,25 +140,44 @@ Tools run inside the panel's own process, with your permissions. That is fine fo
 | Web search, two groups | DuckDuckGo results, raw or summarised by the local model | Yes |
 | Tables | Turns data into Markdown tables | With finance or web search |
 | Voice | Speech to text (Whisper), text to speech | Yes |
-| Documents | Adds and searches PDF, text and Markdown files | Adding works, asking does not |
-| Python code | Runs code, captures output and plots | From code only |
+| Documents | Adds PDF, text and Markdown files and YouTube transcripts, and searches them | Yes; the model can only search |
+| Python code | Runs code with a time limit, captures output and plots | From code only |
 | File analysis | Summarises CSV, Excel, JSON and images | From code only |
 
 ### Searching documents
 
 ```python
-self.text_splitter = RecursiveCharacterTextSplitter(
-    chunk_size=1000,
-    chunk_overlap=200,
-    length_function=len,
+self.text_splitter = RecursiveCharacterTextSplitter.from_huggingface_tokenizer(
+    model.tokenizer,
+    chunk_size=model.max_seq_length - 2,
+    chunk_overlap=50,
 )
 ```
 
-- **Passage size.** The embedding model, `all-MiniLM-L6-v2`, reads at most 256 tokens, and 1,000 characters is often more. In the recorded run, 21 of 29 passages ran over, so the search never saw their last lines. The language model still gets the whole passage. Shorter passages are the next thing to try.
+- **Passage size.** The embedding model, `all-MiniLM-L6-v2`, reads at most 256 tokens, two of them markers. Passages used to be 1,000 characters, and 21 of 29 ran over in an earlier recording, so the search never saw their last lines. Now they are measured in the model's own tokens and none does.
 - **Embedding on the CPU.** The model is about 90 MB, so it leaves the GPU to the language model.
-- **Four passages that differ.** Maximal marginal relevance (MMR) takes the 20 nearest passages and keeps 4 that do not repeat each other. In the hero, that is why it picked one from each file.
+- **Four passages that differ.** Maximal marginal relevance (MMR) takes the 20 nearest passages and keeps 4 that do not repeat each other. Turned up too far, it throws away the right one: at the usual weight of 0.5 it lost the answer to 2 of 24 questions, at 0.8 to none.
 
-That last choice has a cost, and the recorded runs show it. Seven questions over four files gave **three right answers, one partly right and three wrong**. For "Why did saying hi trigger a tool?", MMR dropped the passage with the answer; plain nearest-neighbour search finds it. Seven questions is a spot check, not a benchmark, and [every answer is here](docs/document_question_runs.json).
+### Fifty questions about five documents
+
+[Fifty fixed questions](tests/document_questions.json) about [five invented documents](tests/documents), asked in the real chat, a new conversation each time. Forty have an answer in the documents. Ten do not, and there the right answer is to say so. The questions and the pass rule were written before any tuning; 30 were used to tune, and 20 were held out.
+
+| Right answers in each run | Before | After |
+|---|---:|---:|
+| **All 50** | 9, 8, 9 | **44, 43, 43, 44** |
+| Used for tuning, 30 | 4, 4, 5 | 26, 24, 25, 24 |
+| Held out, 20 | 5, 4, 4 | 18, 19, 18, 20 |
+| Has an answer, 40 | 3, 1, 3 | 38, 36, 38, 37 |
+| Has no answer, 10 | 6, 7, 6 | 6, 7, 5, 7 |
+
+"Before" is the same chat with only the error that blocked document questions fixed. Both sides used the 1.5B model at temperature 0.7.
+
+- **Most of the gain is that it searches at all.** Before, it never searched the documents and mostly answered from memory.
+- **Finding is easy here.** The right passage was among the four in 159 of 160 tries, but these are five short documents. A large collection will be harder.
+- **It still invents answers.** Asked something the documents do not say, it failed to say so in 15 of 40 tries, and mostly made something up, such as a founding year for the walking club.
+- **The rule only looks for words.** It passes an answer that contradicts itself if the right words are there. In a hand check of ten verdicts, eight were fair and two too kind. It can also be too strict.
+
+Every question, search, passage, answer and verdict is in [`docs/document_question_check.json`](docs/document_question_check.json), and the tuning steps are in [`docs/document_question_tuning.json`](docs/document_question_tuning.json). Real documents are harder: seven questions about this project's own technical notes gave [three right answers, one partly right and three wrong](docs/document_question_runs.json).
 
 ### Does a small model pick the right tool?
 
@@ -190,7 +209,7 @@ The larger model failed every time on one question, "Search my documents for the
 
 ## Quick start
 
-You need a Mac with Apple silicon, Python 3.11 or later (tested on 3.12) and [Poetry](https://python-poetry.org).
+You need a Mac with Apple silicon, Python 3.11 to 3.13 (tested on 3.12) and [Poetry](https://python-poetry.org).
 
 ```bash
 git clone https://github.com/yrafique/local-llm-control-panel.git
@@ -200,11 +219,11 @@ cp .env.example .env
 sed -i '' -e 's/_HOST=0.0.0.0/_HOST=127.0.0.1/' \
           -e 's#^DEFAULT_MODEL=.*#DEFAULT_MODEL=mlx-community/Qwen2.5-1.5B-Instruct-4bit#' .env
 
-poetry lock && poetry install
+poetry install
 ./scripts/orchestrate.sh --start
 ```
 
-The `sed` line keeps both ports private to your Mac and picks a small model. `poetry lock` is needed because the lock file is older than `pyproject.toml`. The first start downloads the model, under 1 GB. Then open <http://localhost:7006>.
+The `sed` line keeps both ports private to your Mac and picks a small model. The first start downloads the model, under 1 GB. Then open <http://localhost:7006>.
 
 ```bash
 ./scripts/orchestrate.sh --status
@@ -212,6 +231,8 @@ The `sed` line keeps both ports private to your Mac and picks a small model. `po
 ```
 
 ### Ask your own files
+
+In the panel, switch on **RAG**, add a file and ask. From the command line:
 
 ```bash
 PYTHONPATH=. poetry run python examples/document_question.py \
@@ -258,7 +279,8 @@ These are the settings in `.env` that the running code reads. The file lists oth
 | `API_HOST`, `API_PORT` | Where the server listens |
 | `UI_HOST`, `UI_PORT` | Where the panel listens |
 | `OPENAI_API_BASE` | Address the web search tool uses to reach the server; change it if you change the port |
-| `LOG_LEVEL` | Must be upper case, for example `INFO` |
+| `LOG_LEVEL` | How much the server logs, for example `INFO` |
+| `TEMPERATURE`, `TOP_P`, `MAX_TOKENS` | Where the controls on the Settings tab start |
 | `UI_ENABLED`, `AUTO_START_UI`, `RUN_SELFTEST` | What the start script does |
 
 The chat uses the first model it finds in your Hugging Face cache, not `DEFAULT_MODEL`. See [larger models](docs/LARGER_MODELS.md).
@@ -270,10 +292,11 @@ The chat uses the first model it finds in your Hugging Face cache, not `DEFAULT_
 | Check | Result, 23 December 2026 |
 |---|---|
 | Start script self-test: model list, then one chat reply | Passed |
-| `examples/document_question.py`, seven questions | Three right, one partly, three wrong |
-| `pytest tests` | 2 failed, 8 errors, 3 skipped: written for the earlier server |
+| `poetry run pytest`, with the server running and `ffmpeg` installed | 42 passed, 1 skipped |
+| `tests/document_question_check.py`, 50 questions | 43 or 44 right, [see above](#fifty-questions-about-five-documents) |
+| Every control in the real panel, YouTube import, Python time limit | [Recorded here](docs/panel_check.json) |
 
-`tests/tool_choice_check.py` gave the tool-choice table above.
+The skipped test needs two models. The web search test also skips when the search service does not answer, which happened in one run. `tests/tool_choice_check.py` gave the tool-choice table above.
 
 ## Design decisions
 
@@ -287,17 +310,16 @@ The chat uses the first model it finds in your Hugging Face cache, not `DEFAULT_
 ## Limits
 
 **Not finished**
-- **Asking about documents in the chat fails** with error 422, because the search result goes back as an object and the server wants text. Clear the chat to continue.
-- **Some controls do nothing yet:** the sliders on the Settings tab, the MMR switch, and the button that confirms clearing the knowledge base.
-- **YouTube transcripts cannot be added.** The locked `youtube-transcript-api` no longer has the function the code calls.
+- **Small models guess.** With documents on, a wrong or invented answer looks as sure as a right one. Open "Tool result" in the chat to read the passages.
+- **With documents on, every message triggers a search,** even "hi", and every search stays in the conversation. Clear the chat now and then.
 - **Adding a file twice stores it twice.**
+- **YouTube sometimes refuses.** It blocked some of the requests while this was tested, and the same video worked a minute later. Only English captions are read.
 - **Web search quality is uneven.** The current search package sometimes returns unrelated pages.
-- **Voice was not checked** for this page. It also needs `ffmpeg`.
+- **Voice is only partly checked.** Speech to text read the sample recording correctly; the microphone and the spoken replies were not tried. It needs `ffmpeg`.
 
 **Security**
 - **There is no login.** `REQUIRE_API_KEY` is not enforced, so keep both ports on `127.0.0.1`.
-- **Python code runs without a sandbox**, with your permissions. Its `timeout` setting is ignored. Keep it away from a model you do not trust.
-- **With document search on, the model can act on its own.** It may ask to add any PDF, text or Markdown file you can read, or to clear the knowledge base, and the panel does not ask you first.
+- **The Python tool is not a sandbox.** The code can read and change your files, use the network and see your environment variables, and nothing limits its memory. Only its running time is limited, to 30 seconds unless you ask for more, and never above 120. A program written to detach itself fully could outlive that. Keep the tool away from a model you do not trust.
 - **Conversations are written to `logs/api.log`** in plain text.
 - **Not everything stays offline.** Live-data tools send your query to outside services. Chroma and Streamlit have usage statistics switched on by default, and this project does not turn them off.
 - **Load only models you trust.** The server allows a model repository to run its own code.
@@ -309,7 +331,7 @@ ui/ControlPanel.py     the Streamlit panel
 server/tools/          the tools and their registry
 scripts/orchestrate.sh start, stop, status
 examples/              document questions, OpenAI SDK and LangChain
-tests/                 tool-choice check, older tests
+tests/                 pytest suite, 50 document questions, tool-choice check
 docs/                  configuration, voice, bug notes, recorded runs
 docs/assets/           pictures, and the scripts that make them
 server/app.py, smart_router.py, agents/   earlier versions, not used by the start script
