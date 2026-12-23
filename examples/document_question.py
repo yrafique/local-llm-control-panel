@@ -29,7 +29,7 @@ def ask(messages, **extra):
 
 def main():
     question, files = sys.argv[1], sys.argv[2:]
-    added = [execute_tool("ingest_document", {"file_path": path}) for path in files]
+    added = [json.loads(execute_tool("ingest_document", {"file_path": path})) for path in files]
     if failed := [result["error"] for result in added if not result["success"]]:
         sys.exit("\n".join(failed))
 
@@ -39,7 +39,7 @@ def main():
     if [call["function"]["name"] for call in calls] != ["query_knowledge_base"]:  # it may only search, never add or clear
         sys.exit(f"No answer: expected one search, the model sent {calls}")
     call = calls[0]
-    result = execute_tool("query_knowledge_base", json.loads(call["function"]["arguments"]))
+    result = json.loads(execute_tool("query_knowledge_base", json.loads(call["function"]["arguments"])))
     if not result.get("results"):
         sys.exit(f"No answer: the search found nothing. {result.get('error', '')}")
 

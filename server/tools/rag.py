@@ -4,6 +4,7 @@ Integrates LangChain + ChromaDB for vector storage and retrieval.
 Inspired by chat-with-mlx project (MIT License).
 """
 
+import json
 import os
 import tempfile
 import numpy as np
@@ -421,7 +422,7 @@ RAG_TOOL_DEFINITIONS = [
 ]
 
 
-def execute_rag_tool(function_name: str, arguments: Dict[str, Any]) -> Dict[str, Any]:
+def execute_rag_tool(function_name: str, arguments: Dict[str, Any]) -> str:
     """
     Execute a RAG tool function.
 
@@ -430,8 +431,13 @@ def execute_rag_tool(function_name: str, arguments: Dict[str, Any]) -> Dict[str,
         arguments: Function arguments
 
     Returns:
-        Tool execution result
+        JSON string with the result, like the other tools: the model server refuses a chat message that is not text
     """
+    return json.dumps(_run_rag_tool(function_name, arguments), ensure_ascii=False)
+
+
+def _run_rag_tool(function_name: str, arguments: Dict[str, Any]) -> Dict[str, Any]:
+    """Run one RAG tool and return its result as a dict."""
     rag = get_rag_manager()
 
     try:

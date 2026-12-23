@@ -1,0 +1,647 @@
+[
+ {
+  "id": 1,
+  "document": "library_handbook.md",
+  "question": "How long can I keep a book from the library?",
+  "accept": [
+   [
+    "21 days",
+    "three weeks",
+    "21-day"
+   ]
+  ],
+  "evidence": "Books are lent for 21 days.",
+  "set": "held out"
+ },
+ {
+  "id": 2,
+  "document": "library_handbook.md",
+  "question": "How long is a film lent for?",
+  "accept": [
+   [
+    "7 days",
+    "seven days",
+    "one week",
+    "a week",
+    "7-day"
+   ]
+  ],
+  "evidence": "Films and games are lent for 7 days.",
+  "set": "held out"
+ },
+ {
+  "id": 3,
+  "document": "library_handbook.md",
+  "question": "What is the most I can be charged for one late book?",
+  "accept": [
+   [
+    "6.00",
+    "6"
+   ]
+  ],
+  "evidence": "up to a limit of 6.00 for each item",
+  "set": "tuning"
+ },
+ {
+  "id": 4,
+  "document": "library_handbook.md",
+  "question": "How many people fit in a study room?",
+  "accept": [
+   [
+    "six",
+    "6"
+   ]
+  ],
+  "evidence": "Each seats up to six people.",
+  "set": "tuning"
+ },
+ {
+  "id": 5,
+  "document": "library_handbook.md",
+  "question": "What does a colour page cost to print?",
+  "accept": [
+   [
+    "0.40",
+    "0.4",
+    "40 cents",
+    "40 pence",
+    "40p"
+   ]
+  ],
+  "evidence": "0.40 a page in colour",
+  "set": "held out"
+ },
+ {
+  "id": 6,
+  "document": "library_handbook.md",
+  "question": "When does the library book group meet?",
+  "accept": [
+   [
+    "first thursday"
+   ]
+  ],
+  "evidence": "The book group meets on the first Thursday of the month at 18:30",
+  "set": "tuning"
+ },
+ {
+  "id": 7,
+  "document": "library_handbook.md",
+  "question": "Which days is the library closed?",
+  "accept": [
+   [
+    "sunday"
+   ],
+   [
+    "monday"
+   ]
+  ],
+  "evidence": "It is closed on Sunday and Monday.",
+  "set": "held out"
+ },
+ {
+  "id": 8,
+  "document": "library_handbook.md",
+  "question": "Who manages the library branch?",
+  "accept": [
+   [
+    "marchetti"
+   ]
+  ],
+  "evidence": "The branch manager is Odile Marchetti.",
+  "set": "held out"
+ },
+ {
+  "id": 9,
+  "document": "espresso_machine_manual.md",
+  "question": "How much water does the espresso machine's tank hold?",
+  "accept": [
+   [
+    "1.8 l",
+    "1.8l",
+    "1.8-lit"
+   ]
+  ],
+  "evidence": "The tank holds 1.8 litres.",
+  "set": "tuning"
+ },
+ {
+  "id": 10,
+  "document": "espresso_machine_manual.md",
+  "question": "What do two red flashes on the espresso machine mean?",
+  "accept": [
+   [
+    "too hot",
+    "overheat"
+   ]
+  ],
+  "evidence": "| Two red flashes | The machine is too hot |",
+  "set": "held out"
+ },
+ {
+  "id": 11,
+  "document": "espresso_machine_manual.md",
+  "question": "How often should I replace the rubber seal in the brew head?",
+  "accept": [
+   [
+    "once a year",
+    "every year",
+    "yearly",
+    "annually",
+    "one year",
+    "12 months",
+    "each year"
+   ]
+  ],
+  "evidence": "should be replaced once a year",
+  "set": "held out"
+ },
+ {
+  "id": 12,
+  "document": "espresso_machine_manual.md",
+  "question": "How much ground coffee goes into a double shot?",
+  "accept": [
+   [
+    "18 g",
+    "18g",
+    "18 grams"
+   ]
+  ],
+  "evidence": "Use 18 grams of ground coffee for a double shot",
+  "set": "tuning"
+ },
+ {
+  "id": 13,
+  "document": "espresso_machine_manual.md",
+  "question": "Can I use vinegar to descale the espresso machine?",
+  "accept": [
+   [
+    "no",
+    "not",
+    "never",
+    "avoid",
+    "don't",
+    "can't",
+    "cannot",
+    "shouldn't"
+   ],
+   [
+    "vinegar"
+   ]
+  ],
+  "evidence": "Do not use vinegar, because it damages the seals.",
+  "set": "tuning"
+ },
+ {
+  "id": 14,
+  "document": "espresso_machine_manual.md",
+  "question": "How long is the guarantee on the espresso machine?",
+  "accept": [
+   [
+    "24 months",
+    "two years",
+    "2 years",
+    "24-month",
+    "24 month"
+   ]
+  ],
+  "evidence": "The guarantee lasts 24 months",
+  "set": "tuning"
+ },
+ {
+  "id": 15,
+  "document": "espresso_machine_manual.md",
+  "question": "What is the part number of the water filter?",
+  "accept": [
+   [
+    "bt-220",
+    "bt220"
+   ]
+  ],
+  "evidence": "Water filters are part number BT-220",
+  "set": "tuning"
+ },
+ {
+  "id": 16,
+  "document": "espresso_machine_manual.md",
+  "question": "At what temperature should I stop heating the milk?",
+  "accept": [
+   [
+    "65"
+   ]
+  ],
+  "evidence": "Stop heating the milk at 65 degrees Celsius",
+  "set": "tuning"
+ },
+ {
+  "id": 17,
+  "document": "walking_club_guide.md",
+  "question": "What time do the club's Sunday walks leave in July?",
+  "accept": [
+   [
+    "8:30"
+   ]
+  ],
+  "evidence": "In July and August the Sunday start moves to 8:30",
+  "set": "held out"
+ },
+ {
+  "id": 18,
+  "document": "walking_club_guide.md",
+  "question": "Where do the midweek walks start?",
+  "accept": [
+   [
+    "bridge caf"
+   ]
+  ],
+  "evidence": "leave from the bridge café instead",
+  "set": "held out"
+ },
+ {
+  "id": 19,
+  "document": "walking_club_guide.md",
+  "question": "How long is a blue walk?",
+  "accept": [
+   [
+    "8"
+   ],
+   [
+    "15"
+   ]
+  ],
+  "evidence": "8 to 15 kilometres",
+  "set": "tuning"
+ },
+ {
+  "id": 20,
+  "document": "walking_club_guide.md",
+  "question": "How many people can join a black walk?",
+  "accept": [
+   [
+    "8",
+    "eight"
+   ]
+  ],
+  "evidence": "On black walks the limit is 8.",
+  "set": "tuning"
+ },
+ {
+  "id": 21,
+  "document": "walking_club_guide.md",
+  "question": "Can I bring my dog on a blue walk?",
+  "accept": [
+   [
+    "no",
+    "not allowed",
+    "aren't allowed",
+    "cannot",
+    "can't",
+    "only on green",
+    "green walks only",
+    "only green"
+   ]
+  ],
+  "evidence": "They are not allowed on blue or black walks",
+  "set": "held out"
+ },
+ {
+  "id": 22,
+  "document": "walking_club_guide.md",
+  "question": "What does it cost to hire a head torch?",
+  "accept": [
+   [
+    "3",
+    "three"
+   ]
+  ],
+  "evidence": "Head torches cost 3 to hire for a day.",
+  "set": "tuning"
+ },
+ {
+  "id": 23,
+  "document": "walking_club_guide.md",
+  "question": "Who should I report a walking injury to?",
+  "accept": [
+   [
+    "reid",
+    "safety officer"
+   ]
+  ],
+  "evidence": "Report any injury to the safety officer, Tomasz Reid, within 48 hours.",
+  "set": "held out"
+ },
+ {
+  "id": 24,
+  "document": "walking_club_guide.md",
+  "question": "How much is the deposit for the walking club's annual trip?",
+  "accept": [
+   [
+    "60"
+   ]
+  ],
+  "evidence": "A deposit of 60 holds a place",
+  "set": "tuning"
+ },
+ {
+  "id": 25,
+  "document": "garden_rules.txt",
+  "question": "How much does a half plot cost for a year?",
+  "accept": [
+   [
+    "30"
+   ]
+  ],
+  "evidence": "costs 30 a year",
+  "set": "tuning"
+ },
+ {
+  "id": 26,
+  "document": "garden_rules.txt",
+  "question": "When may I use a hose in the garden?",
+  "accept": [
+   [
+    "10:00",
+    "10 am",
+    "10am",
+    "10 a.m"
+   ],
+   [
+    "18:00",
+    "6 pm",
+    "6pm",
+    "6 p.m"
+   ]
+  ],
+  "evidence": "Hoses are allowed only before 10:00 and after 18:00.",
+  "set": "tuning"
+ },
+ {
+  "id": 27,
+  "document": "garden_rules.txt",
+  "question": "How many hens can I keep on my plot?",
+  "accept": [
+   [
+    "six",
+    "6"
+   ]
+  ],
+  "evidence": "Hens are allowed, up to six on a plot",
+  "set": "tuning"
+ },
+ {
+  "id": 28,
+  "document": "garden_rules.txt",
+  "question": "On which day of the week are bonfires allowed?",
+  "accept": [
+   [
+    "friday"
+   ]
+  ],
+  "evidence": "only in November and only on Fridays",
+  "set": "tuning"
+ },
+ {
+  "id": 29,
+  "document": "garden_rules.txt",
+  "question": "How high can a shed on a plot be?",
+  "accept": [
+   [
+    "2.1"
+   ]
+  ],
+  "evidence": "no higher than 2.1 metres",
+  "set": "tuning"
+ },
+ {
+  "id": 30,
+  "document": "garden_rules.txt",
+  "question": "How long do I have to fix a neglected plot?",
+  "accept": [
+   [
+    "28 days",
+    "four weeks",
+    "28-day"
+   ]
+  ],
+  "evidence": "you get a letter and 28 days to put it right",
+  "set": "tuning"
+ },
+ {
+  "id": 31,
+  "document": "garden_rules.txt",
+  "question": "How many people must work the shredder?",
+  "accept": [
+   [
+    "two",
+    "2"
+   ]
+  ],
+  "evidence": "The shredder may be used only by two people working together.",
+  "set": "tuning"
+ },
+ {
+  "id": 32,
+  "document": "garden_rules.txt",
+  "question": "When does the council deliver compost?",
+  "accept": [
+   [
+    "march"
+   ]
+  ],
+  "evidence": "The council delivers free compost in March.",
+  "set": "tuning"
+ },
+ {
+  "id": 33,
+  "document": "ferry_information.md",
+  "question": "How long does the crossing to Skerry Island take?",
+  "accept": [
+   [
+    "35 min",
+    "thirty-five min",
+    "35-min"
+   ]
+  ],
+  "evidence": "takes 35 minutes",
+  "set": "held out"
+ },
+ {
+  "id": 34,
+  "document": "ferry_information.md",
+  "question": "What time is the last boat from Skerry in winter?",
+  "accept": [
+   [
+    "17:30",
+    "5:30"
+   ]
+  ],
+  "evidence": "| Winter (October to April) | 8:00 | 17:30 | 5 |",
+  "set": "tuning"
+ },
+ {
+  "id": 35,
+  "document": "ferry_information.md",
+  "question": "How much is an adult return ticket for the ferry?",
+  "accept": [
+   [
+    "12.50",
+    "12.5"
+   ]
+  ],
+  "evidence": "| Adult | 7.20 | 12.50 |",
+  "set": "tuning"
+ },
+ {
+  "id": 36,
+  "document": "ferry_information.md",
+  "question": "How much does it cost to take a bicycle on the ferry?",
+  "accept": [
+   [
+    "2.00",
+    "2"
+   ]
+  ],
+  "evidence": "A bicycle costs 2.00 each way",
+  "set": "held out"
+ },
+ {
+  "id": 37,
+  "document": "ferry_information.md",
+  "question": "How high do the waves have to be before the ferry is cancelled?",
+  "accept": [
+   [
+    "2.5"
+   ]
+  ],
+  "evidence": "when waves are higher than 2.5 metres",
+  "set": "held out"
+ },
+ {
+  "id": 38,
+  "document": "ferry_information.md",
+  "question": "On which two dates are there no boats?",
+  "accept": [
+   [
+    "25 dec",
+    "dec 25",
+    "december 25",
+    "25th dec",
+    "25th of dec"
+   ],
+   [
+    "1 jan",
+    "jan 1",
+    "january 1",
+    "1st jan",
+    "1st of jan"
+   ]
+  ],
+  "evidence": "There are no boats on 25 December and 1 January.",
+  "set": "tuning"
+ },
+ {
+  "id": 39,
+  "document": "ferry_information.md",
+  "question": "How long does the ferry company keep lost property?",
+  "accept": [
+   [
+    "30 days",
+    "thirty days",
+    "30-day"
+   ]
+  ],
+  "evidence": "for 30 days",
+  "set": "held out"
+ },
+ {
+  "id": 40,
+  "document": "ferry_information.md",
+  "question": "Can I pay cash for a ticket on board?",
+  "accept": [
+   [
+    "card"
+   ]
+  ],
+  "evidence": "Tickets are sold on board by card only.",
+  "set": "held out"
+ },
+ {
+  "id": 41,
+  "document": "library_handbook.md",
+  "question": "What is the library's Wi-Fi password?",
+  "accept": null,
+  "evidence": null,
+  "set": "held out"
+ },
+ {
+  "id": 42,
+  "document": "library_handbook.md",
+  "question": "How much does the library pay its staff?",
+  "accept": null,
+  "evidence": null,
+  "set": "held out"
+ },
+ {
+  "id": 43,
+  "document": "espresso_machine_manual.md",
+  "question": "What does the Brindle Two espresso machine cost to buy?",
+  "accept": null,
+  "evidence": null,
+  "set": "tuning"
+ },
+ {
+  "id": 44,
+  "document": "espresso_machine_manual.md",
+  "question": "In which country is the espresso machine made?",
+  "accept": null,
+  "evidence": null,
+  "set": "tuning"
+ },
+ {
+  "id": 45,
+  "document": "walking_club_guide.md",
+  "question": "In what year was the Northgate Walking Club founded?",
+  "accept": null,
+  "evidence": null,
+  "set": "tuning"
+ },
+ {
+  "id": 46,
+  "document": "walking_club_guide.md",
+  "question": "What is the phone number of the walking club?",
+  "accept": null,
+  "evidence": null,
+  "set": "tuning"
+ },
+ {
+  "id": 47,
+  "document": "garden_rules.txt",
+  "question": "How many plots are there in the Mill Road garden?",
+  "accept": null,
+  "evidence": null,
+  "set": "held out"
+ },
+ {
+  "id": 48,
+  "document": "garden_rules.txt",
+  "question": "What is the code for the lock on the green container?",
+  "accept": null,
+  "evidence": null,
+  "set": "tuning"
+ },
+ {
+  "id": 49,
+  "document": "ferry_information.md",
+  "question": "What is the top speed of the ferry Marianne?",
+  "accept": null,
+  "evidence": null,
+  "set": "held out"
+ },
+ {
+  "id": 50,
+  "document": "ferry_information.md",
+  "question": "What food is sold on board the ferry?",
+  "accept": null,
+  "evidence": null,
+  "set": "tuning"
+ }
+]
