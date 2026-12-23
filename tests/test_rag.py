@@ -2,9 +2,9 @@
 
 import json
 from pathlib import Path
-from types import SimpleNamespace
 
 import pytest
+from youtube_transcript_api import FetchedTranscript, FetchedTranscriptSnippet, RequestBlocked
 
 from server.tools import rag
 
@@ -41,6 +41,15 @@ def test_clear(manager):
     assert run("get_knowledge_base_stats")["document_count"] == 0
 
 
+def test_passages_for_the_model(manager):
+    search = lambda: rag.passages_as_text(rag.execute_rag_tool("query_knowledge_base", {"query": "films"}))
+    assert search().startswith("No documents are stored")
+    run("ingest_document", file_path=str(DOCUMENTS[3]))
+    assert search().startswith("From library_handbook.md:\n")
+    failed = json.dumps({"success": False, "error": "disk full"})
+    assert rag.passages_as_text(failed) == failed
+
+
 def test_errors_are_text_too(manager):
     assert not run("ingest_document", file_path="missing.txt")["success"]
     assert not run("no_such_tool")["success"]
@@ -60,7 +69,8 @@ def test_youtube_transcript_is_added(manager, monkeypatch):
     class FakeApi:
         def fetch(self, video_id):
             seen.append(video_id)
-            return [SimpleNamespace(text="The kettle is"), SimpleNamespace(text="under the stairs.")]
+            lines = [FetchedTranscriptSnippet("The kettle is", 0, 1), FetchedTranscriptSnippet("under the stairs.", 1, 1)]
+            return FetchedTranscript(lines, video_id, "English", "en", False)
 
     monkeypatch.setattr(rag, "YouTubeTranscriptApi", FakeApi)
     added = run("ingest_youtube", youtube_url="https://www.youtube.com/watch?v=abcdefghijk&t=5")
@@ -68,6 +78,14 @@ def test_youtube_transcript_is_added(manager, monkeypatch):
     found = run("query_knowledge_base", query="Where is the kettle?")["results"][0]
     assert found["content"] == "The kettle is under the stairs."
     assert found["metadata"]["video_id"] == "abcdefghijk"
+
+
+def test_youtube_refusal_is_explained(manager, monkeypatch):
+    def refuse(self, video_id):
+        raise RequestBlocked(video_id)
+
+    monkeypatch.setattr(rag.YouTubeTranscriptApi, "fetch", refuse)
+    assert "refused" in run("ingest_youtube", youtube_url="https://youtu.be/abcdefghijk")["error"]
 
 
 def test_the_installed_youtube_library_has_the_call_we_use():

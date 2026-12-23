@@ -34,7 +34,7 @@ except ImportError:
 # YouTube transcript
 try:
     from youtube_transcript_api import YouTubeTranscriptApi
-    from youtube_transcript_api._errors import TranscriptsDisabled, NoTranscriptFound
+    from youtube_transcript_api._errors import TranscriptsDisabled, NoTranscriptFound, RequestBlocked
     HAS_YOUTUBE = True
 except ImportError:
     HAS_YOUTUBE = False
@@ -202,6 +202,8 @@ class RAGManager:
 
         except (TranscriptsDisabled, NoTranscriptFound):
             return {"success": False, "error": "No transcript available for this video"}
+        except RequestBlocked:
+            return {"success": False, "error": "YouTube refused the request from this network. Try again in a few minutes."}
         except Exception as e:
             return {"success": False, "error": f"Failed to ingest YouTube video: {str(e)}"}
 
@@ -442,7 +444,10 @@ def execute_rag_tool(function_name: str, arguments: Dict[str, Any]) -> str:
 
 def passages_as_text(result: str) -> str:
     """The passages of a search as plain text for the model, which read them better than JSON. Anything else stays as it is."""
-    hits = json.loads(result).get("results")
+    found = json.loads(result)
+    hits = found.get("results")
+    if hits == []:
+        return "No documents are stored, so nothing was found. Tell the user to add a document first. Do not answer the question."
     if not hits:
         return result
     return "\n\n".join(f"From {Path(hit['metadata'].get('source_file') or hit['metadata'].get('url', 'text')).name}:\n{hit['content']}" for hit in hits)

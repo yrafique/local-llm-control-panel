@@ -178,7 +178,7 @@ def test_tool_calling_calculator(api_url, model):
             }
         ],
         "tool_choice": "required",
-        "temperature": 0
+        "temperature": 0.01  # the server reads 0 as "not set"
     }
 
     response = requests.post(

@@ -49,10 +49,21 @@ def test_settings_reach_the_model(panel):
     find(panel.slider, "Top-p").set_value(0.5)
     find(panel.number_input, "Max Tokens").set_value(77)
     panel.run()
+    find(panel.button, "Clear Chat").click().run()  # must not reset the settings
     panel.replies.append(message("Hello"))
     panel.chat_input[0].set_value("Hi").run()
     assert not panel.exception
     assert {k: panel.sent[0][k] for k in ("temperature", "top_p", "max_tokens")} == {"temperature": 0.2, "top_p": 0.5, "max_tokens": 77}
+
+
+def test_zero_is_not_sent_as_zero(panel):
+    """mlx-omni-server reads 0 as "not set" and uses 1.0 instead."""
+    find(panel.slider, "Temperature").set_value(0.0)
+    find(panel.slider, "Top-p").set_value(0.0)
+    panel.run()
+    panel.replies.append(message("Hello"))
+    panel.chat_input[0].set_value("Hi").run()
+    assert 0 < panel.sent[0]["temperature"] <= 0.01 and 0 < panel.sent[0]["top_p"] <= 0.01
 
 
 @pytest.mark.parametrize("use_mmr", [True, False])

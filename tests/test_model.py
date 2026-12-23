@@ -16,7 +16,7 @@ def test_model_answers():
         "model": model,
         "messages": [{"role": "user", "content": "Say hello in a friendly way"}],
         "max_tokens": 50,
-        "temperature": 0
+        "temperature": 0.01  # the server reads 0 as "not set"
     })
     assert response.status_code == 200, response.text
     data = response.json()

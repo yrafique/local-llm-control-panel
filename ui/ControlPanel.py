@@ -166,9 +166,10 @@ def send_chat_completion(messages, model=None, tools=None, tool_choice="auto", s
     payload = {
         "model": model or os.getenv("DEFAULT_MODEL"),
         "messages": enhanced_messages,
-        "temperature": st.session_state.get("temperature", 0.7),
+        # mlx-omni-server reads 0 as "not set" and uses 1.0, the opposite of what the slider says
+        "temperature": max(st.session_state.get("temperature", 0.7), 0.01),
         "max_tokens": st.session_state.get("max_tokens", 512),
-        "top_p": st.session_state.get("top_p", 0.95),
+        "top_p": max(st.session_state.get("top_p", 0.95), 0.01),
         "stream": stream
     }
 
@@ -827,9 +828,8 @@ with tab1:
                                             st.error(f"Error generating speech: {e}")
 
         # Clear chat button
-        if st.button("🗑️ Clear Chat"):
-            st.session_state.messages = []
-            st.rerun()
+        # A callback, not st.rerun(): stopping the page here would reset the sliders on the Settings tab
+        st.button("🗑️ Clear Chat", on_click=lambda: st.session_state.update(messages=[]))
 
 
 # ============================================================================
