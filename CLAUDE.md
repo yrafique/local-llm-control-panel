@@ -448,5 +448,3 @@ agent = create_tool_calling_agent(llm, tools=[my_tool], prompt)
 - UI displays errors with `st.error()`
 - Never let exceptions propagate to mlx-omni-server
 
-**Commit Messages**:
-Include "🤖 Generated with Claude Code" footer (convention in this repo).
