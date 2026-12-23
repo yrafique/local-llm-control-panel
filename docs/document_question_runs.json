@@ -1,0 +1,527 @@
+{
+ "conditions": "mlx-omni-server 0.3.4, Apple M2 Pro 16 GB, temperature 0.1, one try per question, MMR search over four files from docs/",
+ "map": {
+  "method": "principal components 1 and 2 of the all-MiniLM-L6-v2 vectors",
+  "variance_shown": 0.372,
+  "token_limit": 256,
+  "passages_over_limit": 21,
+  "query": {
+   "text": "default API port",
+   "xy": [
+    0.3062,
+    -0.1876
+   ]
+  },
+  "passages": [
+   {
+    "source": "docs/VOICE_TRANSCRIPTION_GUIDE.md",
+    "characters": 973,
+    "xy": [
+     -0.4526,
+     -0.1064
+    ],
+    "start": "# Voice Transcription Guide\n\n## Overview\n\nYour MLX Omni Serv"
+   },
+   {
+    "source": "docs/VOICE_TRANSCRIPTION_GUIDE.md",
+    "characters": 816,
+    "xy": [
+     -0.483,
+     -0.181
+    ],
+    "start": "## Configuration in .env\n\nAdd voice-related settings to your"
+   },
+   {
+    "source": "docs/VOICE_TRANSCRIPTION_GUIDE.md",
+    "characters": 886,
+    "xy": [
+     -0.5289,
+     -0.0071
+    ],
+    "start": "Audio file: tests/audio/sample.mp3\nAudio size: 26684 bytes\nB"
+   },
+   {
+    "source": "docs/VOICE_TRANSCRIPTION_GUIDE.md",
+    "characters": 998,
+    "xy": [
+     -0.5106,
+     0.0578
+    ],
+    "start": "# User provides audio\nwith open('user_audio.mp3', 'rb') as f"
+   },
+   {
+    "source": "docs/VOICE_TRANSCRIPTION_GUIDE.md",
+    "characters": 894,
+    "xy": [
+     -0.5127,
+     0.1389
+    ],
+    "start": "## Performance Tips\n\n**Optimize for Speed:**\n```python\n# Use"
+   },
+   {
+    "source": "docs/CONFIGURATION_GUIDE.md",
+    "characters": 830,
+    "xy": [
+     0.3296,
+     -0.2987
+    ],
+    "start": "# MLX Omni Server - Configuration Guide\n\n## Overview\n\nThe `."
+   },
+   {
+    "source": "docs/CONFIGURATION_GUIDE.md",
+    "characters": 978,
+    "xy": [
+     0.1831,
+     -0.122
+    ],
+    "start": "2. **Security:**\n   - Never commit `HF_TOKEN` or API keys\n  "
+   },
+   {
+    "source": "docs/CONFIGURATION_GUIDE.md",
+    "characters": 924,
+    "xy": [
+     0.2926,
+     -0.3964
+    ],
+    "start": "# Health Checks\nHEALTH_CHECK_PATH=/health    # Health endpoi"
+   },
+   {
+    "source": "docs/CONFIGURATION_GUIDE.md",
+    "characters": 996,
+    "xy": [
+     0.4812,
+     -0.19
+    ],
+    "start": "### Example 5: Development Mode\n\n`.env`:\n```bash\nLOG_LEVEL=d"
+   },
+   {
+    "source": "docs/CONFIGURATION_GUIDE.md",
+    "characters": 840,
+    "xy": [
+     0.2851,
+     -0.3791
+    ],
+    "start": "load_dotenv()\n\nllm = ChatOpenAI(\n    base_url=os.getenv(\"OPE"
+   },
+   {
+    "source": "docs/LARGER_MODELS.md",
+    "characters": 303,
+    "xy": [
+     0.3616,
+     0.2668
+    ],
+    "start": "## Which model the panel uses\n\n`DEFAULT_MODEL` in `.env` is "
+   },
+   {
+    "source": "docs/VOICE_TRANSCRIPTION_GUIDE.md",
+    "characters": 993,
+    "xy": [
+     -0.613,
+     -0.0362
+    ],
+    "start": "# Transcribe\nresult = speech_to_text(audio_base64, language="
+   },
+   {
+    "source": "docs/VOICE_TRANSCRIPTION_GUIDE.md",
+    "characters": 711,
+    "xy": [
+     -0.4404,
+     0.1053
+    ],
+    "start": "## Supported Audio Formats\n\nWhisper supports various audio f"
+   },
+   {
+    "source": "docs/BUG_FIXES.md",
+    "characters": 507,
+    "xy": [
+     0.3363,
+     0.6128
+    ],
+    "start": "| The whole panel crashed on some questions | The model prod"
+   },
+   {
+    "source": "docs/VOICE_TRANSCRIPTION_GUIDE.md",
+    "characters": 950,
+    "xy": [
+     -0.552,
+     -0.109
+    ],
+    "start": "result = speech_to_text(audio_base64)\n    return json.loads("
+   },
+   {
+    "source": "docs/CONFIGURATION_GUIDE.md",
+    "characters": 979,
+    "xy": [
+     0.4151,
+     -0.349
+    ],
+    "start": "### Example 2: API + UI Always On\n\n`.env`:\n```bash\nUI_ENABLE"
+   },
+   {
+    "source": "docs/BUG_FIXES.md",
+    "characters": 196,
+    "xy": [
+     0.3574,
+     0.6287
+    ],
+    "start": "# Five bugs worth remembering\n\nShort notes on five problems "
+   },
+   {
+    "source": "docs/LARGER_MODELS.md",
+    "characters": 895,
+    "xy": [
+     0.1289,
+     0.1768
+    ],
+    "start": "# Using a larger model\n\nThe server loads a model when a requ"
+   },
+   {
+    "source": "docs/BUG_FIXES.md",
+    "characters": 557,
+    "xy": [
+     0.2666,
+     0.6735
+    ],
+    "start": "## What they have in common\n\n- **Tool arguments are untruste"
+   },
+   {
+    "source": "docs/CONFIGURATION_GUIDE.md",
+    "characters": 928,
+    "xy": [
+     0.4685,
+     -0.1341
+    ],
+    "start": "**Problem:** `LOG_LEVEL` is uppercase\n**Solution:** Change t"
+   },
+   {
+    "source": "docs/CONFIGURATION_GUIDE.md",
+    "characters": 925,
+    "xy": [
+     0.128,
+     0.1651
+    ],
+    "start": "# Model Storage\nMODEL_CACHE_DIR=./models\n\n# Hugging Face Con"
+   },
+   {
+    "source": "docs/CONFIGURATION_GUIDE.md",
+    "characters": 964,
+    "xy": [
+     0.4235,
+     -0.383
+    ],
+    "start": "```bash\nDEFAULT_MODEL=mlx-community/Qwen2.5-3B-Instruct-4bit"
+   },
+   {
+    "source": "docs/VOICE_TRANSCRIPTION_GUIDE.md",
+    "characters": 997,
+    "xy": [
+     -0.5811,
+     0.0159
+    ],
+    "start": "result = speech_to_text(audio_base64)\ndata = json.loads(resu"
+   },
+   {
+    "source": "docs/BUG_FIXES.md",
+    "characters": 938,
+    "xy": [
+     0.2053,
+     0.4416
+    ],
+    "start": "| Symptom | Cause | Fix | Where |\n|---|---|---|---|\n| Web se"
+   },
+   {
+    "source": "docs/CONFIGURATION_GUIDE.md",
+    "characters": 984,
+    "xy": [
+     0.3588,
+     -0.2369
+    ],
+    "start": "### 5. Logging\n\n```bash\n# Log Level (lowercase required)\nLOG"
+   },
+   {
+    "source": "docs/VOICE_TRANSCRIPTION_GUIDE.md",
+    "characters": 985,
+    "xy": [
+     -0.4432,
+     -0.0476
+    ],
+    "start": "## Supported Languages\n\nWhisper supports 99+ languages. Comm"
+   },
+   {
+    "source": "docs/VOICE_TRANSCRIPTION_GUIDE.md",
+    "characters": 996,
+    "xy": [
+     -0.4161,
+     -0.0413
+    ],
+    "start": "```\ntests/\n├── audio/\n│   ├── sample.mp3          # Sample a"
+   },
+   {
+    "source": "docs/VOICE_TRANSCRIPTION_GUIDE.md",
+    "characters": 963,
+    "xy": [
+     -0.3171,
+     -0.0527
+    ],
+    "start": "### Issue: \"Whisper not installed\"\n\n**Solution:**\n```bash\n./"
+   },
+   {
+    "source": "docs/CONFIGURATION_GUIDE.md",
+    "characters": 935,
+    "xy": [
+     0.5229,
+     -0.025
+    ],
+    "start": "# UI Server Configuration\nUI_ENABLED=false              # En"
+   }
+  ]
+ },
+ "runs": [
+  {
+   "measured_at": "2026-12-23T06:26:36+00:00",
+   "source": "examples/document_question.py",
+   "model": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+   "question": "What is the default API port?",
+   "added": [
+    {
+     "success": true,
+     "file": "docs/BUG_FIXES.md",
+     "chunks": 4,
+     "message": "Ingested 4 chunks from BUG_FIXES.md"
+    },
+    {
+     "success": true,
+     "file": "docs/CONFIGURATION_GUIDE.md",
+     "chunks": 11,
+     "message": "Ingested 11 chunks from CONFIGURATION_GUIDE.md"
+    },
+    {
+     "success": true,
+     "file": "docs/VOICE_TRANSCRIPTION_GUIDE.md",
+     "chunks": 12,
+     "message": "Ingested 12 chunks from VOICE_TRANSCRIPTION_GUIDE.md"
+    },
+    {
+     "success": true,
+     "file": "docs/LARGER_MODELS.md",
+     "chunks": 2,
+     "message": "Ingested 2 chunks from LARGER_MODELS.md"
+    }
+   ],
+   "tool_call": {
+    "name": "query_knowledge_base",
+    "arguments": "{\"query\": \"default API port\", \"k\": 4, \"use_mmr\": true}"
+   },
+   "passages": [
+    {
+     "source": "docs/CONFIGURATION_GUIDE.md",
+     "text": "```bash\nDEFAULT_MODEL=mlx-community/Qwen2.5-3B-Instruct-4bit\n```\n\n### Increase Startup Timeout (Slow System)\n\n```bash\nSERVER_STARTUP_TIMEOUT=60\n```\n\n### Enable Debug Logging\n\n```bash\nLOG_LEVEL=debug\nENABLE_REQUEST_LOGGING=true\n```\n\n### Custom Ports\n\n```bash\nAPI_PORT=8080\nUI_PORT=8081\n```\n\nThen update:\n```bash\nOPENAI_API_BASE=http://localhost:8080/v1\n```\n\n## Validation\n\nCheck your current configuration:\n\n```bash\n./scripts/orchestrate.sh --config\n```\n\nOutput:\n```\n📋 Configuration Summary (from .env):\n  API Host: 0.0.0.0\n  API Port: 7007\n  API Base Path: /v1\n  Default Model: mlx-community/Llama-3.2-3B-Instruct-4bit\n  UI Enabled: false\n  Auto-Start UI: false\n  Log Level: info\n  Run Self-Test: true\n```\n\n## Troubleshooting\n\n### Issue: \"Invalid choice for --log-level\"\n\n**Problem:** `LOG_LEVEL` is uppercase\n**Solution:** Change to lowercase in `.env`:\n```bash\nLOG_LEVEL=info  # ✅ Correct\n# LOG_LEVEL=INFO  # ❌ Wrong\n```\n\n### Issue: UI won't start with --ui flag"
+    },
+    {
+     "source": "docs/LARGER_MODELS.md",
+     "text": "## Which model the panel uses\n\n`DEFAULT_MODEL` in `.env` is used by the start-up self-test and by enhanced web search. The chat in the panel uses\nthe **first model the server lists**, taken from your Hugging Face cache in no fixed order. If you have several,\ncheck the \"Active Model\" box in the sidebar."
+    },
+    {
+     "source": "docs/VOICE_TRANSCRIPTION_GUIDE.md",
+     "text": "## Supported Languages\n\nWhisper supports 99+ languages. Common examples:\n\n```python\nspeech_to_text(audio_base64, language=\"en\")  # English\nspeech_to_text(audio_base64, language=\"es\")  # Spanish\nspeech_to_text(audio_base64, language=\"fr\")  # French\nspeech_to_text(audio_base64, language=\"de\")  # German\nspeech_to_text(audio_base64, language=\"zh\")  # Chinese\nspeech_to_text(audio_base64, language=\"ja\")  # Japanese\nspeech_to_text(audio_base64, language=\"ar\")  # Arabic\n```\n\n## Integration with LangChain\n\n```python\nfrom langchain_openai import ChatOpenAI\nfrom server.tools.voice import speech_to_text, VOICE_TOOL_DEFINITIONS\nimport base64\nimport json\n\n# Initialize LLM with voice tools\nllm = ChatOpenAI(\n    base_url=\"http://localhost:7007/v1\",\n    api_key=\"local-demo-key\",\n    model=\"mlx-community/Qwen2.5-3B-Instruct-4bit\"\n).bind_tools(VOICE_TOOL_DEFINITIONS)\n\n# User provides audio\nwith open('user_audio.mp3', 'rb') as f:\n    audio_base64 = base64.b64encode(f.read()).decode('utf-8')"
+    },
+    {
+     "source": "docs/BUG_FIXES.md",
+     "text": "## What they have in common\n\n- **Tool arguments are untrusted input.** The model picks the types and sometimes breaks the JSON, so every tool should check what it receives.\n- **Offer fewer tools.** A small model uses whatever it is given. Leaving a tool out works better than asking the model not to use it.\n- **The description is the interface.** The model only knows what a tool can do from its description text.\n\nOne of these is still open in part: the panel's prompt asks the model to search instead of inventing figures, but nothing checks that it did."
+    }
+   ],
+   "answer": "The default API port is 7007.",
+   "right": "right"
+  },
+  {
+   "measured_at": "2026-12-23T06:26:45+00:00",
+   "source": "examples/document_question.py",
+   "model": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+   "question": "How do I change the port?",
+   "added": [],
+   "tool_call": {
+    "name": "query_knowledge_base",
+    "arguments": "{\"query\": \"how to change the port\", \"k\": 4, \"use_mmr\": true, \"fetch_k\": 20}"
+   },
+   "passages": [
+    {
+     "source": "docs/CONFIGURATION_GUIDE.md",
+     "text": "```bash\nDEFAULT_MODEL=mlx-community/Qwen2.5-3B-Instruct-4bit\n```\n\n### Increase Startup Timeout (Slow System)\n\n```bash\nSERVER_STARTUP_TIMEOUT=60\n```\n\n### Enable Debug Logging\n\n```bash\nLOG_LEVEL=debug\nENABLE_REQUEST_LOGGING=true\n```\n\n### Custom Ports\n\n```bash\nAPI_PORT=8080\nUI_PORT=8081\n```\n\nThen update:\n```bash\nOPENAI_API_BASE=http://localhost:8080/v1\n```\n\n## Validation\n\nCheck your current configuration:\n\n```bash\n./scripts/orchestrate.sh --config\n```\n\nOutput:\n```\n📋 Configuration Summary (from .env):\n  API Host: 0.0.0.0\n  API Port: 7007\n  API Base Path: /v1\n  Default Model: mlx-community/Llama-3.2-3B-Instruct-4bit\n  UI Enabled: false\n  Auto-Start UI: false\n  Log Level: info\n  Run Self-Test: true\n```\n\n## Troubleshooting\n\n### Issue: \"Invalid choice for --log-level\"\n\n**Problem:** `LOG_LEVEL` is uppercase\n**Solution:** Change to lowercase in `.env`:\n```bash\nLOG_LEVEL=info  # ✅ Correct\n# LOG_LEVEL=INFO  # ❌ Wrong\n```\n\n### Issue: UI won't start with --ui flag"
+    },
+    {
+     "source": "docs/LARGER_MODELS.md",
+     "text": "## Which model the panel uses\n\n`DEFAULT_MODEL` in `.env` is used by the start-up self-test and by enhanced web search. The chat in the panel uses\nthe **first model the server lists**, taken from your Hugging Face cache in no fixed order. If you have several,\ncheck the \"Active Model\" box in the sidebar."
+    },
+    {
+     "source": "docs/VOICE_TRANSCRIPTION_GUIDE.md",
+     "text": "## Supported Audio Formats\n\nWhisper supports various audio formats through ffmpeg:\n- ✅ MP3\n- ✅ WAV\n- ✅ M4A\n- ✅ FLAC\n- ✅ OGG\n- ✅ OPUS\n\n## Whisper Models\n\nThe default is `base` model for speed. You can change models in `server/tools/voice.py`:\n\n| Model | Size | Speed | Accuracy |\n|-------|------|-------|----------|\n| tiny | 39M | Very Fast | Low |\n| base | 74M | Fast | **Default** |\n| small | 244M | Medium | Good |\n| medium | 769M | Slow | Better |\n| large | 1550M | Very Slow | Best |\n\n**To change model:**\n```python\n# In server/tools/voice.py, line 38\nmodel = whisper.load_model(\"base\")  # Change to \"small\", \"medium\", or \"large\"\n```\n\n## Supported Languages\n\nWhisper supports 99+ languages. Common examples:"
+    },
+    {
+     "source": "docs/CONFIGURATION_GUIDE.md",
+     "text": "# Model Storage\nMODEL_CACHE_DIR=./models\n\n# Hugging Face Configuration\nHF_TOKEN=                     # Optional: For gated models\n```\n\n**Models suggested for function calling:**\n- Qwen2.5-3B-4bit\n- Llama3.2-3B-4bit\n\n### 3. Performance Tuning\n\n```bash\n# Generation Parameters\nMAX_TOKENS=10000              # Maximum tokens per response\nTEMPERATURE=0                 # 0 = deterministic, 1 = creative\nTOP_P=1.0                     # Nucleus sampling threshold\n\n# Server Performance\nMAX_CONCURRENT_REQUESTS=10    # Max parallel requests\nREQUEST_TIMEOUT=300           # Request timeout in seconds\n```\n\n### 4. Features\n\n```bash\n# Core Features\nENABLE_FUNCTION_CALLING=true  # tool calling\nENABLE_STREAMING=true         # Streaming responses\nENABLE_WEB_SEARCH=true        # Web search capability\nENABLE_CODE_EXECUTION=false   # Code execution (use with caution)\nENABLE_VOICE=false           # Voice input/output\n```\n\n### 5. Logging"
+    }
+   ],
+   "answer": "To change the port, you can edit the `API_PORT` and `UI_PORT` variables in your `.env` file and update the `OPENAI_API_BASE` variable in your script.",
+   "right": "partly",
+   "why": "OPENAI_API_BASE is set in .env, not in a script"
+  },
+  {
+   "measured_at": "2026-12-23T06:26:56+00:00",
+   "source": "examples/document_question.py",
+   "model": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+   "question": "Why did web search fail with a type error?",
+   "added": [],
+   "tool_call": {
+    "name": "query_knowledge_base",
+    "arguments": "{\"query\": \"Why did web search fail with a type error?\", \"k\": 4, \"use_mmr\": true, \"fetch_k\": 20}"
+   },
+   "passages": [
+    {
+     "source": "docs/BUG_FIXES.md",
+     "text": "| Symptom | Cause | Fix | Where |\n|---|---|---|---|\n| Web search failed with `'>=' not supported between instances of 'int' and 'str'` | The model sent `max_results` as the string `\"5\"`, and the search library compared it with a number | Convert the argument to an integer before use, and fall back to 5 | `server/tools/enhanced_web_search.py`, `search_web_enhanced` |\n| Web search returned \"no results\" at random | DuckDuckGo sometimes answers the first request with an empty list | Up to three attempts, waiting 1 s and then 2 s, with a log line for each and a message that explains rate limits | `server/tools/enhanced_web_search.py`, `search_web_enhanced` |\n| \"Is Apple a buy or sell?\" went to web search instead of the stock tool | The tool description only mentioned ticker symbols | A company-name-to-ticker table, and a tool description and system prompt that say names work | `server/tools/financial_data.py`, `get_stock_price` |"
+    },
+    {
+     "source": "docs/BUG_FIXES.md",
+     "text": "# Five bugs worth remembering\n\nShort notes on five problems found while using the panel with 3B models, in October 2025.\nEach one is a case of trusting model output or an outside service too much."
+    },
+    {
+     "source": "docs/LARGER_MODELS.md",
+     "text": "## Which model the panel uses\n\n`DEFAULT_MODEL` in `.env` is used by the start-up self-test and by enhanced web search. The chat in the panel uses\nthe **first model the server lists**, taken from your Hugging Face cache in no fixed order. If you have several,\ncheck the \"Active Model\" box in the sidebar."
+    },
+    {
+     "source": "docs/VOICE_TRANSCRIPTION_GUIDE.md",
+     "text": "Audio file: tests/audio/sample.mp3\nAudio size: 26684 bytes\nBase64 size: 35580 characters\n\nTranscribing...\n--------------------------------------------------------------------------------\n\nStatus: success\n✅ Transcription successful!\n\nTranscribed Text:\n--------------------------------------------------------------------------------\nHello, this is a test of the voice transcription system using Whisper AI...\n--------------------------------------------------------------------------------\n\nLanguage: en\nTimestamp: 2025-10-18 03:36:43\n```\n\n## Usage\n\n### 1. Python API\n\n```python\nfrom server.tools.voice import speech_to_text\nimport base64\nimport json\n\n# Read audio file\nwith open('audio.mp3', 'rb') as f:\n    audio_data = f.read()\n    audio_base64 = base64.b64encode(audio_data).decode('utf-8')\n\n# Transcribe\nresult = speech_to_text(audio_base64, language=\"en\")\ndata = json.loads(result)"
+    }
+   ],
+   "answer": "Web search failed with a type error because the model sent \"max_results\" as the string \"5\", and the search library compared it with a number. To fix this, the argument should be converted to an integer before use.",
+   "right": "right"
+  },
+  {
+   "measured_at": "2026-12-23T06:27:09+00:00",
+   "source": "examples/document_question.py",
+   "model": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+   "question": "What made the whole panel crash on some questions?",
+   "added": [],
+   "tool_call": {
+    "name": "query_knowledge_base",
+    "arguments": "{\"query\": \"panel crash on some questions\", \"k\": 4, \"use_mmr\": true, \"fetch_k\": 20}"
+   },
+   "passages": [
+    {
+     "source": "docs/BUG_FIXES.md",
+     "text": "| The whole panel crashed on some questions | The model produced invalid JSON for a tool call, and the panel parsed it without a guard | Catch the parse error, show the raw arguments, skip that call and carry on | `ui/ControlPanel.py`, tool-call loop |\n| Saying \"hi\" triggered a tool | The table formatter was offered to the model on every request, even with every switch off | Offer it only when web search or finance is on, and tell the model when not to use tools | `ui/ControlPanel.py`, tool selection |"
+    },
+    {
+     "source": "docs/BUG_FIXES.md",
+     "text": "# Five bugs worth remembering\n\nShort notes on five problems found while using the panel with 3B models, in October 2025.\nEach one is a case of trusting model output or an outside service too much."
+    },
+    {
+     "source": "docs/CONFIGURATION_GUIDE.md",
+     "text": "**Problem:** `LOG_LEVEL` is uppercase\n**Solution:** Change to lowercase in `.env`:\n```bash\nLOG_LEVEL=info  # ✅ Correct\n# LOG_LEVEL=INFO  # ❌ Wrong\n```\n\n### Issue: UI won't start with --ui flag\n\n**Problem:** `UI_ENABLED=false` blocks UI\n**Solution:** Set `UI_ENABLED=true` in `.env`\n\n### Issue: Server times out on startup\n\n**Problem:** Slow system or large model\n**Solution:** Increase timeout:\n```bash\nSERVER_STARTUP_TIMEOUT=60\n```\n\n### Issue: Dependencies not installing\n\n**Problem:** `AUTO_INSTALL_DEPS=false`\n**Solution:** Either:\n1. Set `AUTO_INSTALL_DEPS=true`, or\n2. Run `./scripts/orchestrate.sh --install` manually\n\n## Best Practices\n\n1. **Version Control:**\n   - Keep `.env` in `.gitignore`\n   - Create `.env.example` with safe defaults\n   - Document any custom settings\n\n2. **Security:**\n   - Never commit `HF_TOKEN` or API keys\n   - Use `REQUIRE_API_KEY=true` in production\n   - Limit `ALLOWED_ORIGINS` in production"
+    },
+    {
+     "source": "docs/LARGER_MODELS.md",
+     "text": "## Which model the panel uses\n\n`DEFAULT_MODEL` in `.env` is used by the start-up self-test and by enhanced web search. The chat in the panel uses\nthe **first model the server lists**, taken from your Hugging Face cache in no fixed order. If you have several,\ncheck the \"Active Model\" box in the sidebar."
+    }
+   ],
+   "answer": "The whole panel crashed on some questions due to the model producing invalid JSON for a tool call, which the panel parsed without a guard.",
+   "right": "right"
+  },
+  {
+   "measured_at": "2026-12-23T06:27:19+00:00",
+   "source": "examples/document_question.py",
+   "model": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+   "question": "Why did saying hi trigger a tool?",
+   "added": [],
+   "tool_call": {
+    "name": "query_knowledge_base",
+    "arguments": "{\"query\": \"Why did saying hi trigger a tool?\"}"
+   },
+   "passages": [
+    {
+     "source": "docs/BUG_FIXES.md",
+     "text": "## What they have in common\n\n- **Tool arguments are untrusted input.** The model picks the types and sometimes breaks the JSON, so every tool should check what it receives.\n- **Offer fewer tools.** A small model uses whatever it is given. Leaving a tool out works better than asking the model not to use it.\n- **The description is the interface.** The model only knows what a tool can do from its description text.\n\nOne of these is still open in part: the panel's prompt asks the model to search instead of inventing figures, but nothing checks that it did."
+    },
+    {
+     "source": "docs/VOICE_TRANSCRIPTION_GUIDE.md",
+     "text": "Audio file: tests/audio/sample.mp3\nAudio size: 26684 bytes\nBase64 size: 35580 characters\n\nTranscribing...\n--------------------------------------------------------------------------------\n\nStatus: success\n✅ Transcription successful!\n\nTranscribed Text:\n--------------------------------------------------------------------------------\nHello, this is a test of the voice transcription system using Whisper AI...\n--------------------------------------------------------------------------------\n\nLanguage: en\nTimestamp: 2025-10-18 03:36:43\n```\n\n## Usage\n\n### 1. Python API\n\n```python\nfrom server.tools.voice import speech_to_text\nimport base64\nimport json\n\n# Read audio file\nwith open('audio.mp3', 'rb') as f:\n    audio_data = f.read()\n    audio_base64 = base64.b64encode(audio_data).decode('utf-8')\n\n# Transcribe\nresult = speech_to_text(audio_base64, language=\"en\")\ndata = json.loads(result)"
+    },
+    {
+     "source": "docs/CONFIGURATION_GUIDE.md",
+     "text": "# MLX Omni Server - Configuration Guide\n\n## Overview\n\nThe `.env` file is the **single source of truth** for all system configurations. All server behavior, API paths, model settings, and feature toggles are controlled through this file.\n\n## Quick Start\n\n1. **Edit `.env`** to configure your server\n2. **Run** `./scripts/orchestrate.sh --start`\n3. **Done!** Server starts with your settings\n\n## Configuration Sections\n\n### 1. Server Configuration\n\n```bash\n# API Server\nAPI_HOST=0.0.0.0              # Host address (0.0.0.0 = all interfaces)\nAPI_PORT=7007                 # API server port\n\n# API Path Configuration\nAPI_VERSION=v1                # API version\nAPI_BASE_PATH=/v1             # Base path for all endpoints\nAPI_MODELS_PATH=/v1/models    # Models endpoint path\nAPI_CHAT_PATH=/v1/chat/completions  # Chat completions path"
+    },
+    {
+     "source": "docs/LARGER_MODELS.md",
+     "text": "## Which model the panel uses\n\n`DEFAULT_MODEL` in `.env` is used by the start-up self-test and by enhanced web search. The chat in the panel uses\nthe **first model the server lists**, taken from your Hugging Face cache in no fixed order. If you have several,\ncheck the \"Active Model\" box in the sidebar."
+    }
+   ],
+   "answer": "Saying \"hi\" triggered a tool by prompting the user to provide input for a voice transcription system.",
+   "right": "wrong",
+   "why": "the passage that explains it was not among the four found; plain similarity search does find it"
+  },
+  {
+   "measured_at": "2026-12-23T06:27:29+00:00",
+   "source": "examples/document_question.py",
+   "model": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+   "question": "Which model size suits 16 GB of memory?",
+   "added": [],
+   "tool_call": {
+    "name": "query_knowledge_base",
+    "arguments": "{\"query\": \"Which model size suits 16 GB of memory?\", \"k\": 4, \"use_mmr\": true}"
+   },
+   "passages": [
+    {
+     "source": "docs/CONFIGURATION_GUIDE.md",
+     "text": "# Model Storage\nMODEL_CACHE_DIR=./models\n\n# Hugging Face Configuration\nHF_TOKEN=                     # Optional: For gated models\n```\n\n**Models suggested for function calling:**\n- Qwen2.5-3B-4bit\n- Llama3.2-3B-4bit\n\n### 3. Performance Tuning\n\n```bash\n# Generation Parameters\nMAX_TOKENS=10000              # Maximum tokens per response\nTEMPERATURE=0                 # 0 = deterministic, 1 = creative\nTOP_P=1.0                     # Nucleus sampling threshold\n\n# Server Performance\nMAX_CONCURRENT_REQUESTS=10    # Max parallel requests\nREQUEST_TIMEOUT=300           # Request timeout in seconds\n```\n\n### 4. Features\n\n```bash\n# Core Features\nENABLE_FUNCTION_CALLING=true  # tool calling\nENABLE_STREAMING=true         # Streaming responses\nENABLE_WEB_SEARCH=true        # Web search capability\nENABLE_CODE_EXECUTION=false   # Code execution (use with caution)\nENABLE_VOICE=false           # Voice input/output\n```\n\n### 5. Logging"
+    },
+    {
+     "source": "docs/LARGER_MODELS.md",
+     "text": "# Using a larger model\n\nThe server loads a model when a request names it, not when it starts. Any MLX model that `mlx-omni-server`\nsupports works: send its Hugging Face name in the `model` field, and the first request downloads and loads it.\n\n```bash\ncurl -s http://localhost:7007/v1/chat/completions \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\n    \"model\": \"lmstudio-community/gpt-oss-20b-MLX-8bit\",\n    \"messages\": [{\"role\": \"user\", \"content\": \"Hello\"}],\n    \"max_tokens\": 100\n  }' | python3 -m json.tool\n```\n\n## What to expect\n\n- `gpt-oss-20b` at 8 bits is about 12 GB on disk and needs at least that much free memory. Close other apps on a 16 GB Mac, or pick a 7B model.\n- The first request waits for the model to load. Later requests reuse it.\n- Tool calling depends on the model. Test yours with `examples/tool_call_round_trip.py` before relying on it.\n\n## Which model the panel uses"
+    },
+    {
+     "source": "docs/BUG_FIXES.md",
+     "text": "## What they have in common\n\n- **Tool arguments are untrusted input.** The model picks the types and sometimes breaks the JSON, so every tool should check what it receives.\n- **Offer fewer tools.** A small model uses whatever it is given. Leaving a tool out works better than asking the model not to use it.\n- **The description is the interface.** The model only knows what a tool can do from its description text.\n\nOne of these is still open in part: the panel's prompt asks the model to search instead of inventing figures, but nothing checks that it did."
+    },
+    {
+     "source": "docs/BUG_FIXES.md",
+     "text": "# Five bugs worth remembering\n\nShort notes on five problems found while using the panel with 3B models, in October 2025.\nEach one is a case of trusting model output or an outside service too much."
+    }
+   ],
+   "answer": "The model size Qwen2.5-3B-4bit suits 16 GB of memory.",
+   "right": "wrong",
+   "why": "the documents suggest a 7B model"
+  },
+  {
+   "measured_at": "2026-12-23T06:27:40+00:00",
+   "source": "examples/document_question.py",
+   "model": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+   "question": "Is Apple a buy or sell went to web search. Why?",
+   "added": [],
+   "tool_call": {
+    "name": "query_knowledge_base",
+    "arguments": "{\"query\": \"Apple stock buy or sell\", \"k\": 4, \"use_mmr\": true, \"fetch_k\": 20}"
+   },
+   "passages": [
+    {
+     "source": "docs/BUG_FIXES.md",
+     "text": "| Symptom | Cause | Fix | Where |\n|---|---|---|---|\n| Web search failed with `'>=' not supported between instances of 'int' and 'str'` | The model sent `max_results` as the string `\"5\"`, and the search library compared it with a number | Convert the argument to an integer before use, and fall back to 5 | `server/tools/enhanced_web_search.py`, `search_web_enhanced` |\n| Web search returned \"no results\" at random | DuckDuckGo sometimes answers the first request with an empty list | Up to three attempts, waiting 1 s and then 2 s, with a log line for each and a message that explains rate limits | `server/tools/enhanced_web_search.py`, `search_web_enhanced` |\n| \"Is Apple a buy or sell?\" went to web search instead of the stock tool | The tool description only mentioned ticker symbols | A company-name-to-ticker table, and a tool description and system prompt that say names work | `server/tools/financial_data.py`, `get_stock_price` |"
+    },
+    {
+     "source": "docs/VOICE_TRANSCRIPTION_GUIDE.md",
+     "text": "### Issue: \"Whisper not installed\"\n\n**Solution:**\n```bash\n./scripts/orchestrate.sh --install\n```\n\nThis installs all dependencies including Whisper via Poetry.\n\n### Issue: \"ffmpeg not found\"\n\n**Solution:**\n```bash\n# macOS\nbrew install ffmpeg\n\n# Linux (Ubuntu/Debian)\nsudo apt install ffmpeg\n\n# Linux (Fedora/RHEL)\nsudo dnf install ffmpeg\n```\n\n### Issue: \"FP16 is not supported on CPU\"\n\nThis is just a warning and can be ignored. Whisper will use FP32 instead.\n\n### Issue: Slow transcription\n\n**Solutions:**\n1. Use smaller Whisper model (`tiny` or `base`)\n2. Use Apple Silicon acceleration (if available)\n3. Reduce audio file size\n4. Lower audio sample rate to 16kHz\n\n### Issue: Incorrect transcription\n\n**Solutions:**\n1. Use larger model (`small`, `medium`, or `large`)\n2. Specify correct language\n3. Ensure audio quality is good\n4. Remove background noise\n\n## Performance Tips\n\n**Optimize for Speed:**\n```python\n# Use tiny model\nmodel = whisper.load_model(\"tiny\")"
+    },
+    {
+     "source": "docs/BUG_FIXES.md",
+     "text": "# Five bugs worth remembering\n\nShort notes on five problems found while using the panel with 3B models, in October 2025.\nEach one is a case of trusting model output or an outside service too much."
+    },
+    {
+     "source": "docs/CONFIGURATION_GUIDE.md",
+     "text": "### Example 2: API + UI Always On\n\n`.env`:\n```bash\nUI_ENABLED=true\nAUTO_START_UI=true\n```\n\nStart:\n```bash\n./scripts/orchestrate.sh --start\n# ✅ API running on http://localhost:7007\n# ✅ UI running on http://localhost:7006\n```\n\n### Example 3: API Only, UI on Demand\n\n`.env`:\n```bash\nUI_ENABLED=false\nAUTO_START_UI=false\n```\n\nStart API only:\n```bash\n./scripts/orchestrate.sh --start\n# ✅ API running\n```\n\nStart with UI (override .env):\n```bash\n./scripts/orchestrate.sh --start --ui\n# ✅ API running\n# ✅ UI running (overridden)\n```\n\n### Example 4: Custom API Path\n\n`.env`:\n```bash\nAPI_BASE_PATH=/api/v2\nAPI_MODELS_PATH=/api/v2/models\nAPI_CHAT_PATH=/api/v2/chat/completions\n```\n\nEndpoints become:\n- Chat: `http://localhost:7007/api/v2/chat/completions`\n- Models: `http://localhost:7007/api/v2/models`\n\n### Example 5: Development Mode\n\n`.env`:\n```bash\nLOG_LEVEL=debug\nRUN_SELFTEST=true\nAUTO_INSTALL_DEPS=true\nENABLE_REQUEST_LOGGING=true\nDEBUG_MODE=true\n```\n\n### Example 6: Production Mode"
+    }
+   ],
+   "answer": "Apple stock is not available for purchase or sell through the web search tool.",
+   "right": "wrong",
+   "why": "the reason was in the first passage; the model ignored it"
+  }
+ ]
+}

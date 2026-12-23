@@ -63,6 +63,14 @@ The full round trip with the OpenAI SDK: ask, run the tool the model picked, sen
 poetry run python examples/tool_call_round_trip.py
 ```
 
+### Questions about your own files (`document_question.py`)
+
+The model writes a search, the script runs it, and the model answers from the four passages found.
+
+```bash
+PYTHONPATH=. poetry run python examples/document_question.py "Why did web search fail with a type error?" docs/BUG_FIXES.md
+```
+
 ### 3. Streaming Responses (`langchain_streaming.py`)
 
 Real-time streaming responses from the local model.

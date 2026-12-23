@@ -48,8 +48,8 @@ def test_web_search():
     print()
 
 if __name__ == "__main__":
-    import sys
-    sys.path.insert(0, '/Users/yousef/Dev/mlx-openai-local')
+    import os, sys
+    sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
     print("\n🛠️  Direct Tool Testing (Bypass Model)\n")
 
