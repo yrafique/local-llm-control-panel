@@ -1,16 +1,49 @@
 """
 Code execution tool - like ChatGPT Code Interpreter.
-Executes Python code in a sandboxed environment and returns results.
+Runs Python code in a separate process with a time limit, and returns results.
+
+This is not a sandbox. The code runs with your own rights: it can read and write your files, use the network and
+read environment variables, and nothing limits its memory. Only the running time is limited.
 """
 
+import ast
 import json
+import math
+import os
+import signal
+import subprocess
 import sys
 import io
 import contextlib
+import tempfile
 import traceback
 from typing import Dict, Any
 import base64
 from datetime import datetime
+
+import psutil
+
+MAX_TIMEOUT = 120  # seconds, so that a model cannot ask for an endless run
+
+
+def _error(error_type: str, message: str) -> str:
+    return json.dumps({"status": "error", "error_type": error_type, "error": message, "answer": f"**{error_type}:** {message}"})
+
+
+def _stop(process: subprocess.Popen) -> None:
+    """Kill the process and everything it started."""
+    try:
+        started = psutil.Process(process.pid).children(recursive=True)  # listed first: it is lost once the parent is gone
+    except psutil.Error:
+        started = []
+    try:
+        os.killpg(process.pid, signal.SIGKILL)
+    except (ProcessLookupError, PermissionError):  # nothing left to stop; macOS says PermissionError
+        pass
+    for child in started:  # a child that left the process group
+        with contextlib.suppress(psutil.Error):
+            child.kill()
+    process.wait()
 
 
 def execute_python_code(code: str, timeout: int = 30) -> str:
@@ -22,11 +55,41 @@ def execute_python_code(code: str, timeout: int = 30) -> str:
 
     Args:
         code: Python code to execute
-        timeout: Maximum execution time in seconds (default: 30)
+        timeout: Maximum execution time in seconds, start-up included (default: 30, at most 120)
 
     Returns:
         JSON string with execution results, stdout, and any generated plots
     """
+    try:
+        limit = float(timeout)
+    except (TypeError, ValueError):
+        limit = 0
+    if not (math.isfinite(limit) and limit > 0):
+        return _error("ValueError", f"timeout must be a number of seconds above 0, not {timeout!r}")
+    limit = min(limit, MAX_TIMEOUT)
+
+    with tempfile.TemporaryDirectory() as folder:
+        code_file, result_file = os.path.join(folder, "code.py"), os.path.join(folder, "result.json")
+        with open(code_file, "w", encoding="utf-8") as f:
+            f.write(code)
+        # own process group, so that _stop reaches what the code starts; the result goes through a file, so no pipe can hang
+        process = subprocess.Popen([sys.executable, "-P", os.path.abspath(__file__), "--run", code_file, result_file], start_new_session=True,
+                                   stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        try:
+            process.wait(limit)
+        except subprocess.TimeoutExpired:
+            return _error("TimeoutError", f"The code was stopped after {limit:g} seconds")
+        finally:
+            _stop(process)
+        try:
+            with open(result_file, encoding="utf-8") as f:
+                return f.read()
+        except FileNotFoundError:
+            return _error("ProcessError", f"The code ended its own process (exit code {process.returncode}) before it returned a result")
+
+
+def _run_code(code: str) -> str:
+    """Runs inside the separate process. Returns the JSON result."""
     try:
         # Create StringIO to capture stdout
         stdout_capture = io.StringIO()
@@ -72,9 +135,16 @@ def execute_python_code(code: str, timeout: int = 30) -> str:
         except ImportError:
             pass
 
+        # A last line that is an expression gives the result, as in a notebook
+        tree = ast.parse(code)
+        last = ast.Expression(tree.body.pop().value) if tree.body and isinstance(tree.body[-1], ast.Expr) else None
+
         # Execute code with stdout/stderr capture
+        last_result = None
         with contextlib.redirect_stdout(stdout_capture), contextlib.redirect_stderr(stderr_capture):
-            exec(code, exec_namespace)
+            exec(compile(tree, "<code>", "exec"), exec_namespace)
+            if last:
+                last_result = eval(compile(last, "<code>", "eval"), exec_namespace)
 
         # Capture stdout/stderr
         stdout_output = stdout_capture.getvalue()
@@ -102,19 +172,6 @@ def execute_python_code(code: str, timeout: int = 30) -> str:
                 plt.close('all')
             except Exception as e:
                 pass
-
-        # Get the last expression result if any
-        last_result = None
-        if exec_namespace:
-            # Try to get result from last line if it was an expression
-            code_lines = code.strip().split('\n')
-            if code_lines:
-                last_line = code_lines[-1].strip()
-                if last_line and not last_line.startswith(('import', 'from', 'def', 'class', 'if', 'for', 'while', 'with', 'try', '#')):
-                    try:
-                        last_result = eval(last_line, exec_namespace)
-                    except:
-                        pass
 
         # Build answer text
         answer_parts = []
@@ -181,7 +238,7 @@ CODE_EXECUTION_TOOL_DEFINITIONS = [
                     },
                     "timeout": {
                         "type": "integer",
-                        "description": "Maximum execution time in seconds (default: 30)",
+                        "description": "Maximum execution time in seconds (default: 30, at most 120)",
                         "default": 30
                     }
                 },
@@ -228,7 +285,13 @@ def execute_code_tool(tool_name: str, arguments: Dict[str, Any]) -> str:
         })
 
 
-if __name__ == "__main__":
+if __name__ == "__main__" and sys.argv[1:2] == ["--run"]:
+    with open(sys.argv[2], encoding="utf-8") as f:
+        output = _run_code(f.read())
+    with open(sys.argv[3], "w", encoding="utf-8") as f:
+        f.write(output)
+
+elif __name__ == "__main__":
     print("=" * 80)
     print("Testing Code Execution Tool")
     print("=" * 80)

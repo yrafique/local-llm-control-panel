@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-MLX Omni Server - Production-quality OpenAI-compatible local LLM server for Apple Silicon with 99% function calling accuracy. Built on mlx-omni-server with comprehensive tools ecosystem, RAG capabilities, and LangChain integration.
+MLX Omni Server - OpenAI-compatible local LLM server for Apple Silicon. Built on mlx-omni-server with comprehensive tools ecosystem, RAG capabilities, and LangChain integration.
 
 **Key Architecture:**
 - **Server**: mlx-omni-server provides OpenAI-compatible `/v1/chat/completions` and `/v1/models` endpoints
@@ -50,10 +50,7 @@ poetry run pytest tests/test_chat.py::test_name   # Specific test
 
 ### Testing Endpoints
 ```bash
-# Health check
-curl http://localhost:7007/health
-
-# List models
+# List models (also the health check: the server has no /health)
 curl http://localhost:7007/v1/models | python3 -m json.tool
 
 # Basic chat
@@ -80,7 +77,7 @@ curl -X POST http://localhost:7007/v1/chat/completions \
 ```python
 # Each tool module exports:
 TOOL_DEFINITIONS = [...]  # OpenAI function calling schema
-execute_<tool>_tool(function_name, arguments) -> Dict  # Executor function
+execute_<tool>_tool(function_name, arguments) -> str  # Executor function, returns JSON text
 
 # Registry aggregates all tools by category
 REGISTRY = ToolsRegistry()
@@ -118,20 +115,20 @@ REGISTRY.execute_tool(category, function_name, args)     # Unified execution
 - **Embeddings**: HuggingFace `all-MiniLM-L6-v2` (lightweight, CPU-friendly)
 - **Search**: MMR (Maximal Marginal Relevance) for diverse results
   - Fetches `fetch_k=20` candidates, returns `k=4` diverse docs
-  - Balances relevance vs diversity with `lambda_mult=0.5`
+  - Balances relevance vs diversity with `lambda_mult=0.8`
 - **Storage**: Persistent ChromaDB at `./chroma_db/`
 
 **MMR vs Similarity**:
 ```python
 # MMR (default) - diverse results
-rag.query_mmr(query, k=4, fetch_k=20, lambda_mult=0.5)
+rag.query_mmr(query, k=4, fetch_k=20, lambda_mult=0.8)
 
 # Regular similarity - most relevant only
 rag.query_with_scores(query, k=4)
 ```
 
 **Document Processing**:
-- Chunk size: 1000 chars, overlap: 200 chars
+- Chunk size: 254 tokens of the embedding model, overlap 50 (it ignores text after 256 tokens)
 - Supports: PDF (pypdf), TXT, MD, YouTube transcripts
 - Metadata preserved (source file, video ID, etc.)
 
@@ -141,20 +138,20 @@ rag.query_with_scores(query, k=4)
 
 **Critical Settings**:
 ```bash
-# Models - Use Qwen2.5/Llama3.2 for 99% function calling
+# Models
 DEFAULT_MODEL=mlx-community/Llama-3.2-3B-Instruct-4bit
 ALLOWED_MODELS=mlx-community/Qwen2.5-3B-Instruct-4bit,...
 
 # Performance
 MAX_TOKENS=4000          # High for RAG contexts
-LOG_LEVEL=info           # MUST be lowercase (argmaxtools requirement)
+LOG_LEVEL=INFO           # argmaxtools refuses lower case
 
 # Features
 ENABLE_VOICE=true        # Whisper transcription
 AUTO_START_UI=true       # Launch Streamlit on startup
 ```
 
-**Important**: `LOG_LEVEL` must be lowercase (`info` not `INFO`) - argmaxtools compatibility.
+**Important**: argmaxtools refuses a lower-case `LOG_LEVEL`. `orchestrate.sh` converts it; anything else that starts the server must set `INFO`, not `info`.
 
 ### 4. Server Process Architecture
 
@@ -255,9 +252,7 @@ poetry run pytest tests/ -vv --tb=short
 
 ### Function Calling Best Practices
 
-**Model Selection**: Only Qwen2.5-3B and Llama3.2-3B achieve 99% accuracy
-- Qwen2.5-0.5B: ~80% (acceptable for simple tools)
-- Other models: <50% (do not use for production)
+**Model Selection**: not measured across models. See `docs/tool_choice_check.json` and `docs/document_question_check.json` for Qwen2.5-1.5B
 
 **Tool Definition Schema**: Must match OpenAI format exactly:
 ```python
@@ -280,9 +275,8 @@ poetry run pytest tests/ -vv --tb=short
 ### RAG Implementation Details
 
 **MMR Search** (default enabled in UI):
-- Always prefer MMR over similarity search for production
 - Reduces redundancy in retrieved documents
-- Lambda_mult = 0.5 balances relevance/diversity (don't change unless testing)
+- Lambda_mult = 0.8: at 0.5 it dropped the right passage for 2 of 24 questions (rerun `tests/document_question_check.py` after a change)
 
 **Document Ingestion**:
 - PDFs must have text (no OCR support)
@@ -296,14 +290,7 @@ poetry run pytest tests/ -vv --tb=short
 
 ### Logging Configuration
 
-**Log Level Format**: MUST be lowercase for argmaxtools compatibility
-```bash
-# Correct
-LOG_LEVEL=info
-
-# Incorrect (will fail)
-LOG_LEVEL=INFO
-```
+**Log Level Format**: upper case (`LOG_LEVEL=INFO`). argmaxtools stops the server with "Unknown level" on lower case; `orchestrate.sh` converts it first.
 
 **Log Files**:
 - `logs/api.log`: mlx-omni-server output
@@ -338,11 +325,11 @@ MY_TOOL_DEFINITIONS = [{
     }
 }]
 
-def execute_my_tool(function_name: str, arguments: dict) -> dict:
+def execute_my_tool(function_name: str, arguments: dict) -> str:
     if function_name == "my_function":
         # Implementation
-        return {"success": True, "result": "..."}
-    return {"error": "Unknown function"}
+        return json.dumps({"success": True, "result": "..."})
+    return json.dumps({"error": "Unknown function"})
 ```
 
 2. Register in `server/tools/registry.py`:
@@ -452,12 +439,12 @@ agent = create_tool_calling_agent(llm, tools=[my_tool], prompt)
 - Docs: `docs/<FEATURE>_<PURPOSE>.md` (all caps)
 
 **Code Style**:
-- Tool executors return `Dict[str, Any]` with `"success"` or `"error"` key
+- Tool executors return a JSON string (the server refuses chat messages that are not text)
 - Use type hints everywhere
 - Docstrings: Google style (Args, Returns, Raises)
 
 **Error Handling**:
-- Tools catch all exceptions, return `{"error": "message"}`
+- Tools catch all exceptions, return `{"error": "message"}` as JSON text
 - UI displays errors with `st.error()`
 - Never let exceptions propagate to mlx-omni-server
 

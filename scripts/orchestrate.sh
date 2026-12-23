@@ -72,7 +72,7 @@ AUTO_INSTALL_DEPS="${AUTO_INSTALL_DEPS:-true}"
 LOG_DIR="${LOG_DIR:-./logs}"
 API_LOG_FILE="${API_LOG_FILE:-api.log}"
 UI_LOG_FILE="${UI_LOG_FILE:-ui.log}"
-LOG_LEVEL="${LOG_LEVEL:-INFO}"
+LOG_LEVEL="$(echo "${LOG_LEVEL:-INFO}" | tr '[:lower:]' '[:upper:]')"  # a library that the server loads accepts upper case only
 
 # PID Files
 API_PID_FILE="${API_PID_FILE:-./api.pid}"

@@ -77,11 +77,13 @@ class RAGManager:
             persist_directory=persist_directory
         )
 
-        # Text splitter for chunking documents
-        self.text_splitter = RecursiveCharacterTextSplitter(
-            chunk_size=1000,
-            chunk_overlap=200,
-            length_function=len,
+        # Text splitter for chunking documents, measured in the embedding model's own tokens:
+        # it ignores everything after its limit (256, two of them markers), so a longer passage could not be found by its end
+        model = self.embeddings.client
+        self.text_splitter = RecursiveCharacterTextSplitter.from_huggingface_tokenizer(
+            model.tokenizer,
+            chunk_size=model.max_seq_length - 2,
+            chunk_overlap=50,
         )
 
     def ingest_text(self, text: str, metadata: Optional[Dict[str, Any]] = None) -> int:
@@ -177,10 +179,10 @@ class RAGManager:
                 return {"success": False, "error": "Invalid YouTube URL"}
 
             # Get transcript
-            transcript_list = YouTubeTranscriptApi.get_transcript(video_id)
+            transcript = YouTubeTranscriptApi().fetch(video_id)
 
             # Combine transcript into text
-            full_text = " ".join([entry['text'] for entry in transcript_list])
+            full_text = " ".join(snippet.text for snippet in transcript)
 
             # Ingest with metadata
             metadata = {
@@ -231,7 +233,7 @@ class RAGManager:
         results = self.vector_store.similarity_search_with_score(query, k=k)
         return results
 
-    def query_mmr(self, query: str, k: int = 4, fetch_k: int = 20, lambda_mult: float = 0.5) -> List[Document]:
+    def query_mmr(self, query: str, k: int = 4, fetch_k: int = 20, lambda_mult: float = 0.8) -> List[Document]:
         """
         Query using Maximal Marginal Relevance (MMR) for diverse results.
         Balances relevance with diversity to avoid redundant documents.
@@ -241,7 +243,9 @@ class RAGManager:
             query: Search query
             k: Number of results to return
             fetch_k: Number of documents to fetch before MMR filtering
-            lambda_mult: Balance between relevance (1.0) and diversity (0.0). Default 0.5.
+            lambda_mult: Balance between relevance (1.0) and diversity (0.0). Default 0.8:
+                at 0.5 the search dropped the right passage for 2 of 24 test questions, at 0.8 for none
+                (docs/document_question_tuning.json).
 
         Returns:
             List of diverse, relevant documents
@@ -434,6 +438,14 @@ def execute_rag_tool(function_name: str, arguments: Dict[str, Any]) -> str:
         JSON string with the result, like the other tools: the model server refuses a chat message that is not text
     """
     return json.dumps(_run_rag_tool(function_name, arguments), ensure_ascii=False)
+
+
+def passages_as_text(result: str) -> str:
+    """The passages of a search as plain text for the model, which read them better than JSON. Anything else stays as it is."""
+    hits = json.loads(result).get("results")
+    if not hits:
+        return result
+    return "\n\n".join(f"From {Path(hit['metadata'].get('source_file') or hit['metadata'].get('url', 'text')).name}:\n{hit['content']}" for hit in hits)
 
 
 def _run_rag_tool(function_name: str, arguments: Dict[str, Any]) -> Dict[str, Any]:

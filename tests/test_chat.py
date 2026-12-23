@@ -11,7 +11,6 @@ from typing import Dict, Any
 
 # Configuration
 API_BASE = os.getenv("OPENAI_API_BASE", "http://localhost:7007/v1")
-API_URL = API_BASE.rstrip("/v1")
 
 
 @pytest.fixture(scope="module")
@@ -24,21 +23,22 @@ def api_url():
 def ensure_server_running():
     """Ensure the server is running before tests."""
     try:
-        response = requests.get(f"{API_URL}/health", timeout=5)
-        assert response.status_code == 200, "Server is not running"
-        yield
+        response = requests.get(f"{API_BASE}/models", timeout=5)
     except requests.exceptions.RequestException as e:
-        pytest.fail(f"Cannot connect to server: {e}")
+        pytest.fail(f"Cannot connect to server (./scripts/orchestrate.sh --start): {e}")
+    assert response.status_code == 200, "Server is not running"
 
 
-def test_health_check(ensure_server_running):
-    """Test the health endpoint."""
-    response = requests.get(f"{API_URL}/health")
-    assert response.status_code == 200
+@pytest.fixture(scope="module")
+def model(ensure_server_running):
+    """The first model the server offers, so that no test downloads another one."""
+    return requests.get(f"{API_BASE}/models", timeout=5).json()["data"][0]["id"]
 
-    data = response.json()
-    assert "status" in data
-    assert data["status"] == "healthy"
+
+def test_health_check(api_url, ensure_server_running):
+    """The start script takes any reply from the server as healthy; mlx-omni-server itself has no /health."""
+    assert requests.get(f"{api_url}/models", timeout=5).status_code == 200
+    assert requests.get(f"{api_url.removesuffix('/v1')}/health", timeout=5).status_code == 404
 
 
 def test_list_models(api_url, ensure_server_running):
@@ -59,10 +59,10 @@ def test_list_models(api_url, ensure_server_running):
     assert model["object"] == "model"
 
 
-def test_chat_completion_basic(api_url, ensure_server_running):
+def test_chat_completion_basic(api_url, model):
     """Test basic chat completion."""
     payload = {
-        "model": "mlx-community/TinyLlama-1.1B-Chat-v1.0-mlx",
+        "model": model,
         "messages": [
             {"role": "user", "content": "Say hello"}
         ],
@@ -97,10 +97,10 @@ def test_chat_completion_basic(api_url, ensure_server_running):
     assert "total_tokens" in data["usage"]
 
 
-def test_chat_completion_with_system_message(api_url, ensure_server_running):
+def test_chat_completion_with_system_message(api_url, model):
     """Test chat completion with system message."""
     payload = {
-        "model": "mlx-community/TinyLlama-1.1B-Chat-v1.0-mlx",
+        "model": model,
         "messages": [
             {"role": "system", "content": "You are a helpful assistant."},
             {"role": "user", "content": "What is 2+2?"}
@@ -121,10 +121,10 @@ def test_chat_completion_with_system_message(api_url, ensure_server_running):
     assert "content" in data["choices"][0]["message"]
 
 
-def test_chat_completion_with_temperature(api_url, ensure_server_running):
+def test_chat_completion_with_temperature(api_url, model):
     """Test chat completion with different temperatures."""
     base_payload = {
-        "model": "mlx-community/TinyLlama-1.1B-Chat-v1.0-mlx",
+        "model": model,
         "messages": [
             {"role": "user", "content": "Say hello"}
         ],
@@ -150,14 +150,10 @@ def test_chat_completion_with_temperature(api_url, ensure_server_running):
     assert response_high.status_code == 200
 
 
-@pytest.mark.skipif(
-    not os.getenv("TEST_TOOLS", "false").lower() == "true",
-    reason="Tool calling tests disabled by default (set TEST_TOOLS=true to enable)"
-)
-def test_tool_calling_calculator(api_url, ensure_server_running):
+def test_tool_calling_calculator(api_url, model):
     """Test function calling with calculator tool."""
     payload = {
-        "model": "mlx-community/TinyLlama-1.1B-Chat-v1.0-mlx",
+        "model": model,
         "messages": [
             {"role": "user", "content": "Calculate 15 * 23"}
         ],
@@ -181,7 +177,8 @@ def test_tool_calling_calculator(api_url, ensure_server_running):
                 }
             }
         ],
-        "tool_choice": "auto"
+        "tool_choice": "required",
+        "temperature": 0
     }
 
     response = requests.post(
@@ -193,20 +190,15 @@ def test_tool_calling_calculator(api_url, ensure_server_running):
     assert response.status_code == 200
     data = response.json()
 
-    # Check if tool was called or final answer given
-    # (depends on model's ability to call tools)
-    assert "choices" in data
-    assert len(data["choices"]) > 0
+    calls = data["choices"][0]["message"]["tool_calls"]
+    assert calls[0]["function"]["name"] == "calculate"
+    assert "15" in json.loads(calls[0]["function"]["arguments"])["expression"]
 
 
-@pytest.mark.skipif(
-    not os.getenv("TEST_STREAMING", "false").lower() == "true",
-    reason="Streaming tests disabled by default (set TEST_STREAMING=true to enable)"
-)
-def test_streaming_chat_completion(api_url, ensure_server_running):
+def test_streaming_chat_completion(api_url, model):
     """Test streaming chat completion."""
     payload = {
-        "model": "mlx-community/TinyLlama-1.1B-Chat-v1.0-mlx",
+        "model": model,
         "messages": [
             {"role": "user", "content": "Count to 3"}
         ],
@@ -262,10 +254,10 @@ def test_invalid_model(api_url, ensure_server_running):
     assert response.status_code in [400, 500]
 
 
-def test_missing_messages(api_url, ensure_server_running):
+def test_missing_messages(api_url, model):
     """Test request without messages."""
     payload = {
-        "model": "mlx-community/TinyLlama-1.1B-Chat-v1.0-mlx",
+        "model": model,
         "max_tokens": 10
     }
 
@@ -279,10 +271,6 @@ def test_missing_messages(api_url, ensure_server_running):
     assert response.status_code == 422
 
 
-@pytest.mark.skipif(
-    not os.getenv("TEST_MODEL_SWITCHING", "false").lower() == "true",
-    reason="Model switching tests disabled (set TEST_MODEL_SWITCHING=true to enable)"
-)
 def test_model_switching(api_url, ensure_server_running):
     """Test switching between models (requires multiple models in ALLOWED_MODELS)."""
     # Get available models

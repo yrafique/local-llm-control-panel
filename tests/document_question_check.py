@@ -87,8 +87,7 @@ def main():
     model, rows, start = None, [], time.time()
     for question in QUESTIONS:
         seen = ask(question["question"])
-        found = question["evidence"] and any(plain(question["evidence"]) in plain(json.dumps(json.loads(r), ensure_ascii=False).replace("\\n", " "))
-                                             for r in seen["tool_results"])
+        found = question["evidence"] and any(plain(question["evidence"]) in plain(r.replace("\\n", " ")) for r in seen["tool_results"])
         rows.append({"id": question["id"], "set": question["set"], "can_be_answered": question["accept"] is not None, "question": question["question"],
                      "expected": question["accept"] or "says it is not in the documents", "evidence_found": found, **seen, "pass": passes(question, seen["answer"])})
         print("ok  " if rows[-1]["pass"] else "MISS", question["id"], question["question"], "->", (seen["answer"] or str(seen["problems"]))[:140].replace("\n", " "), flush=True)

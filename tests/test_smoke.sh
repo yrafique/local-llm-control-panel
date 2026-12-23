@@ -10,7 +10,6 @@ set -e
 # Colors
 GREEN='\033[0;32m'
 RED='\033[0;31m'
-YELLOW='\033[1;33m'
 NC='\033[0m'
 
 # Configuration
@@ -24,13 +23,12 @@ echo ""
 # ============================================================================
 
 echo "Test 1: Health Check"
-HEALTH_RESPONSE=$(curl -s http://localhost:7007/health)
 
-if echo "$HEALTH_RESPONSE" | grep -q '"status":"healthy"'; then
+# mlx-omni-server has no /health, so a good reply from /models counts
+if curl -sf "$API_URL/models" > /dev/null; then
     echo -e "${GREEN}✅ Health check passed${NC}"
 else
-    echo -e "${RED}❌ Health check failed${NC}"
-    echo "$HEALTH_RESPONSE"
+    echo -e "${RED}❌ Health check failed: no reply from $API_URL/models${NC}"
     exit 1
 fi
 
@@ -54,6 +52,8 @@ data = json.load(sys.stdin)
 for model in data.get('data', []):
     print(f\"  - {model['id']}\")
 "
+    # Test the model that is there, so that nothing is downloaded
+    MODEL=$(echo "$MODELS_RESPONSE" | python3 -c "import sys, json; print(json.load(sys.stdin)['data'][0]['id'])")
 else
     echo -e "${RED}❌ Models endpoint failed${NC}"
     echo "$MODELS_RESPONSE"
@@ -68,9 +68,9 @@ echo ""
 
 echo "Test 3: Chat Completion (/v1/chat/completions)"
 
-CHAT_PAYLOAD=$(cat <<'EOF'
+CHAT_PAYLOAD=$(cat <<EOF
 {
-  "model": "mlx-community/TinyLlama-1.1B-Chat-v1.0-mlx",
+  "model": "$MODEL",
   "messages": [
     {"role": "user", "content": "Say 'test passed' if you can read this"}
   ],
@@ -107,14 +107,14 @@ fi
 echo ""
 
 # ============================================================================
-# Test 4: Streaming Chat Completion (Optional)
+# Test 4: Streaming Chat Completion 
 # ============================================================================
 
 echo "Test 4: Streaming Chat Completion"
 
-STREAM_PAYLOAD=$(cat <<'EOF'
+STREAM_PAYLOAD=$(cat <<EOF
 {
-  "model": "mlx-community/TinyLlama-1.1B-Chat-v1.0-mlx",
+  "model": "$MODEL",
   "messages": [
     {"role": "user", "content": "Count to 3"}
   ],
@@ -134,7 +134,9 @@ if echo "$STREAM_OUTPUT" | grep -q "data:"; then
     echo "Received SSE chunks:"
     echo "$STREAM_OUTPUT" | head -n 3
 else
-    echo -e "${YELLOW}⚠️  Streaming test inconclusive${NC}"
+    echo -e "${RED}❌ Streaming test failed${NC}"
+    echo "$STREAM_OUTPUT"
+    exit 1
 fi
 
 echo ""

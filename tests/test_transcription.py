@@ -7,14 +7,27 @@ import sys
 import os
 import base64
 import json
+import shutil
+
+import pytest
 
 # Add server to path
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..'))
 
 from server.tools.voice import speech_to_text
 
+SAMPLE = os.path.join(os.path.dirname(__file__), 'audio', 'sample.mp3')
 
-def test_transcription(audio_file_path):
+
+@pytest.mark.skipif(not shutil.which("ffmpeg"), reason="Whisper needs ffmpeg (brew install ffmpeg)")
+def test_transcription():
+    """The first run downloads Whisper's base model, 139 MB."""
+    data = transcribe(SAMPLE)
+    assert data["status"] == "success", data
+    assert "quick brown fox" in data["text"].lower()
+
+
+def transcribe(audio_file_path):
     """Test transcription with an audio file."""
     print("=" * 80)
     print("Testing Voice Transcription")
@@ -67,6 +80,6 @@ if __name__ == "__main__":
         audio_path = sys.argv[1]
     else:
         # Use default sample audio
-        audio_path = os.path.join(os.path.dirname(__file__), 'audio', 'sample.mp3')
+        audio_path = SAMPLE
 
-    test_transcription(audio_path)
+    transcribe(audio_path)

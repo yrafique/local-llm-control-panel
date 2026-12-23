@@ -84,8 +84,8 @@ ENABLE_VOICE=false           # Voice input/output
 ### 5. Logging
 
 ```bash
-# Log Level (lowercase required)
-LOG_LEVEL=info               # debug, info, warning, error, critical
+# Log Level
+LOG_LEVEL=INFO               # DEBUG, INFO, WARNING, ERROR, CRITICAL
 
 # Log Directory and Files
 LOG_DIR=./logs
@@ -96,7 +96,8 @@ UI_LOG_FILE=ui.log
 ENABLE_REQUEST_LOGGING=true  # Log all API requests
 ```
 
-**Important:** `LOG_LEVEL` must be lowercase (`info`, not `INFO`)
+**Upper case:** a library that the server loads refuses lower-case levels. `orchestrate.sh` converts the value, so either works there.
+If you start `mlx-omni-server` yourself, export it in upper case.
 
 ### 6. Startup Behavior
 
@@ -215,7 +216,7 @@ Endpoints become:
 
 `.env`:
 ```bash
-LOG_LEVEL=debug
+LOG_LEVEL=DEBUG
 RUN_SELFTEST=true
 AUTO_INSTALL_DEPS=true
 ENABLE_REQUEST_LOGGING=true
@@ -226,7 +227,7 @@ DEBUG_MODE=true
 
 `.env`:
 ```bash
-LOG_LEVEL=warning
+LOG_LEVEL=WARNING
 RUN_SELFTEST=true
 AUTO_INSTALL_DEPS=false
 ENABLE_REQUEST_LOGGING=false
@@ -270,7 +271,7 @@ SERVER_STARTUP_TIMEOUT=60
 ### Enable Debug Logging
 
 ```bash
-LOG_LEVEL=debug
+LOG_LEVEL=DEBUG
 ENABLE_REQUEST_LOGGING=true
 ```
 
@@ -303,19 +304,18 @@ Output:
   Default Model: mlx-community/Llama-3.2-3B-Instruct-4bit
   UI Enabled: false
   Auto-Start UI: false
-  Log Level: info
+  Log Level: INFO
   Run Self-Test: true
 ```
 
 ## Troubleshooting
 
-### Issue: "Invalid choice for --log-level"
+### Issue: "Unknown level: 'info'"
 
-**Problem:** `LOG_LEVEL` is uppercase
-**Solution:** Change to lowercase in `.env`:
+**Problem:** the server was started without `orchestrate.sh`, with `LOG_LEVEL` in lower case
+**Solution:** Use upper case:
 ```bash
-LOG_LEVEL=info  # ✅ Correct
-# LOG_LEVEL=INFO  # ❌ Wrong
+LOG_LEVEL=INFO
 ```
 
 ### Issue: UI won't start with --ui flag
@@ -356,12 +356,12 @@ SERVER_STARTUP_TIMEOUT=60
    - Monitor with `ENABLE_REQUEST_LOGGING=true`
 
 4. **Development:**
-   - Use `LOG_LEVEL=debug` for troubleshooting
+   - Use `LOG_LEVEL=DEBUG` for troubleshooting
    - Enable `RUN_SELFTEST=true` to catch issues early
    - Use `AUTO_START_UI=false` to save resources
 
 5. **Production:**
-   - Use `LOG_LEVEL=warning` or `error`
+   - Use `LOG_LEVEL=WARNING` or `ERROR`
    - Set `AUTO_INSTALL_DEPS=false`
    - Configure proper `SERVER_STARTUP_TIMEOUT`
 

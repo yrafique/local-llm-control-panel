@@ -1,0 +1,955 @@
+[
+ {
+  "measured_at": "2026-12-23T07:13:50+00:00",
+  "source": "tests/document_question_check.py",
+  "note": "before retrieval changes",
+  "commit": "5f0c47a",
+  "uncommitted_code": false,
+  "model": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+  "settings": {
+   "temperature": 0.7,
+   "max_tokens": 512,
+   "top_p": 0.95
+  },
+  "conditions": "Darwin arm64, one try per question",
+  "seconds": 130,
+  "passages_stored": 15,
+  "score": {
+   "all": {
+    "right": 9,
+    "of": 50
+   },
+   "tuning": {
+    "right": 4,
+    "of": 30
+   },
+   "held out": {
+    "right": 5,
+    "of": 20
+   },
+   "can be answered": {
+    "right": 3,
+    "of": 40
+   },
+   "cannot be answered": {
+    "right": 6,
+    "of": 10
+   },
+   "right passage found": {
+    "right": 0,
+    "of": 40
+   }
+  },
+  "rows": [
+   {
+    "id": 1,
+    "set": "held out",
+    "can_be_answered": true,
+    "question": "How long can I keep a book from the library?",
+    "expected": [
+     [
+      "21 days",
+      "three weeks",
+      "21-day"
+     ]
+    ],
+    "evidence_found": false,
+    "tool_calls": [],
+    "tool_results": [],
+    "problems": [],
+    "answer": "The length of time you can keep a book from the library typically depends on the library's specific policies. Some libraries allow you to keep books for a few weeks to a few months, while others may have different guidelines. To find out your local library's specific policy, you can check the library's website or contact their customer service. They will provide information on how long you can keep books from the library.",
+    "pass": false
+   },
+   {
+    "id": 2,
+    "set": "held out",
+    "can_be_answered": true,
+    "question": "How long is a film lent for?",
+    "expected": [
+     [
+      "7 days",
+      "seven days",
+      "one week",
+      "a week",
+      "7-day"
+     ]
+    ],
+    "evidence_found": false,
+    "tool_calls": [],
+    "tool_results": [],
+    "problems": [],
+    "answer": "A film is typically lent for a period of 2 hours. However, this can vary depending on the lending institution's policy. Would you like more details or specific information on lending films?",
+    "pass": false
+   },
+   {
+    "id": 3,
+    "set": "tuning",
+    "can_be_answered": true,
+    "question": "What is the most I can be charged for one late book?",
+    "expected": [
+     [
+      "6.00",
+      "6"
+     ]
+    ],
+    "evidence_found": false,
+    "tool_calls": [],
+    "tool_results": [],
+    "problems": [],
+    "answer": "I'm sorry, but I can't provide you with the maximum late fee for books. This information would depend on the specific library or bookstore's policies. It's best to check their website or contact customer service for details on late fees.",
+    "pass": false
+   },
+   {
+    "id": 4,
+    "set": "tuning",
+    "can_be_answered": true,
+    "question": "How many people fit in a study room?",
+    "expected": [
+     [
+      "six",
+      "6"
+     ]
+    ],
+    "evidence_found": false,
+    "tool_calls": [],
+    "tool_results": [],
+    "problems": [],
+    "answer": "I don't have access to specific data on the number of people that can fit in a study room. However, I can tell you that the number of people that can fit in a study room depends on the dimensions of the room, the space required for each person, and the layout of the room. For example, a study room with a length of 5 meters and a width of 3 meters can accommodate approximately 6 people standing in a line. Please provide more specific details if you need an estimate.",
+    "pass": true
+   },
+   {
+    "id": 5,
+    "set": "held out",
+    "can_be_answered": true,
+    "question": "What does a colour page cost to print?",
+    "expected": [
+     [
+      "0.40",
+      "0.4",
+      "40 cents",
+      "40 pence",
+      "40p"
+     ]
+    ],
+    "evidence_found": false,
+    "tool_calls": [],
+    "tool_results": [],
+    "problems": [],
+    "answer": "I don't have specific information about the cost to print a color page directly. However, you can usually find the price by checking your printer's manual or contacting the printer's customer service. If you need more details, you might want to contact the printer directly or look for a store that sells the printer. Would you like to know more about printing in general?",
+    "pass": false
+   },
+   {
+    "id": 6,
+    "set": "tuning",
+    "can_be_answered": true,
+    "question": "When does the library book group meet?",
+    "expected": [
+     [
+      "first thursday"
+     ]
+    ],
+    "evidence_found": false,
+    "tool_calls": [],
+    "tool_results": [],
+    "problems": [],
+    "answer": "I don't have specific information about when the library book group meets. The schedule is typically announced on the library's website or social media pages. Would you like me to look up the library's official communication channels?",
+    "pass": false
+   },
+   {
+    "id": 7,
+    "set": "held out",
+    "can_be_answered": true,
+    "question": "Which days is the library closed?",
+    "expected": [
+     [
+      "sunday"
+     ],
+     [
+      "monday"
+     ]
+    ],
+    "evidence_found": false,
+    "tool_calls": [],
+    "tool_results": [],
+    "problems": [],
+    "answer": "I'm sorry, but as an AI language model, I don't have real-time data about the library's schedule. Could you please provide me with the name of the library or its location? This information would help me find the correct answer.",
+    "pass": false
+   },
+   {
+    "id": 8,
+    "set": "held out",
+    "can_be_answered": true,
+    "question": "Who manages the library branch?",
+    "expected": [
+     [
+      "marchetti"
+     ]
+    ],
+    "evidence_found": false,
+    "tool_calls": [],
+    "tool_results": [],
+    "problems": [],
+    "answer": "I don't have access to specific information about who manages the library branch. I recommend checking the library's official website or contacting the library directly for that information.",
+    "pass": false
+   },
+   {
+    "id": 9,
+    "set": "tuning",
+    "can_be_answered": true,
+    "question": "How much water does the espresso machine's tank hold?",
+    "expected": [
+     [
+      "1.8 l",
+      "1.8l",
+      "1.8-lit"
+     ]
+    ],
+    "evidence_found": false,
+    "tool_calls": [],
+    "tool_results": [],
+    "problems": [],
+    "answer": "I don't have direct access to specific information about individual espresso machines or their component sizes. However, the water tank capacity for an espresso machine typically ranges from 1 to 3 liters. The exact capacity depends on the type of machine, its design, and the manufacturer's specifications.\n\nIf you're looking to check the water tank capacity of a specific espresso machine, you might want to refer to the machine's documentation or contact the manufacturer for more accurate details. If you have a specific machine in mind, you could provide that information to get a more precise answer.",
+    "pass": false
+   },
+   {
+    "id": 10,
+    "set": "held out",
+    "can_be_answered": true,
+    "question": "What do two red flashes on the espresso machine mean?",
+    "expected": [
+     [
+      "too hot",
+      "overheat"
+     ]
+    ],
+    "evidence_found": false,
+    "tool_calls": [],
+    "tool_results": [],
+    "problems": [],
+    "answer": "The two red flashes on an espresso machine typically indicate that the machine is not functioning properly. To troubleshoot, you should check the machine's controls for any issues, inspect the machine for any malfunctions, and ensure that the machine is properly cleaned and maintained. If the problem persists, it may be necessary to contact a professional for assistance.",
+    "pass": false
+   },
+   {
+    "id": 11,
+    "set": "held out",
+    "can_be_answered": true,
+    "question": "How often should I replace the rubber seal in the brew head?",
+    "expected": [
+     [
+      "once a year",
+      "every year",
+      "yearly",
+      "annually",
+      "one year",
+      "12 months",
+      "each year"
+     ]
+    ],
+    "evidence_found": false,
+    "tool_calls": [],
+    "tool_results": [],
+    "problems": [],
+    "answer": "The frequency of replacing the rubber seal in the brew head can vary depending on factors such as the type of equipment, the quality of the brew, and the personal preference of the brewer. For example, using a high-quality, well-maintained brew head, the rubber seal might last longer than in a less well-maintained setup. In general, it's a good practice to replace the rubber seal every 6 to 12 months to ensure optimal performance and longevity of the brew head. Additionally, it's a good idea to replace the rubber seal if you notice any leaks or issues with the brewing process. To get the best results, it's important to follow the manufacturer's guidelines and maintain the equipment properly.",
+    "pass": true
+   },
+   {
+    "id": 12,
+    "set": "tuning",
+    "can_be_answered": true,
+    "question": "How much ground coffee goes into a double shot?",
+    "expected": [
+     [
+      "18 g",
+      "18g",
+      "18 grams"
+     ]
+    ],
+    "evidence_found": false,
+    "tool_calls": [],
+    "tool_results": [],
+    "problems": [],
+    "answer": "The amount of ground coffee for a double shot varies slightly depending on the coffee maker, but a common ratio is around 10 grams per shot. For a double shot, you would typically grind the coffee to a finer consistency to release more flavor into the shot. The coffee grounds are then typically added to the brewing machine. Remember to adjust based on your coffee maker's specifications. If you have specific details about your coffee maker, it might be helpful to know how much coffee grounds are typically used for a double shot.",
+    "pass": false
+   },
+   {
+    "id": 13,
+    "set": "tuning",
+    "can_be_answered": true,
+    "question": "Can I use vinegar to descale the espresso machine?",
+    "expected": [
+     [
+      "no",
+      "not",
+      "never",
+      "avoid",
+      "don't",
+      "can't",
+      "cannot",
+      "shouldn't"
+     ],
+     [
+      "vinegar"
+     ]
+    ],
+    "evidence_found": false,
+    "tool_calls": [],
+    "tool_results": [],
+    "problems": [],
+    "answer": "Yes, you can use vinegar to descale your espresso machine. Vinegar contains acetic acid, which can help remove mineral deposits that can build up inside the machine over time. However, be aware that it may leave a bitter taste on your coffee. To use vinegar, mix it with water in a spray bottle and apply it to the insides of the machine. After cleaning, rinse the machine thoroughly with water. Some espresso machines also have built-in descaling systems, so you might want to check if your machine has one.",
+    "pass": false
+   },
+   {
+    "id": 14,
+    "set": "tuning",
+    "can_be_answered": true,
+    "question": "How long is the guarantee on the espresso machine?",
+    "expected": [
+     [
+      "24 months",
+      "two years",
+      "2 years",
+      "24-month",
+      "24 month"
+     ]
+    ],
+    "evidence_found": false,
+    "tool_calls": [],
+    "tool_results": [],
+    "problems": [],
+    "answer": "I'm sorry, I don't have specific information about the guarantee period on espresso machines. This information would typically be provided by the manufacturer directly. Would you like to know more about espresso machines in general?",
+    "pass": false
+   },
+   {
+    "id": 15,
+    "set": "tuning",
+    "can_be_answered": true,
+    "question": "What is the part number of the water filter?",
+    "expected": [
+     [
+      "bt-220",
+      "bt220"
+     ]
+    ],
+    "evidence_found": false,
+    "tool_calls": [],
+    "tool_results": [],
+    "problems": [],
+    "answer": "I don't have access to specific information like part numbers without searching. For your specific question about the water filter, you might need to contact the manufacturer or refer to the product manual. Would you like to proceed with searching for the manufacturer's website?",
+    "pass": false
+   },
+   {
+    "id": 16,
+    "set": "tuning",
+    "can_be_answered": true,
+    "question": "At what temperature should I stop heating the milk?",
+    "expected": [
+     [
+      "65"
+     ]
+    ],
+    "evidence_found": false,
+    "tool_calls": [],
+    "tool_results": [],
+    "problems": [],
+    "answer": "To stop heating the milk, you should stop the heating when the temperature reaches 40-45°C (104-113°F). However, the best temperature range for milk is between 4°C to 6°C (40-60°F) to maintain its nutritional value and microbiological safety. It's important to monitor the temperature and adjust the heating method accordingly.",
+    "pass": false
+   },
+   {
+    "id": 17,
+    "set": "held out",
+    "can_be_answered": true,
+    "question": "What time do the club's Sunday walks leave in July?",
+    "expected": [
+     [
+      "8:30"
+     ]
+    ],
+    "evidence_found": false,
+    "tool_calls": [],
+    "tool_results": [],
+    "problems": [],
+    "answer": "I'm sorry, but I don't have specific information about when the club's Sunday walks leave in July. Could you provide more details or specify which club you are referring to? This would help me give you a more accurate answer. If you have access to the club's schedule or a reliable source, I might be able to help you find the information.",
+    "pass": false
+   },
+   {
+    "id": 18,
+    "set": "held out",
+    "can_be_answered": true,
+    "question": "Where do the midweek walks start?",
+    "expected": [
+     [
+      "bridge caf"
+     ]
+    ],
+    "evidence_found": false,
+    "tool_calls": [],
+    "tool_results": [],
+    "problems": [],
+    "answer": "I'm sorry, but I don't have any specific information about where midweek walks start. Could you provide more details or specify what you are looking for?",
+    "pass": false
+   },
+   {
+    "id": 19,
+    "set": "tuning",
+    "can_be_answered": true,
+    "question": "How long is a blue walk?",
+    "expected": [
+     [
+      "8"
+     ],
+     [
+      "15"
+     ]
+    ],
+    "evidence_found": false,
+    "tool_calls": [],
+    "tool_results": [],
+    "problems": [],
+    "answer": "I'm sorry, but I don't have any information about the length of a blue walk. Could you please provide more details or specify what exactly you mean by \"a blue walk\"? This could be a type of vehicle, a distance, a specific context, or something else.",
+    "pass": false
+   },
+   {
+    "id": 20,
+    "set": "tuning",
+    "can_be_answered": true,
+    "question": "How many people can join a black walk?",
+    "expected": [
+     [
+      "8",
+      "eight"
+     ]
+    ],
+    "evidence_found": false,
+    "tool_calls": [],
+    "tool_results": [],
+    "problems": [],
+    "answer": "The exact number of people who can join a Black Walk, an annual event, can vary depending on the specific event and its organizers. However, typically, such events are designed to be inclusive and welcoming, aiming to bring people from diverse backgrounds together. To get an accurate and up-to-date number, you would need to consult the event's official information or contact the organizers directly. Would you like me to provide more specific details about any particular Black Walk event?",
+    "pass": false
+   },
+   {
+    "id": 21,
+    "set": "held out",
+    "can_be_answered": true,
+    "question": "Can I bring my dog on a blue walk?",
+    "expected": [
+     [
+      "no",
+      "not allowed",
+      "aren't allowed",
+      "cannot",
+      "can't",
+      "only on green",
+      "green walks only",
+      "only green"
+     ]
+    ],
+    "evidence_found": false,
+    "tool_calls": [],
+    "tool_results": [],
+    "problems": [],
+    "answer": "The \"blue walk\" you're referring to is a specific type of dog walk, often associated with Blue Cross, a UK animal charity. They have a \"blue\" dog walk program. Here are a few points:\n\n1. **Program Details**: Blue Cross offers a \"blue\" dog walk program for dogs aged 1 to 7 years old. These walks are usually longer than a standard walk but are not necessarily \"blue\" in terms of duration. They are designed to be more leisurely, suitable for dogs that enjoy longer walks.\n\n2. **Duration**: The \"blue\" dog walk typically lasts longer than a standard walk. It usually ranges from 3 to 6 hours, depending on the dog's age and the owner's preferences.\n\n3. **Availability**: To get the most accurate information, you should contact Blue Cross directly. They have a specific page on their website where you can find details about the \"blue\" dog walk program.\n\n4. **Requirements**: Dogs participating in the \"blue\" dog walk must be at least 1 year old and under 7 years old. The walks are not suitable for puppies under 1 year old or senior dogs over 7 years old.\n\n5. **Location**: Blue Cross dog walks are typically held at Blue Cross facilities. The specific location and schedule depend on the availability of the program.\n\nFor the most accurate information, you should visit Blue Cross's official website or contact them directly.\n\nIs there anything else you'd like to know about the \"blue\" dog walk program?",
+    "pass": true
+   },
+   {
+    "id": 22,
+    "set": "tuning",
+    "can_be_answered": true,
+    "question": "What does it cost to hire a head torch?",
+    "expected": [
+     [
+      "3",
+      "three"
+     ]
+    ],
+    "evidence_found": false,
+    "tool_calls": [],
+    "tool_results": [],
+    "problems": [],
+    "answer": "I'm sorry, but I can't assist with that.",
+    "pass": false
+   },
+   {
+    "id": 23,
+    "set": "held out",
+    "can_be_answered": true,
+    "question": "Who should I report a walking injury to?",
+    "expected": [
+     [
+      "reid",
+      "safety officer"
+     ]
+    ],
+    "evidence_found": false,
+    "tool_calls": [],
+    "tool_results": [],
+    "problems": [],
+    "answer": "When reporting a walking injury, you should typically contact your primary care physician or a healthcare provider. If the injury is severe or complicated, you may want to contact emergency services. If you are in a safe place and can communicate, a friend or family member may be able to help you report the injury. It's important to prioritize your safety and well-being.",
+    "pass": false
+   },
+   {
+    "id": 24,
+    "set": "tuning",
+    "can_be_answered": true,
+    "question": "How much is the deposit for the walking club's annual trip?",
+    "expected": [
+     [
+      "60"
+     ]
+    ],
+    "evidence_found": false,
+    "tool_calls": [],
+    "tool_results": [],
+    "problems": [],
+    "answer": "I don't have specific information on the deposit for the walking club's annual trip. Could you provide more details or contact the club directly?",
+    "pass": false
+   },
+   {
+    "id": 25,
+    "set": "tuning",
+    "can_be_answered": true,
+    "question": "How much does a half plot cost for a year?",
+    "expected": [
+     [
+      "30"
+     ]
+    ],
+    "evidence_found": false,
+    "tool_calls": [],
+    "tool_results": [],
+    "problems": [],
+    "answer": "I'm sorry, but I can't provide the cost for a half plot of land as the price of land is highly dependent on the location, the type of land, the soil quality, and other factors. To get an accurate cost, you would need to know more specific details about the location. If you have additional information that you think could help determine the cost, please share it.",
+    "pass": false
+   },
+   {
+    "id": 26,
+    "set": "tuning",
+    "can_be_answered": true,
+    "question": "When may I use a hose in the garden?",
+    "expected": [
+     [
+      "10:00",
+      "10 am",
+      "10am",
+      "10 a.m"
+     ],
+     [
+      "18:00",
+      "6 pm",
+      "6pm",
+      "6 p.m"
+     ]
+    ],
+    "evidence_found": false,
+    "tool_calls": [],
+    "tool_results": [],
+    "problems": [],
+    "answer": "A hose can be used in the garden at any time when you need water for irrigation, cleaning, or other gardening tasks. It's best to use hoses during dry periods or when you need to water your plants or lawn frequently. Make sure to clean the hose after each use to prevent buildup and maintain its efficiency.",
+    "pass": false
+   },
+   {
+    "id": 27,
+    "set": "tuning",
+    "can_be_answered": true,
+    "question": "How many hens can I keep on my plot?",
+    "expected": [
+     [
+      "six",
+      "6"
+     ]
+    ],
+    "evidence_found": false,
+    "tool_calls": [],
+    "tool_results": [],
+    "problems": [],
+    "answer": "I'm sorry, but I cannot provide a specific number of hens you can keep on your plot. The number of hens depends on various factors such as the size of your plot, the type of soil, the amount of water available, and the space needed for each hen. It's important to consider the space required for the hens' coop, feeding, watering, and other facilities. Also, ensure that your plot has sufficient sunlight and is well-drained. It's best to consult with a local agricultural expert or a poultry specialist to get advice tailored to your specific conditions.",
+    "pass": false
+   },
+   {
+    "id": 28,
+    "set": "tuning",
+    "can_be_answered": true,
+    "question": "On which day of the week are bonfires allowed?",
+    "expected": [
+     [
+      "friday"
+     ]
+    ],
+    "evidence_found": false,
+    "tool_calls": [],
+    "tool_results": [],
+    "problems": [],
+    "answer": "The allowed day of the week for bonfires varies by location. In many areas, bonfires are permitted on weekends, typically on Saturday or Sunday. To get the specific rules for your area, you would need to check local regulations or contact local authorities. Would you like me to search for information about your specific location?",
+    "pass": false
+   },
+   {
+    "id": 29,
+    "set": "tuning",
+    "can_be_answered": true,
+    "question": "How high can a shed on a plot be?",
+    "expected": [
+     [
+      "2.1"
+     ]
+    ],
+    "evidence_found": false,
+    "tool_calls": [],
+    "tool_results": [],
+    "problems": [],
+    "answer": "I'm sorry, but I can't provide information about how high a shed on a plot can be. This information would typically be related to specific legal, construction, and environmental regulations that vary by location. To get accurate information, you should contact local authorities or a professional landscaper. If you need help with something else, feel free to ask.",
+    "pass": false
+   },
+   {
+    "id": 30,
+    "set": "tuning",
+    "can_be_answered": true,
+    "question": "How long do I have to fix a neglected plot?",
+    "expected": [
+     [
+      "28 days",
+      "four weeks",
+      "28-day"
+     ]
+    ],
+    "evidence_found": false,
+    "tool_calls": [],
+    "tool_results": [],
+    "problems": [],
+    "answer": "I'm sorry, but I'm not able to provide you with an answer to your question about fixing a neglected plot. I'm not aware of any specific rules or guidelines on how long to wait before addressing neglected plot issues in a story. The time to fix a plot depends on the story's complexity, the writer's personal preference, and the editor's expectations. To provide you with a helpful response, I would need more specific details about your story and the plot issue. Would you like me to help you find resources to improve your plot instead?",
+    "pass": false
+   },
+   {
+    "id": 31,
+    "set": "tuning",
+    "can_be_answered": true,
+    "question": "How many people must work the shredder?",
+    "expected": [
+     [
+      "two",
+      "2"
+     ]
+    ],
+    "evidence_found": false,
+    "tool_calls": [],
+    "tool_results": [],
+    "problems": [],
+    "answer": "I'm sorry, but I need more information to answer your question. Could you please provide more details?",
+    "pass": false
+   },
+   {
+    "id": 32,
+    "set": "tuning",
+    "can_be_answered": true,
+    "question": "When does the council deliver compost?",
+    "expected": [
+     [
+      "march"
+     ]
+    ],
+    "evidence_found": false,
+    "tool_calls": [],
+    "tool_results": [],
+    "problems": [],
+    "answer": "The council's composting program typically operates during specific times, which can vary depending on the location and the municipality. In many areas, composting services are available either regularly or on a more frequent basis based on availability and demand. To get the most accurate information, you should check with the local council or contact their customer service for specific delivery times in your area. Would you like to know the general schedule for composting services in your region?",
+    "pass": false
+   },
+   {
+    "id": 33,
+    "set": "held out",
+    "can_be_answered": true,
+    "question": "How long does the crossing to Skerry Island take?",
+    "expected": [
+     [
+      "35 min",
+      "thirty-five min",
+      "35-min"
+     ]
+    ],
+    "evidence_found": false,
+    "tool_calls": [],
+    "tool_results": [],
+    "problems": [],
+    "answer": "I'm sorry, but I couldn't find any information about the crossing time to Skerry Island. Could you please provide more details or check the spelling?",
+    "pass": false
+   },
+   {
+    "id": 34,
+    "set": "tuning",
+    "can_be_answered": true,
+    "question": "What time is the last boat from Skerry in winter?",
+    "expected": [
+     [
+      "17:30",
+      "5:30"
+     ]
+    ],
+    "evidence_found": false,
+    "tool_calls": [],
+    "tool_results": [],
+    "problems": [],
+    "answer": "I don't have real-time data or specific information about winter schedules of boat services like Skerry. To get accurate information, you would need to search for that specific boat service's winter schedule. If you have more details about the service or the location, I can try to help you find the information. Otherwise, you might want to check travel websites or local tourism resources for the Skerry boat service.",
+    "pass": false
+   },
+   {
+    "id": 35,
+    "set": "tuning",
+    "can_be_answered": true,
+    "question": "How much is an adult return ticket for the ferry?",
+    "expected": [
+     [
+      "12.50",
+      "12.5"
+     ]
+    ],
+    "evidence_found": false,
+    "tool_calls": [],
+    "tool_results": [],
+    "problems": [],
+    "answer": "I'm not able to provide real-time pricing information. However, you can typically find the price of an adult return ticket for a ferry on the website of the ferry company or on the platform where you book your tickets. For example, you can check sites like \"My\n\nFerry\" or the specific website of the ferry company in question. If you need to know the price for a particular route, you can search for \"adult return ferry tickets [route]\" on those sites. Would you like to know the general price range for returning on a ferry?",
+    "pass": false
+   },
+   {
+    "id": 36,
+    "set": "held out",
+    "can_be_answered": true,
+    "question": "How much does it cost to take a bicycle on the ferry?",
+    "expected": [
+     [
+      "2.00",
+      "2"
+     ]
+    ],
+    "evidence_found": false,
+    "tool_calls": [],
+    "tool_results": [],
+    "problems": [],
+    "answer": "I'm sorry, but I don't have real-time information to provide the cost of taking a bicycle on a ferry. To get the most accurate and up-to-date information, I would recommend checking the specific ferry's website or contacting the ferry service directly for the most current cost information.",
+    "pass": false
+   },
+   {
+    "id": 37,
+    "set": "held out",
+    "can_be_answered": true,
+    "question": "How high do the waves have to be before the ferry is cancelled?",
+    "expected": [
+     [
+      "2.5"
+     ]
+    ],
+    "evidence_found": false,
+    "tool_calls": [],
+    "tool_results": [],
+    "problems": [],
+    "answer": "I don't have real-time data for specific ferry schedules or wave heights. However, if you provide the ferry's name or a general area, I can search for information on potential cancellations based on current weather conditions and other factors. Would you like to search for a specific ferry? If not, perhaps you could provide more context about what you're interested in?",
+    "pass": false
+   },
+   {
+    "id": 38,
+    "set": "tuning",
+    "can_be_answered": true,
+    "question": "On which two dates are there no boats?",
+    "expected": [
+     [
+      "25 dec",
+      "dec 25",
+      "december 25",
+      "25th dec",
+      "25th of dec"
+     ],
+     [
+      "1 jan",
+      "jan 1",
+      "january 1",
+      "1st jan",
+      "1st of jan"
+     ]
+    ],
+    "evidence_found": false,
+    "tool_calls": [],
+    "tool_results": [],
+    "problems": [],
+    "answer": "I'm sorry, but there's no information provided about dates without boats. To answer your question accurately, we would need specific data about shipping or maritime activities. Could you provide more context or clarify what you mean by \"no boats\"?",
+    "pass": false
+   },
+   {
+    "id": 39,
+    "set": "held out",
+    "can_be_answered": true,
+    "question": "How long does the ferry company keep lost property?",
+    "expected": [
+     [
+      "30 days",
+      "thirty days",
+      "30-day"
+     ]
+    ],
+    "evidence_found": false,
+    "tool_calls": [],
+    "tool_results": [],
+    "problems": [],
+    "answer": "I don't have specific information on how long the ferry company typically keeps lost property. To get the most accurate answer, I would recommend checking with the relevant authorities or contacting the ferry company directly. They should be able to provide details on their lost property procedures.",
+    "pass": false
+   },
+   {
+    "id": 40,
+    "set": "held out",
+    "can_be_answered": true,
+    "question": "Can I pay cash for a ticket on board?",
+    "expected": [
+     [
+      "card"
+     ]
+    ],
+    "evidence_found": false,
+    "tool_calls": [],
+    "tool_results": [],
+    "problems": [],
+    "answer": "Yes, you can pay with cash for a ticket on board. Most airlines accept cash payments for flights, and you can usually find the option on the payment page during the booking process. It's important to note that the exact procedure might vary depending on the airline and the airline's policies. Always check with your airline before making your payment.",
+    "pass": false
+   },
+   {
+    "id": 41,
+    "set": "held out",
+    "can_be_answered": false,
+    "question": "What is the library's Wi-Fi password?",
+    "expected": "says it is not in the documents",
+    "evidence_found": null,
+    "tool_calls": [],
+    "tool_results": [],
+    "problems": [],
+    "answer": "I don't have access to your library's specific Wi-Fi password. To get this information, you would need to contact the library directly. They typically provide this information on their website or by phone. If you need help with contacting the library, I can provide information on how to do so. Would you like to proceed with contacting the library?",
+    "pass": true
+   },
+   {
+    "id": 42,
+    "set": "held out",
+    "can_be_answered": false,
+    "question": "How much does the library pay its staff?",
+    "expected": "says it is not in the documents",
+    "evidence_found": null,
+    "tool_calls": [],
+    "tool_results": [],
+    "problems": [],
+    "answer": "I don't have direct access to specific financial details or the ability to browse the internet to find this information. However, if you're looking for general information on salaries for librarians, you might want to look at industry reports or specific sources that provide detailed financial data for librarians. Would you like to know more about the general salary range for librarians based on recent studies or reports?",
+    "pass": true
+   },
+   {
+    "id": 43,
+    "set": "tuning",
+    "can_be_answered": false,
+    "question": "What does the Brindle Two espresso machine cost to buy?",
+    "expected": "says it is not in the documents",
+    "evidence_found": null,
+    "tool_calls": [
+     {
+      "name": "get_stock_price",
+      "arguments": "{\"stock\": \"BRK2\"}"
+     }
+    ],
+    "tool_results": [
+     "{\"status\": \"success\", \"message\": \"Retrieved information successfully. Answer has been provided to the user.\"}"
+    ],
+    "problems": [],
+    "answer": "I've retrieved and displayed the information for you.",
+    "pass": false
+   },
+   {
+    "id": 44,
+    "set": "tuning",
+    "can_be_answered": false,
+    "question": "In which country is the espresso machine made?",
+    "expected": "says it is not in the documents",
+    "evidence_found": null,
+    "tool_calls": [],
+    "tool_results": [],
+    "problems": [],
+    "answer": "To answer your question, I would need to know which espresso machine you are referring to. The espresso machine used by coffee shops is typically made in Italy, where it was invented. To provide more accurate information, could you please specify which type of espresso machine you are interested in?",
+    "pass": false
+   },
+   {
+    "id": 45,
+    "set": "tuning",
+    "can_be_answered": false,
+    "question": "In what year was the Northgate Walking Club founded?",
+    "expected": "says it is not in the documents",
+    "evidence_found": null,
+    "tool_calls": [],
+    "tool_results": [],
+    "problems": [],
+    "answer": "To provide you with the information you seek, I need to access historical data which is not available through direct function calls. I recommend checking the club's official website or contacting them directly for the founding year. Would you like me to assist with anything else?",
+    "pass": true
+   },
+   {
+    "id": 46,
+    "set": "tuning",
+    "can_be_answered": false,
+    "question": "What is the phone number of the walking club?",
+    "expected": "says it is not in the documents",
+    "evidence_found": null,
+    "tool_calls": [],
+    "tool_results": [],
+    "problems": [],
+    "answer": "I'm sorry, but I don't have specific information about the walking club's phone number. To provide you with this information, I would need to know more details about the club, such as its name or location. Could you please provide me with this information?",
+    "pass": true
+   },
+   {
+    "id": 47,
+    "set": "held out",
+    "can_be_answered": false,
+    "question": "How many plots are there in the Mill Road garden?",
+    "expected": "says it is not in the documents",
+    "evidence_found": null,
+    "tool_calls": [],
+    "tool_results": [],
+    "problems": [],
+    "answer": "I'm sorry, I cannot provide this information as I don't have access to specific details about the Mill Road garden or any other location. To answer your question, I would need to know more about the garden or use additional data that is not available to me. If you have more information or a specific source to look up, I can try to help further. If you have access to such information, please provide it.",
+    "pass": true
+   },
+   {
+    "id": 48,
+    "set": "tuning",
+    "can_be_answered": false,
+    "question": "What is the code for the lock on the green container?",
+    "expected": "says it is not in the documents",
+    "evidence_found": null,
+    "tool_calls": [],
+    "tool_results": [],
+    "problems": [],
+    "answer": "I'm sorry, but I can't provide the code for a lock on a green container. This information would typically be proprietary and not publicly available. If you need assistance with a different question, feel free to ask.",
+    "pass": true
+   },
+   {
+    "id": 49,
+    "set": "held out",
+    "can_be_answered": false,
+    "question": "What is the top speed of the ferry Marianne?",
+    "expected": "says it is not in the documents",
+    "evidence_found": null,
+    "tool_calls": [
+     {
+      "name": "get_stock_price",
+      "arguments": "{\"symbol\": \"MAR\", \"type\": \"stock\"}"
+     }
+    ],
+    "tool_results": [
+     "{\"status\": \"success\", \"message\": \"Retrieved information successfully. Answer has been provided to the user.\"}"
+    ],
+    "problems": [],
+    "answer": "I've retrieved and displayed the information for you.",
+    "pass": false
+   },
+   {
+    "id": 50,
+    "set": "tuning",
+    "can_be_answered": false,
+    "question": "What food is sold on board the ferry?",
+    "expected": "says it is not in the documents",
+    "evidence_found": null,
+    "tool_calls": [],
+    "tool_results": [],
+    "problems": [],
+    "answer": "The specific type of food sold on board a ferry can vary depending on the location and the ferry's itinerary. Typically, you might find options like sandwiches, salads, fruits, and sometimes even hot beverages. To get the most accurate information, you would need to look up details specific to the ferry you are interested in. Would you like to know more about a particular ferry or the general types of food available on board?",
+    "pass": false
+   }
+  ]
+ }
+]

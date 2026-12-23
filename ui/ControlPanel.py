@@ -19,7 +19,7 @@ from server.tools.financial_data import FINANCIAL_TOOL_DEFINITIONS, execute_fina
 from server.tools.table_formatter import TABLE_FORMATTER_TOOL_DEFINITIONS, execute_table_formatter_tool
 from server.tools.response_formatter import format_response, clean_latex_artifacts
 from server.tools.voice import VOICE_TOOL_DEFINITIONS, execute_voice_tool, speech_to_text, text_to_speech
-from server.tools.rag import RAG_TOOL_DEFINITIONS, execute_rag_tool, get_rag_manager
+from server.tools.rag import RAG_TOOL_DEFINITIONS, execute_rag_tool, passages_as_text
 from server.tools.registry import REGISTRY
 from server.model_manager import model_manager
 import base64
@@ -116,9 +116,16 @@ def get_available_models():
 # Model loading/unloading is done via restart with different --model parameter
 
 
-def send_chat_completion(messages, model=None, temperature=0.7, max_tokens=512,
-                        top_p=0.95, tools=None, stream=False):
-    """Send a chat completion request."""
+DOCUMENT_PROMPT = """
+
+You answer questions about the user's own documents.
+- Search them first with query_knowledge_base, even if you think you know the answer.
+- Then answer in one short sentence, using only facts written in the passages.
+- If the passages do not state the answer, reply exactly: "The documents do not mention this." Never guess."""
+
+
+def send_chat_completion(messages, model=None, tools=None, tool_choice="auto", stream=False):
+    """Send a chat completion request with the values from the Settings tab."""
 
     # Add intelligent system prompt when tools are available
     enhanced_messages = messages.copy()
@@ -151,20 +158,23 @@ def send_chat_completion(messages, model=None, temperature=0.7, max_tokens=512,
 
 **Default behavior:** For simple questions you're confident about, answer directly. For factual data requests, prefer using web search over guessing."""
 
+            if any(tool["function"]["name"] == "query_knowledge_base" for tool in tools):
+                system_prompt = DOCUMENT_PROMPT if len(tools) == 1 else system_prompt + DOCUMENT_PROMPT
+
             enhanced_messages.insert(0, {"role": "system", "content": system_prompt})
 
     payload = {
         "model": model or os.getenv("DEFAULT_MODEL"),
         "messages": enhanced_messages,
-        "temperature": temperature,
-        "max_tokens": max_tokens,
-        "top_p": top_p,
+        "temperature": st.session_state.get("temperature", 0.7),
+        "max_tokens": st.session_state.get("max_tokens", 512),
+        "top_p": st.session_state.get("top_p", 0.95),
         "stream": stream
     }
 
     if tools:
         payload["tools"] = tools
-        payload["tool_choice"] = "auto"
+        payload["tool_choice"] = tool_choice
 
     try:
         response = requests.post(
@@ -433,7 +443,10 @@ with tab1:
 
                 st.markdown("**🗑️ Clear Knowledge Base**")
                 if st.button("⚠️ Clear All Documents", type="secondary"):
+                    st.session_state.confirm_clear = True  # a button is only true for one run, so the second one needs a memory
+                if st.session_state.get("confirm_clear"):
                     if st.button("✅ Confirm Clear"):
+                        st.session_state.confirm_clear = False
                         result = execute_rag_tool("clear_knowledge_base", {})
                         result_data = json.loads(result) if isinstance(result, str) else result
 
@@ -447,7 +460,10 @@ with tab1:
         # Display chat history
         for message in st.session_state.messages:
             with st.chat_message(message["role"]):
-                if message.get("content"):
+                if message["role"] == "tool":
+                    with st.expander("🔧 Tool result"):  # raw text: a passage may hold headings and tables
+                        st.code(message["content"], language=None, wrap_lines=True)
+                elif message.get("content"):
                     st.markdown(message["content"])
                 elif message.get("tool_calls"):
                     st.caption("🔧 Using tools...")
@@ -506,7 +522,8 @@ with tab1:
                         selected_tools.extend(FINANCIAL_TOOL_DEFINITIONS)
 
                     if enable_rag:
-                        selected_tools.extend(RAG_TOOL_DEFINITIONS)
+                        # Only the search: adding and clearing documents is left to the buttons above
+                        selected_tools.extend(tool for tool in RAG_TOOL_DEFINITIONS if tool["function"]["name"] == "query_knowledge_base")
 
                     if enable_voice:
                         selected_tools.extend(VOICE_TOOL_DEFINITIONS)
@@ -523,7 +540,9 @@ with tab1:
                     response = send_chat_completion(
                         messages=st.session_state.messages,
                         model=current_model,
-                        tools=selected_tools
+                        tools=selected_tools,
+                        # with "auto" a small model answered from memory: it never searched in 50 document questions
+                        tool_choice="required" if enable_rag else "auto"
                     )
 
                     if "error" in response:
@@ -539,6 +558,9 @@ with tab1:
                             if tool_name in ['get_stock_price', 'get_crypto_price']:
                                 with st.status("💰 Fetching real-time financial data...", expanded=True) as status:
                                     st.write(f"📊 Querying {tool_name}...")
+                            elif tool_name == 'query_knowledge_base':
+                                with st.status("🧠 Searching your documents...", expanded=True) as status:
+                                    st.write("📄 Looking for passages...")
                             elif use_enhanced:
                                 with st.status("🔍 Searching and processing web results...", expanded=True) as status:
                                     st.write("🌐 Searching the web...")
@@ -554,6 +576,8 @@ with tab1:
                             })
 
                             # Execute each tool call
+                            offered = {tool["function"]["name"] for tool in selected_tools or []}
+                            answers_shown = 0
                             for tool_call in message["tool_calls"]:
                                 tool_name = tool_call["function"]["name"]
 
@@ -572,14 +596,16 @@ with tab1:
                                     continue
 
                                 # Execute tool based on type
-                                if tool_name in ['get_stock_price', 'get_crypto_price', 'get_stock_history']:
+                                if tool_name not in offered:  # small models also name tools that are switched off
+                                    tool_result = json.dumps({"status": "error", "error": f"The tool {tool_name} is not available"})
+                                elif tool_name in ['get_stock_price', 'get_crypto_price', 'get_stock_history']:
                                     tool_result = execute_financial_tool(tool_name, tool_args)
                                 elif tool_name == 'format_table':
                                     tool_result = execute_table_formatter_tool(tool_name, tool_args)
                                 elif tool_name in ['speech_to_text', 'text_to_speech']:
                                     tool_result = execute_voice_tool(tool_name, tool_args)
-                                elif tool_name in ['ingest_document', 'ingest_youtube', 'query_knowledge_base', 'clear_knowledge_base', 'get_knowledge_base_stats']:
-                                    tool_result = execute_rag_tool(tool_name, tool_args)
+                                elif tool_name == 'query_knowledge_base':
+                                    tool_result = passages_as_text(execute_rag_tool(tool_name, {"query": tool_args.get("query") or prompt, "use_mmr": use_mmr}))
                                 elif use_enhanced:
                                     tool_result = execute_enhanced_tool(tool_name, tool_args)
                                 else:
@@ -691,6 +717,7 @@ with tab1:
                                                 "message": f"Retrieved information successfully. Answer has been provided to the user."
                                             })
                                             tool_result = simplified_result
+                                            answers_shown += 1
                                     except:
                                         pass
 
@@ -703,18 +730,16 @@ with tab1:
                                 })
 
                             # Get final response from model with tool results
-                            # In enhanced mode, financial tools, or table formatter - we've already shown the answer
-                            skip_final_call = use_enhanced or any(
-                                tc["function"]["name"] in ['get_stock_price', 'get_crypto_price', 'get_stock_history', 'format_table']
-                                for tc in message.get("tool_calls", [])
-                            )
+                            # Not needed when every tool has already shown its own answer
+                            skip_final_call = answers_shown == len(message["tool_calls"])
 
                             if not skip_final_call:
                                 with st.spinner("Processing results..."):
                                     final_response = send_chat_completion(
                                         messages=st.session_state.messages,
                                         model=current_model,
-                                        tools=selected_tools
+                                        tools=selected_tools,
+                                        tool_choice="none"
                                     )
 
                                     if "error" in final_response:

@@ -13,6 +13,7 @@ import sys
 import requests
 
 from server.tools.registry import execute_tool, get_all_tools
+from server.tools.rag import passages_as_text
 
 API = os.getenv("OPENAI_API_BASE", "http://localhost:7007/v1")
 MODEL = os.getenv("DEFAULT_MODEL", "mlx-community/Qwen2.5-1.5B-Instruct-4bit")
@@ -39,13 +40,13 @@ def main():
     if [call["function"]["name"] for call in calls] != ["query_knowledge_base"]:  # it may only search, never add or clear
         sys.exit(f"No answer: expected one search, the model sent {calls}")
     call = calls[0]
-    result = json.loads(execute_tool("query_knowledge_base", json.loads(call["function"]["arguments"])))
+    found = execute_tool("query_knowledge_base", json.loads(call["function"]["arguments"]))
+    result = json.loads(found)
     if not result.get("results"):
         sys.exit(f"No answer: the search found nothing. {result.get('error', '')}")
 
     messages += [{"role": "assistant", "content": None, "tool_calls": calls},
-                 # the search returns a dict, and the server only accepts text
-                 {"role": "tool", "tool_call_id": call["id"], "name": "query_knowledge_base", "content": json.dumps(result)}]
+                 {"role": "tool", "tool_call_id": call["id"], "name": "query_knowledge_base", "content": passages_as_text(found)}]
     print(json.dumps({
         "measured_at": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
         "source": "examples/document_question.py", "model": MODEL, "question": question, "added": added,
